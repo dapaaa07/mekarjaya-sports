@@ -601,7 +601,7 @@
                 </fieldset>
 
                 <div class="pt-2 space-y-2">
-                    <button type="submit" id="reg-submit-btn" class="w-full btn-primary py-4 text-sm font-bold">
+                    <button type="submit" id="reg-submit-btn" class="w-full btn-green py-4 text-sm font-bold">
                         <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
                         <span id="reg-submit-label">Kirim Formulir Pendaftaran Online</span>
                     </button>
