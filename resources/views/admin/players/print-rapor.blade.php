@@ -99,7 +99,7 @@
                     <tr><td class="py-2.5 px-4 font-bold text-[#111111]">Shooting & Finishing</td><td class="py-2.5 px-4 text-right font-bold font-mono">{{ $evaluation->shooting_score ?? 75 }}/100</td></tr>
                     <tr><td class="py-2.5 px-4 font-bold text-[#111111]">Physical & Endurance</td><td class="py-2.5 px-4 text-right font-bold font-mono">{{ $evaluation->physical_score ?? 75 }}/100</td></tr>
                     <tr><td class="py-2.5 px-4 font-bold text-[#111111]">Tactical Awareness</td><td class="py-2.5 px-4 text-right font-bold font-mono">{{ $evaluation->tactical_score ?? 70 }}/100</td></tr>
-                    <tr><td class="py-2.5 px-4 font-bold text-[#111111]">Disiplin & Etika Latihan</td><td class="py-2.5 px-4 text-right font-bold font-mono text-[#C83600]">{{ $evaluation->discipline_score ?? 80 }}/100</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-[#111111]">Disiplin & Etika Latihan</td><td class="py-2.5 px-4 text-right font-bold font-mono text-[#111111]">{{ $evaluation->discipline_score ?? 80 }}/100</td></tr>
                 </tbody>
             </table>
             <div class="p-3.5 bg-[#F4F4F4] text-xs border-t-2 border-[#111111]">

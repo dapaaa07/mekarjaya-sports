@@ -94,7 +94,7 @@
             </div>
             <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Disiplin</span>
-                <span class="text-2xl font-bold text-[#C83600] font-mono">{{ $accumulated->discipline_score }}</span>
+                <span class="text-2xl font-bold text-[#111111] font-mono">{{ $accumulated->discipline_score }}</span>
             </div>
             <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Taktik</span>
@@ -168,7 +168,7 @@
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $me->dribbling_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $me->shooting_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $me->physical_score }}</td>
-                                <td class="p-3.5 text-center font-mono font-bold text-[#C83600]">{{ $me->discipline_score }}</td>
+                                <td class="p-3.5 text-center font-mono font-bold text-[#111111]">{{ $me->discipline_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $me->tactical_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">
                                     <span class="px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111]">

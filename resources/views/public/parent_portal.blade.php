@@ -349,7 +349,7 @@
                                                         <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Passing</span>
-                                                                <span class="font-mono font-bold text-[#C83600]">{{ $mItem->passing_score }}</span>
+                                                                <span class="font-mono font-bold text-[#111111]">{{ $mItem->passing_score }}</span>
                                                             </div>
                                                             <div class="w-full bg-[#E5E5E5] h-1.5 border border-[#111111]">
                                                                 <div class="bg-[#FF8C00] h-full" style="width: {{ min(100, max(0, (int) $mItem->passing_score)) }}%;"></div>
@@ -359,7 +359,7 @@
                                                         <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Dribbling</span>
-                                                                <span class="font-mono font-bold text-[#C83600]">{{ $mItem->dribbling_score }}</span>
+                                                                <span class="font-mono font-bold text-[#111111]">{{ $mItem->dribbling_score }}</span>
                                                             </div>
                                                             <div class="w-full bg-[#E5E5E5] h-1.5 border border-[#111111]">
                                                                 <div class="bg-[#FF4500] h-full" style="width: {{ min(100, max(0, (int) $mItem->dribbling_score)) }}%;"></div>
@@ -379,7 +379,7 @@
                                                         <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Fisik</span>
-                                                                <span class="font-mono font-bold text-[#166534]">{{ $mItem->physical_score }}</span>
+                                                                <span class="font-mono font-bold text-[#111111]">{{ $mItem->physical_score }}</span>
                                                             </div>
                                                             <div class="w-full bg-[#E5E5E5] h-1.5 border border-[#111111]">
                                                                 <div class="bg-[#166534] h-full" style="width: {{ min(100, max(0, (int) $mItem->physical_score)) }}%;"></div>
@@ -389,7 +389,7 @@
                                                         <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Disiplin</span>
-                                                                <span class="font-mono font-bold text-[#B45309]">{{ $mItem->discipline_score }}</span>
+                                                                <span class="font-mono font-bold text-[#111111]">{{ $mItem->discipline_score }}</span>
                                                             </div>
                                                             <div class="w-full bg-[#E5E5E5] h-1.5 border border-[#111111]">
                                                                 <div class="bg-[#B45309] h-full" style="width: {{ min(100, max(0, (int) $mItem->discipline_score)) }}%;"></div>
@@ -399,7 +399,7 @@
                                                         <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Taktik</span>
-                                                                <span class="font-mono font-bold text-[#4B5563]">{{ $mItem->tactical_score }}</span>
+                                                                <span class="font-mono font-bold text-[#111111]">{{ $mItem->tactical_score }}</span>
                                                             </div>
                                                             <div class="w-full bg-[#E5E5E5] h-1.5 border border-[#111111]">
                                                                 <div class="bg-[#4B5563] h-full" style="width: {{ min(100, max(0, (int) $mItem->tactical_score)) }}%;"></div>

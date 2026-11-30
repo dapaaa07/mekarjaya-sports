@@ -268,7 +268,7 @@
                     </div>
                     <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Kedisiplinan</span>
-                        <span class="text-2xl font-bold text-[#C83600] font-mono">{{ $evaluation->discipline_score }}</span>
+                        <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->discipline_score }}</span>
                     </div>
                     <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Pemahaman Taktik</span>

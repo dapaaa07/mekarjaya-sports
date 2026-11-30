@@ -71,7 +71,7 @@
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $ev->dribbling_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $ev->shooting_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $ev->physical_score }}</td>
-                                <td class="p-3.5 text-center font-mono font-bold text-[#C83600]">{{ $ev->discipline_score }}</td>
+                                <td class="p-3.5 text-center font-mono font-bold text-[#111111]">{{ $ev->discipline_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">{{ $ev->tactical_score }}</td>
                                 <td class="p-3.5 text-center font-mono font-bold">
                                     <span class="px-2 py-0.5 bg-[#111111] text-[#FFD700]">{{ $avg }}</span>
