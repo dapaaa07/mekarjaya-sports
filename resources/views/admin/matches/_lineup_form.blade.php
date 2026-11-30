@@ -113,7 +113,7 @@
                 <span class="text-[11px] text-[#525252]">Opsional, dapat ditambah hingga 15 pemain dan harus berbeda dari Starting XI.</span>
             </div>
             <button type="button" onclick="addSubstituteRow('{{ $prefix }}')"
-                    class="btn-blue text-xs py-2 px-3 min-h-[44px]">
+                    class="btn-green text-xs py-2 px-3 min-h-[44px]">
                 <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Tambah Cadangan
             </button>
         </div>

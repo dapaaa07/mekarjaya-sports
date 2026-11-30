@@ -119,7 +119,7 @@
                 </h3>
                 <p class="text-xs text-[#525252] mt-0.5">Daftar pertandingan yang diikuti {{ $player->full_name }} beserta rincian nilai performanya.</p>
             </div>
-            <a href="{{ route('admin.matches.index') }}" class="btn-secondary text-xs py-2 px-3">
+            <a href="{{ route('admin.matches.index') }}" class="btn-green text-xs py-2 px-3">
                 <i class="fa-solid fa-plus text-xs mr-1" aria-hidden="true"></i> Catat Pertandingan Baru
             </a>
         </div>

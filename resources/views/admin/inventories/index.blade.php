@@ -15,7 +15,7 @@
             <p class="text-xs text-[#525252] mt-0.5">Manajemen stok bola, rompi latihan, cone, gawang, dan fasilitas medis sekretariat.</p>
         </div>
 
-        <button type="button" onclick="openAddInventoryModal()" class="btn-primary text-xs py-2.5 px-4">
+        <button type="button" onclick="openAddInventoryModal()" class="btn-green text-xs py-2.5 px-4">
             <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Tambah Barang Inventaris
         </button>
     </div>

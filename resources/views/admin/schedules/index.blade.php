@@ -16,7 +16,7 @@
             <p class="text-xs text-[#525252] mt-0.5">Jadwal latihan terhubung langsung dengan modul Presensi Harian Siswa.</p>
         </div>
 
-        <a href="{{ route('admin.schedules.create') }}" class="btn-primary text-xs py-2.5 px-4">
+        <a href="{{ route('admin.schedules.create') }}" class="btn-green text-xs py-2.5 px-4">
             <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Tambah Sesi Latihan Baru
         </a>
     </div>

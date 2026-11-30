@@ -283,7 +283,7 @@
                     <a href="{{ route('admin.players.print') }}" target="_blank" class="btn-secondary text-xs py-2 px-4">
                         <i class="fa-solid fa-print" aria-hidden="true"></i> <span>Cetak Roster</span>
                     </a>
-                    <a href="{{ route('admin.players.create') }}" class="btn-primary text-xs py-2 px-4">
+                    <a href="{{ route('admin.players.create') }}" class="btn-green text-xs py-2 px-4">
                         <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i> <span>Tambah Pemain</span>
                     </a>
                 @else

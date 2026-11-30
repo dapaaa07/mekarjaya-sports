@@ -15,7 +15,7 @@
             <p class="text-xs text-[#525252] mt-0.5">Pencatatan hasil uji tanding, game internal, turnamen KU, dan pemain Man of the Match (MOTM).</p>
         </div>
 
-        <button type="button" onclick="openAddMatchModal()" class="btn-primary text-xs py-2.5 px-4">
+        <button type="button" onclick="openAddMatchModal()" class="btn-green text-xs py-2.5 px-4">
             <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Tambah Pertandingan Baru
         </button>
     </div>

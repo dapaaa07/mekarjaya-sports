@@ -23,7 +23,7 @@
             </a>
             @if(Auth::user()?->isAdmin())
             <a href="{{ route('admin.players.create') }}"
-               class="btn-primary text-xs py-2.5 px-4">
+               class="btn-green text-xs py-2.5 px-4">
                 <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Tambah Pemain Baru
             </a>
             @endif
