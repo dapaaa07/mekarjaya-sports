@@ -239,7 +239,7 @@
 
                                     <div class="mt-2.5 flex flex-wrap items-center gap-2">
                                         @if(!empty($nData['url']))
-                                            <a href="{{ $nData['url'] }}" class="min-h-[44px] inline-flex items-center px-3 py-1 bg-[#111111] hover:bg-[#FF8C00] text-[#111111] font-bold text-[11px] transition-colors">
+                                            <a href="{{ $nData['url'] }}" class="min-h-[44px] inline-flex items-center px-3 py-1 bg-[#111111] hover:bg-[#FF8C00] hover:text-[#111111] text-white font-bold text-[11px] transition-colors">
                                                 Buka Halaman
                                             </a>
                                         @endif

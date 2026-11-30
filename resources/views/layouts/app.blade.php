@@ -132,7 +132,7 @@
                     </p>
                     <div class="flex items-center gap-2 pt-2">
                         <a href="https://facebook.com" target="_blank" aria-label="Facebook Mekar Jaya Subang"
-                           class="w-11 h-11 bg-[#1C1C1C] border-2 border-[#FFFFFF] hover:bg-[#FF8C00] text-[#111111] flex items-center justify-center transition-colors text-sm">
+                           class="w-11 h-11 bg-[#1C1C1C] border-2 border-[#FFFFFF] hover:bg-[#FF8C00] hover:text-[#111111] text-white flex items-center justify-center transition-colors text-sm">
                             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                         </a>
                         <a href="https://instagram.com" target="_blank" aria-label="Instagram Mekar Jaya Subang"
