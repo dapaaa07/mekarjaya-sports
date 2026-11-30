@@ -14,7 +14,7 @@
                     <span class="bg-[#FF8C00] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 uppercase border border-[#111111]">{{ $match->match_type }}</span>
                     <span class="bg-[#FFD700] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 uppercase border border-[#111111]">{{ $match->target_ku }}</span>
                     <span class="bg-[#111111] text-[#FFD700] text-[11px] font-mono font-bold px-2.5 py-0.5 border border-[#111111]">Skor: {{ $match->score_result ?? '-' }}</span>
-                    <span class="bg-[#FFFACD] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 border border-[#111111]">Formasi {{ $match->formation ?? '4-3-3' }}</span>
+                    <span class="bg-[#F4F4F4] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 border border-[#111111]">Formasi {{ $match->formation ?? '4-3-3' }}</span>
                 </div>
                 <h2 class="font-bold text-lg sm:text-xl text-[#111111]">{{ $match->match_title }}</h2>
                 <p class="text-xs text-[#525252] mt-0.5">

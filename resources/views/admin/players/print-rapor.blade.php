@@ -22,7 +22,7 @@
 <body class="p-6 sm:p-8 max-w-4xl mx-auto bg-white text-[#111111] font-sans">
 
     <!-- Action Bar -->
-    <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3 bg-[#FFFACD] p-4 border-2 border-[#111111]">
+    <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3 bg-[#F4F4F4] p-4 border-2 border-[#111111]">
         <span class="text-xs font-mono font-bold text-[#111111] uppercase">Dokumen Rapor Performa Resmi SSB Mekar Jaya Subang</span>
         <button type="button" onclick="window.print()" class="btn-primary px-5 py-2.5 text-xs font-bold">
             <i class="fa-solid fa-print" aria-hidden="true"></i> Cetak / Simpan PDF
@@ -59,7 +59,7 @@
     </div>
 
     <!-- Player Profile Info -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#FFFACD] p-5 border-2 border-[#111111] mb-6 text-xs">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#F4F4F4] p-5 border-2 border-[#111111] mb-6 text-xs">
         <div class="space-y-2">
             <div class="flex"><span class="w-36 text-[#525252] font-bold">Nama Lengkap</span>: <strong class="ml-1.5 text-[#111111]">{{ $player->full_name }}</strong></div>
             <div class="flex"><span class="w-36 text-[#525252] font-bold">NIS Siswa</span>: <span class="ml-1.5 font-mono font-bold">{{ $player->nis }}</span></div>
@@ -102,7 +102,7 @@
                     <tr><td class="py-2.5 px-4 font-bold text-[#111111]">Disiplin & Etika Latihan</td><td class="py-2.5 px-4 text-right font-bold font-mono text-[#C83600]">{{ $evaluation->discipline_score ?? 80 }}/100</td></tr>
                 </tbody>
             </table>
-            <div class="p-3.5 bg-[#FFFACD] text-xs border-t-2 border-[#111111]">
+            <div class="p-3.5 bg-[#F4F4F4] text-xs border-t-2 border-[#111111]">
                 <strong class="block text-[#111111] font-mono uppercase mb-0.5">Catatan Pelatih Head Coach:</strong>
                 <p class="text-[#525252]">"{{ $evaluation->coach_notes ?? 'Pemain menunjukkan dedikasi dan semangat latihan yang baik.' }}"</p>
             </div>

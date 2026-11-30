@@ -26,7 +26,7 @@
     <!-- Modal Body (Scrollable) -->
     <div class="p-5 sm:p-6 overflow-y-auto text-sm text-[#111111] space-y-5 leading-relaxed bg-white">
 
-        <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] flex items-start gap-3.5">
+        <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] flex items-start gap-3.5">
             <div class="w-10 h-10 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center shrink-0">
                 <i class="fa-solid fa-shield-halved text-sm" aria-hidden="true"></i>
             </div>
@@ -88,7 +88,7 @@
     </div>
 
     <!-- Modal Footer -->
-    <div class="p-4 sm:p-5 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FFFACD] shrink-0">
+    <div class="p-4 sm:p-5 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F4F4F4] shrink-0">
         <span class="text-xs font-mono text-[#525252] text-center sm:text-left">
             Diperbarui: Oktober 2026 | SSB Mekar Jaya Subang
         </span>

@@ -36,7 +36,7 @@
                 </thead>
                 <tbody class="divide-y-2 divide-[#111111] bg-white">
                     @forelse($registrations as $reg)
-                        <tr class="hover:bg-[#FFFACD] transition-colors">
+                        <tr class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="p-4">
                                 <a href="{{ route('admin.registrations.show', $reg->id) }}"
                                    class="font-bold text-[#111111] text-sm block leading-tight hover:text-[#C83600] hover:underline"
@@ -115,7 +115,7 @@
                                     @if($reg->status == 'pending')
                                         <form action="{{ route('admin.registrations.approve', $reg->id) }}" method="POST" class="inline">
                                             @csrf
-                                            <button type="submit" class="btn-primary text-xs py-1.5 px-2.5 min-h-[38px]" title="Setujui pendaftaran">
+                                            <button type="submit" class="bg-[#166534] hover:bg-[#14532D] text-white border-2 border-[#111111] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors text-xs py-1.5 px-2.5 min-h-[38px]" title="Setujui pendaftaran">
                                                 <i class="fa-solid fa-check text-xs" aria-hidden="true"></i> Setujui
                                             </button>
                                         </form>
@@ -198,7 +198,7 @@
     <form id="reject-registration-form" action="" method="POST" class="p-5 space-y-4 bg-white text-xs">
         @csrf
 
-        <div class="p-3 bg-[#FFFACD] border-2 border-[#111111] space-y-1">
+        <div class="p-3 bg-[#F4F4F4] border-2 border-[#111111] space-y-1">
             <span class="text-[10px] font-mono uppercase text-[#525252] block">Calon Siswa:</span>
             <div class="font-bold text-sm text-[#111111]" id="reject-modal-player-name">-</div>
             <div class="text-xs font-mono text-[#C83600] font-bold" id="reject-modal-reg-code">-</div>
@@ -239,7 +239,7 @@
             <button type="button" onclick="closeRejectModal()" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
                 Batal
             </button>
-            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#FF4500] text-black border-2 border-[#111111] font-bold text-xs hover:bg-[#E03E00] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
+            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white border-2 border-[#111111] font-bold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
                 <span>Tolak &amp; Siapkan Pesan WA</span>
             </button>

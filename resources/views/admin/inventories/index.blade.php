@@ -67,7 +67,7 @@
                 </thead>
                 <tbody class="divide-y-2 divide-[#111111] bg-white">
                     @forelse($inventories as $inv)
-                        <tr class="hover:bg-[#FFFACD] transition-colors">
+                        <tr class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="py-3.5 px-4 font-bold text-[#111111]">
                                 {{ $inv->item_name }}
                                 @if($inv->notes)
@@ -97,7 +97,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" aria-label="Hapus {{ $inv->item_name }}"
-                                            class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer" title="Hapus Barang">
+                                            class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#DC2626] hover:text-white border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer" title="Hapus Barang">
                                         <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                     </button>
                                 </form>

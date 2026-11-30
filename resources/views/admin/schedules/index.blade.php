@@ -75,7 +75,7 @@
                 </thead>
                 <tbody class="divide-y-2 divide-[#111111] bg-white">
                     @forelse($schedules as $sched)
-                        <tr class="hover:bg-[#FFFACD] transition-colors">
+                        <tr class="hover:bg-[#F4F4F4] transition-colors">
 
                             <!-- Date & Time -->
                             <td class="p-4">
@@ -127,7 +127,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" aria-label="Hapus sesi {{ $sched->title }}"
-                                                class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Sesi">
+                                                class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#DC2626] hover:text-white border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Sesi">
                                             <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                         </button>
                                     </form>

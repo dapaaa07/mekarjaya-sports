@@ -103,12 +103,12 @@
             <div class="pt-4 border-t-2 border-[#111111] flex flex-wrap items-center gap-2">
                 <span class="text-xs font-mono font-bold text-[#525252] uppercase tracking-wider mr-1">Filter Instan Tahun:</span>
                 <a href="{{ route('admin.players.index') }}"
-                   class="min-h-[40px] px-3 py-1.5 text-xs font-mono font-bold border-2 border-[#111111] inline-flex items-center transition-colors {{ !request('year') ? 'bg-[#111111] text-[#FFD700]' : 'bg-[#FFFACD] text-[#111111] hover:bg-[#FFD700]' }}">
+                   class="min-h-[40px] px-3 py-1.5 text-xs font-mono font-bold border-2 border-[#111111] inline-flex items-center transition-colors {{ !request('year') ? 'bg-[#111111] text-[#FFD700]' : 'bg-[#F4F4F4] text-[#111111] hover:bg-[#FFD700]' }}">
                     Semua
                 </a>
                 @foreach($availableYears as $yr)
                     <a href="{{ route('admin.players.index', ['year' => $yr]) }}"
-                       class="min-h-[40px] px-3 py-1.5 text-xs font-mono font-bold border-2 border-[#111111] inline-flex items-center transition-colors {{ request('year') == $yr ? 'bg-[#FF8C00] text-[#111111]' : 'bg-[#FFFACD] text-[#111111] hover:bg-[#FFD700]' }}">
+                       class="min-h-[40px] px-3 py-1.5 text-xs font-mono font-bold border-2 border-[#111111] inline-flex items-center transition-colors {{ request('year') == $yr ? 'bg-[#FF8C00] text-[#111111]' : 'bg-[#F4F4F4] text-[#111111] hover:bg-[#FFD700]' }}">
                         {{ $yr }}
                     </a>
                 @endforeach
@@ -135,7 +135,7 @@
                 </thead>
                 <tbody class="divide-y-2 divide-[#111111] bg-white">
                     @forelse($players as $player)
-                        <tr class="hover:bg-[#FFFACD] transition-colors">
+                        <tr class="hover:bg-[#F4F4F4] transition-colors">
 
                             <!-- NIS & Player Name -->
                             <td class="p-4 whitespace-nowrap">
@@ -277,7 +277,7 @@
                                         <button type="submit"
                                                 title="Hapus Pemain"
                                                 aria-label="Hapus {{ $player->full_name }}"
-                                                class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer">
+                                                class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#DC2626] hover:text-white border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer">
                                             <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                         </button>
                                     </form>

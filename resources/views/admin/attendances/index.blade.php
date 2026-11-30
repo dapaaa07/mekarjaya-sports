@@ -79,7 +79,7 @@
 
         <div class="editorial-card p-0 overflow-hidden">
 
-            <div class="p-5 sm:p-6 bg-[#FFFACD] border-b-2 border-[#111111] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="p-5 sm:p-6 bg-[#F4F4F4] border-b-2 border-[#111111] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base sm:text-lg">
                         Checklist Presensi: {{ date('l, d F Y', strtotime($date)) }}
@@ -120,7 +120,7 @@
                                 $att = $attendances->get($player->id);
                                 $currentStatus = $att ? $att->status : 'hadir';
                             @endphp
-                            <tr class="hover:bg-[#FFFACD] transition-colors">
+                            <tr class="hover:bg-[#F4F4F4] transition-colors">
                                 <td class="p-4 text-[#525252] font-mono font-bold text-center">{{ $index + 1 }}</td>
                                 <td class="p-4">
                                     <span class="font-bold text-[#111111] text-sm block leading-tight">{{ $player->full_name }}</span>
@@ -136,7 +136,7 @@
                                     {{ $player->position }}
                                 </td>
                                 <td class="p-4 text-center">
-                                    <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-[#FFFACD] p-2.5 border-2 border-[#111111]">
+                                    <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-[#F4F4F4] p-2.5 border-2 border-[#111111]">
                                         <label class="flex items-center gap-1.5 cursor-pointer min-h-[32px] px-1.5">
                                             <input type="radio" name="attendance[{{ $player->id }}]" value="hadir" {{ $currentStatus == 'hadir' ? 'checked' : '' }} class="w-4 h-4 accent-[#166534]">
                                             <span class="font-bold text-[#14532D] text-xs">Hadir</span>
@@ -167,7 +167,7 @@
                 </table>
             </div>
 
-            <div class="p-5 bg-[#FFFACD] border-t-2 border-[#111111] flex justify-end">
+            <div class="p-5 bg-[#F4F4F4] border-t-2 border-[#111111] flex justify-end">
                 <button type="submit" class="btn-primary text-xs py-2.5 px-6 font-bold">
                     <i class="fa-solid fa-floppy-disk text-xs" aria-hidden="true"></i> Simpan Presensi Sesi Ini
                 </button>

@@ -95,7 +95,7 @@
 
             <div>
                 <span class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Status SPP Bulan Berjalan</span>
-                <div class="p-2.5 bg-[#FFFACD] border-2 border-[#111111] flex items-center justify-between gap-2 min-h-[46px]">
+                <div class="p-2.5 bg-[#F4F4F4] border-2 border-[#111111] flex items-center justify-between gap-2 min-h-[46px]">
                     @if($player->current_spp_status == 'Lunas')
                         <span class="badge-success text-xs font-mono">Lunas</span>
                     @else

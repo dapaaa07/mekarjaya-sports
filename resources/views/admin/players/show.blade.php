@@ -195,7 +195,7 @@
                 @if($attendances->count() > 0)
                     <div class="space-y-2">
                         @foreach($attendances as $att)
-                            <div class="flex justify-between items-center p-3 bg-[#FFFACD] border-2 border-[#111111] text-xs">
+                            <div class="flex justify-between items-center p-3 bg-[#F4F4F4] border-2 border-[#111111] text-xs">
                                 <span class="font-mono font-bold text-[#111111]">{{ date('d M Y', strtotime($att->date)) }}</span>
                                 @if($att->status == 'hadir')
                                     <span class="badge-success uppercase font-mono">Hadir</span>
@@ -250,34 +250,34 @@
             <!-- Score breakdown grid -->
             @if($evaluation)
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 border-t-2 border-[#111111] pt-4 text-xs">
-                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Passing / Operan</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->passing_score }}</span>
                     </div>
-                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Dribbling / Giring</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->dribbling_score }}</span>
                     </div>
-                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Shooting / Tendangan</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->shooting_score }}</span>
                     </div>
-                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Fisik & Ketahanan</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->physical_score }}</span>
                     </div>
-                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Kedisiplinan</span>
                         <span class="text-2xl font-bold text-[#C83600] font-mono">{{ $evaluation->discipline_score }}</span>
                     </div>
-                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Pemahaman Taktik</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->tactical_score }}</span>
                     </div>
                 </div>
 
                 @if($evaluation->coach_notes)
-                    <div class="bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-4 text-xs text-[#111111] space-y-1">
+                    <div class="bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-4 text-xs text-[#111111] space-y-1">
                         <span class="font-mono font-bold block text-[#111111] uppercase tracking-wider">Catatan Evaluasi Pelatih</span>
                         <p class="text-[#525252] text-sm">"{{ $evaluation->coach_notes }}"</p>
                     </div>
@@ -445,7 +445,7 @@
                                     $periodTotal = $sppPayments->where('periode_bulan', $payment->periode_bulan)->where('periode_tahun', $payment->periode_tahun)->sum('jumlah');
                                     $isPeriodLunas = $periodTotal >= $player->default_monthly_fee;
                                 @endphp
-                                <tr class="hover:bg-[#FFFACD] transition-colors">
+                                <tr class="hover:bg-[#F4F4F4] transition-colors">
                                     <td class="p-3.5 font-bold font-mono">
                                         {{ $payment->period_label }}
                                         <div class="mt-1 flex flex-wrap items-center gap-1">
@@ -482,7 +482,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" aria-label="Hapus pembayaran periode {{ $payment->period_label }}"
-                                                    class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer">
+                                                    class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#DC2626] hover:text-white border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer">
                                                 <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                             </button>
                                         </form>
@@ -494,7 +494,7 @@
                     </table>
                 </div>
             @else
-                <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#FFFACD] space-y-2">
+                <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#F4F4F4] space-y-2">
                     <i class="fa-solid fa-file-invoice text-2xl text-[#525252]" aria-hidden="true"></i>
                     <p class="text-xs font-bold text-[#111111]">Belum Ada Riwayat Pembayaran SPP</p>
                     <p class="text-xs text-[#525252]">{{ Auth::user()?->isAdmin() ? 'Gunakan formulir di sebelah kiri untuk mencatat pembayaran SPP siswa ini.' : 'Belum ada data pembayaran yang tercatat oleh administrasi.' }}</p>

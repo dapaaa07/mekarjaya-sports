@@ -2,7 +2,7 @@
     <nav role="navigation" aria-label="Navigasi Halaman" class="border-2 border-[#111111] bg-white p-3">
         <div class="flex items-center justify-between gap-3 sm:hidden">
             @if ($paginator->onFirstPage())
-                <span class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#525252] bg-[#FFFACD] border-2 border-[#111111] cursor-not-allowed">
+                <span class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#525252] bg-[#F4F4F4] border-2 border-[#111111] cursor-not-allowed">
                     Sebelumnya
                 </span>
             @else
@@ -20,7 +20,7 @@
                     Berikutnya &rarr;
                 </a>
             @else
-                <span class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#525252] bg-[#FFFACD] border-2 border-[#111111] cursor-not-allowed">
+                <span class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#525252] bg-[#F4F4F4] border-2 border-[#111111] cursor-not-allowed">
                     Berikutnya
                 </span>
             @endif
@@ -44,7 +44,7 @@
             <div class="inline-flex items-stretch border-2 border-[#111111] bg-[#111111] gap-[2px]">
                 {{-- Previous Page Link --}}
                 @if ($paginator->onFirstPage())
-                    <span aria-disabled="true" aria-label="Halaman sebelumnya" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 text-xs font-bold bg-[#FFFACD] text-[#525252] cursor-not-allowed">
+                    <span aria-disabled="true" aria-label="Halaman sebelumnya" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 text-xs font-bold bg-[#F4F4F4] text-[#525252] cursor-not-allowed">
                         <i class="fa-solid fa-chevron-left"></i>
                     </span>
                 @else
@@ -82,7 +82,7 @@
                         <i class="fa-solid fa-chevron-right"></i>
                     </a>
                 @else
-                    <span aria-disabled="true" aria-label="Halaman berikutnya" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 text-xs font-bold bg-[#FFFACD] text-[#525252] cursor-not-allowed">
+                    <span aria-disabled="true" aria-label="Halaman berikutnya" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 text-xs font-bold bg-[#F4F4F4] text-[#525252] cursor-not-allowed">
                         <i class="fa-solid fa-chevron-right"></i>
                     </span>
                 @endif

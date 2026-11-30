@@ -14,7 +14,7 @@
                     {{ $player->nis }}
                 </span>
                 <span class="badge-secondary font-mono">{{ $player->age_category_badge }}</span>
-                <span class="bg-[#FFFACD] text-[#111111] font-mono font-bold text-xs px-2 py-0.5 border border-[#111111]">
+                <span class="bg-[#F4F4F4] text-[#111111] font-mono font-bold text-xs px-2 py-0.5 border border-[#111111]">
                     Posisi: {{ $player->position }}
                 </span>
             </div>
@@ -76,34 +76,34 @@
 
         <!-- 6 Metrics Display (Read-Only Accumulated Values) -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 border-t-2 border-[#111111] pt-5 text-xs">
-            <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+            <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Passing</span>
                 <span class="text-2xl font-bold text-[#111111] font-mono">{{ $accumulated->passing_score }}</span>
             </div>
-            <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+            <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Dribbling</span>
                 <span class="text-2xl font-bold text-[#111111] font-mono">{{ $accumulated->dribbling_score }}</span>
             </div>
-            <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+            <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Shooting</span>
                 <span class="text-2xl font-bold text-[#111111] font-mono">{{ $accumulated->shooting_score }}</span>
             </div>
-            <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+            <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Fisik</span>
                 <span class="text-2xl font-bold text-[#111111] font-mono">{{ $accumulated->physical_score }}</span>
             </div>
-            <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+            <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Disiplin</span>
                 <span class="text-2xl font-bold text-[#C83600] font-mono">{{ $accumulated->discipline_score }}</span>
             </div>
-            <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
+            <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
                 <span class="text-[#525252] block text-[11px] font-bold uppercase">Taktik</span>
                 <span class="text-2xl font-bold text-[#111111] font-mono">{{ $accumulated->tactical_score }}</span>
             </div>
         </div>
 
         @if($accumulated->coach_notes)
-            <div class="bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-4 text-xs text-[#111111] space-y-1">
+            <div class="bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-4 text-xs text-[#111111] space-y-1">
                 <span class="font-mono font-bold block text-[#111111] uppercase tracking-wider">Catatan Evaluasi Terakhir</span>
                 <p class="text-[#525252] text-sm">"{{ $accumulated->coach_notes }}"</p>
             </div>
@@ -144,7 +144,7 @@
                     </thead>
                     <tbody class="divide-y-2 divide-[#111111] bg-white">
                         @foreach($matchEvaluations as $me)
-                            <tr class="hover:bg-[#FFFACD] transition-colors">
+                            <tr class="hover:bg-[#F4F4F4] transition-colors">
                                 <td class="p-3.5">
                                     <span class="font-bold font-mono text-[#111111] block">
                                         {{ $me->evaluation_date ? $me->evaluation_date->format('d M Y') : '-' }}
@@ -192,7 +192,7 @@
                 </table>
             </div>
         @else
-            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#FFFACD] text-xs text-[#525252] space-y-3">
+            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#F4F4F4] text-xs text-[#525252] space-y-3">
                 <i class="fa-solid fa-futbol text-2xl text-[#111111]" aria-hidden="true"></i>
                 <p class="font-bold text-sm text-[#111111]">Belum Ada Catatan Nilai Pertandingan</p>
                 <p class="max-w-md mx-auto text-[#525252]">

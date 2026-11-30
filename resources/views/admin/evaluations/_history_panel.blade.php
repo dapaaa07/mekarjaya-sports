@@ -18,7 +18,7 @@
                 <canvas id="{{ $chartId }}"></canvas>
             </div>
         @else
-            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#FFFACD] text-xs text-[#525252]">
+            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#F4F4F4] text-xs text-[#525252]">
                 Belum ada riwayat evaluasi untuk menampilkan grafik perkembangan.
             </div>
         @endif
@@ -56,7 +56,7 @@
                             @php
                                 $avg = round(($ev->passing_score + $ev->dribbling_score + $ev->shooting_score + $ev->physical_score + $ev->discipline_score + $ev->tactical_score) / 6, 1);
                             @endphp
-                            <tr class="hover:bg-[#FFFACD] transition-colors">
+                            <tr class="hover:bg-[#F4F4F4] transition-colors">
                                 <td class="p-3.5 font-mono font-bold whitespace-nowrap">
                                     {{ $ev->evaluation_date ? $ev->evaluation_date->format('d M Y') : '-' }}
                                     @if($ev->match)
@@ -85,7 +85,7 @@
                 </table>
             </div>
         @else
-            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#FFFACD] text-xs text-[#525252]">
+            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#F4F4F4] text-xs text-[#525252]">
                 Belum ada catatan evaluasi pelatih tersimpan.
             </div>
         @endif

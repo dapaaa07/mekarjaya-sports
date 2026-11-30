@@ -41,7 +41,7 @@
                             $subsList = $m->substitutes;
                             $totalSquad = count($startersList) + count($subsList);
                         @endphp
-                        <tr class="hover:bg-[#FFFACD] transition-colors align-top">
+                        <tr class="hover:bg-[#F4F4F4] transition-colors align-top">
                             <td class="py-3.5 px-4">
                                 <span class="font-bold font-mono text-[#111111] block">{{ $m->match_date->format('d M Y') }}</span>
                                 <span class="bg-[#FF8C00] text-[#111111] text-[10px] font-mono font-bold px-2 py-0.5 uppercase mt-1 inline-block border border-[#111111]">{{ $m->match_type }}</span>
@@ -64,7 +64,7 @@
                                 @endif
 
                                 @if($totalSquad > 0)
-                                    <details class="mt-2.5 border-2 border-[#111111] bg-[#FFFACD]">
+                                    <details class="mt-2.5 border-2 border-[#111111] bg-[#F4F4F4]">
                                         <summary class="cursor-pointer px-3 py-2 text-[11px] font-mono font-bold text-[#111111] hover:bg-[#FFD700] transition-colors select-none">
                                             Lihat Skuad Laga ({{ count($startersList) }} Inti{{ count($subsList) > 0 ? ' + ' . count($subsList) . ' Cadangan' : '' }} &middot; {{ $m->formation ?? '4-3-3' }})
                                         </summary>
@@ -75,7 +75,7 @@
                                                 </div>
                                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                                                     @foreach($startersList as $slot)
-                                                        <div class="flex items-center justify-between gap-2 px-2 py-1.5 bg-[#FFFACD] border border-[#111111]">
+                                                        <div class="flex items-center justify-between gap-2 px-2 py-1.5 bg-[#F4F4F4] border border-[#111111]">
                                                             <span class="font-medium text-[#111111] truncate">
                                                                 <strong class="font-mono text-[#525252] mr-1">{{ str_pad((string) ($slot['slot'] ?? $loop->iteration), 2, '0', STR_PAD_LEFT) }}.</strong>
                                                                 {{ $slot['player_name'] ?? '-' }}
@@ -150,7 +150,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" aria-label="Hapus pertandingan {{ $m->match_title }}"
-                                                class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Pertandingan">
+                                                class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#DC2626] hover:text-white border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Pertandingan">
                                             <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                         </button>
                                     </form>
@@ -197,7 +197,7 @@
             @csrf
 
             @if($errors->any())
-                <div class="bg-[#FEE2E2] border-2 border-[#111111] border-l-[6px] border-l-[#C83600] p-3 text-xs text-[#991B1B] font-bold">
+                <div class="bg-[#FEE2E2] border-2 border-[#111111] border-l-[6px] border-l-[#DC2626] p-3 text-xs text-[#991B1B] font-bold">
                     <ul class="list-disc list-inside space-y-1">
                         @foreach($errors->all() as $err)
                             <li>{{ $err }}</li>

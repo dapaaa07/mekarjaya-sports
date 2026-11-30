@@ -29,7 +29,7 @@
 
                 <button type="button"
                         onclick="openRejectModal({{ $registration->id }}, '{{ addslashes($registration->full_name) }}', '{{ $registration->registration_code }}')"
-                        class="min-h-[44px] px-4 py-2 bg-[#CC0000] hover:bg-[#991B1B] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
+                        class="min-h-[44px] px-4 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     <span>Tolak Pendaftaran</span>
                 </button>
@@ -209,7 +209,7 @@
                             </div>
                         </div>
 
-                        <div class="p-3 bg-[#FFFACD] border-2 border-[#111111] flex items-start gap-3">
+                        <div class="p-3 bg-[#F4F4F4] border-2 border-[#111111] flex items-start gap-3">
                             <i class="fa-solid fa-triangle-exclamation text-[#C83600] text-base shrink-0 mt-0.5" aria-hidden="true"></i>
                             <p class="text-xs text-[#525252] leading-relaxed">
                                 <strong class="text-[#111111]">Instruksi Pelatih Fisik &amp; Medis:</strong> Harap verifikasi kembali riwayat kondisi fisik ini dengan orang tua saat tes fisik awal, terutama mengenai porsi lari endurance, riwayat asma, alergi obat, atau cedera sendi/tulang yang pernah dialami.
@@ -233,7 +233,7 @@
 
             <!-- BIODATA CALON SISWA -->
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#FFFACD] flex items-center justify-between gap-3">
+                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#F4F4F4] flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-[#111111] flex items-center gap-2">
                         <i class="fa-solid fa-id-card text-[#C83600]" aria-hidden="true"></i>
                         Biodata Lengkap Calon Siswa
@@ -292,7 +292,7 @@
 
             <!-- DATA FISIK & POSTUR ATLET -->
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#FFFACD] flex items-center justify-between gap-3">
+                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#F4F4F4] flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-[#111111] flex items-center gap-2">
                         <i class="fa-solid fa-child-reaching text-[#C83600]" aria-hidden="true"></i>
                         Postur Fisik &amp; Ukuran Jersey Tim
@@ -304,7 +304,7 @@
                 </div>
 
                 <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] text-center space-y-1">
+                    <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] text-center space-y-1">
                         <span class="text-[11px] font-mono uppercase text-[#525252] block">Tinggi Badan</span>
                         <span class="text-2xl font-bold font-mono text-[#111111] block">
                             {{ $registration->height_cm ? $registration->height_cm . ' cm' : '-' }}
@@ -312,7 +312,7 @@
                         <span class="text-[10px] text-[#525252] block">Postur Vertikal</span>
                     </div>
 
-                    <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] text-center space-y-1">
+                    <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] text-center space-y-1">
                         <span class="text-[11px] font-mono uppercase text-[#525252] block">Berat Badan</span>
                         <span class="text-2xl font-bold font-mono text-[#111111] block">
                             {{ $registration->weight_kg ? $registration->weight_kg . ' kg' : '-' }}
@@ -364,7 +364,7 @@
                         </a>
 
                         <a href="tel:{{ preg_replace('/[^0-9+]/', '', $registration->parent_phone) }}"
-                           class="w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-[#FFFACD] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors">
+                           class="w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-[#F4F4F4] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors">
                             <i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
                             <span>Hubungi via Panggilan Telepon</span>
                         </a>
@@ -374,7 +374,7 @@
 
             <!-- DOKUMEN KARTU KELUARGA (KK) -->
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#FFFACD] flex items-center justify-between gap-3">
+                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#F4F4F4] flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-[#111111] flex items-center gap-2">
                         <i class="fa-solid fa-file-contract text-[#C83600]" aria-hidden="true"></i>
                         Dokumen Kartu Keluarga (KK)
@@ -393,13 +393,13 @@
                         @endphp
 
                         @if($isImage)
-                            <div class="border-2 border-[#111111] overflow-hidden bg-[#FFFACD] max-h-72 flex items-center justify-center">
+                            <div class="border-2 border-[#111111] overflow-hidden bg-[#F4F4F4] max-h-72 flex items-center justify-center">
                                 <img src="{{ asset('storage/' . $registration->kk_document) }}"
                                      alt="Dokumen KK {{ $registration->full_name }}"
                                      class="w-full h-auto max-h-72 object-contain hover:scale-105 transition-transform duration-200">
                             </div>
                         @else
-                            <div class="p-6 border-2 border-[#111111] bg-[#FFFACD] text-center space-y-2">
+                            <div class="p-6 border-2 border-[#111111] bg-[#F4F4F4] text-center space-y-2">
                                 <i class="fa-solid fa-file-pdf text-4xl text-[#C83600]" aria-hidden="true"></i>
                                 <p class="text-xs font-mono font-bold text-[#111111]">Dokumen Berkas (PDF / Non-Image)</p>
                             </div>
@@ -412,7 +412,7 @@
                                 <span>Buka Dokumen Penuh</span>
                             </a>
                             <a href="{{ asset('storage/' . $registration->kk_document) }}" download
-                               class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#FFFACD] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                               class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#F4F4F4] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
                                 <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
                                 <span>Unduh</span>
                             </a>
@@ -494,7 +494,7 @@
     <form id="reject-registration-form" action="{{ route('admin.registrations.reject', $registration->id) }}" method="POST" class="p-5 space-y-4 bg-white text-xs">
         @csrf
 
-        <div class="p-3 bg-[#FFFACD] border-2 border-[#111111] space-y-1">
+        <div class="p-3 bg-[#F4F4F4] border-2 border-[#111111] space-y-1">
             <span class="text-[10px] font-mono uppercase text-[#525252] block">Calon Siswa:</span>
             <div class="font-bold text-sm text-[#111111]" id="reject-modal-player-name">{{ $registration->full_name }}</div>
             <div class="text-xs font-mono text-[#C83600] font-bold" id="reject-modal-reg-code">{{ $registration->registration_code }}</div>
@@ -535,7 +535,7 @@
             <button type="button" onclick="closeRejectModal()" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
                 Batal
             </button>
-            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#FF4500] text-black border-2 border-[#111111] font-bold text-xs hover:bg-[#E03E00] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
+            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white border-2 border-[#111111] font-bold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
                 <span>Tolak &amp; Siapkan Pesan WA</span>
             </button>

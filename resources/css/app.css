@@ -5,17 +5,20 @@
     --font-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* Warm Solar Palette Tokens (WCAG Verified) */
-    --color-red: #FF4500;
-    --color-red-hover: #E03E00;
-    --color-red-ink: #C83600;
-    --color-blue: #FF8C00;
-    --color-blue-hover: #FFA500;
-    --color-yellow: #FFD700;
-    --color-yellow-hover: #FFA500;
+    /* Warm Solar Brand & Semantic Color Tokens (WCAG Verified) */
+    --color-brand-cream: #FFFACD;
+    --color-brand-gold: #FFD700;
+    --color-brand-amber: #FFA500;
+    --color-brand-orange: #FF8C00;
+    --color-brand-primary: #FF4500;
+    --color-brand-primary-hover: #E03E00;
+    --color-brand-ink: #C83600;
+    --color-semantic-success: #166534;
+    --color-semantic-danger: #DC2626;
+    --color-semantic-warning: #FFD700;
     --color-ink: #111111;
     --color-surface: #FFFFFF;
-    --color-surface-muted: #FFFACD;
+    --color-surface-muted: #F4F4F4;
     --color-muted: #525252;
     --color-muted-dark: #D4D4D4;
 }
@@ -88,7 +91,7 @@ input.ds-input:user-invalid,
 select.ds-input:user-invalid,
 textarea.ds-input:user-invalid,
 .ds-input.user-invalid-fallback {
-    border-color: #C83600;
+    border-color: #DC2626;
     background-color: #FEF2F2;
 }
 
@@ -296,7 +299,7 @@ textarea.ds-input:user-valid {
     }
 
     .badge-secondary {
-        background-color: #FFFACD;
+        background-color: #F4F4F4;
         color: #111111;
         border: 1.5px solid #111111;
         border-radius: 0px;

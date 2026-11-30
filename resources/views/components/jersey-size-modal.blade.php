@@ -22,7 +22,7 @@
 
     <div class="p-5 sm:p-6 overflow-y-auto flex-1 min-h-0 text-sm text-[#111111] space-y-6 leading-relaxed bg-white">
 
-        <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] flex items-start gap-3.5">
+        <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] flex items-start gap-3.5">
             <div class="w-10 h-10 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center shrink-0">
                 <i class="fa-solid fa-shirt text-sm" aria-hidden="true"></i>
             </div>
@@ -56,7 +56,7 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y-2 divide-[#111111] bg-white font-mono">
-                        <tr id="jersey-row-S" class="hover:bg-[#FFFACD] transition-colors">
+                        <tr id="jersey-row-S" class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="p-3 text-center font-bold">
                                 <span class="px-2 py-0.5 bg-[#111111] text-[#FFD700] border border-[#111111]">S</span>
                             </td>
@@ -74,7 +74,7 @@
                                 </button>
                             </td>
                         </tr>
-                        <tr id="jersey-row-M" class="hover:bg-[#FFFACD] transition-colors">
+                        <tr id="jersey-row-M" class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="p-3 text-center font-bold">
                                 <span class="px-2 py-0.5 bg-[#FF8C00] text-[#111111] border border-[#111111]">M</span>
                             </td>
@@ -92,7 +92,7 @@
                                 </button>
                             </td>
                         </tr>
-                        <tr id="jersey-row-L" class="hover:bg-[#FFFACD] transition-colors">
+                        <tr id="jersey-row-L" class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="p-3 text-center font-bold">
                                 <span class="px-2 py-0.5 bg-[#FF4500] text-black border border-[#111111]">L</span>
                             </td>
@@ -110,7 +110,7 @@
                                 </button>
                             </td>
                         </tr>
-                        <tr id="jersey-row-XL" class="hover:bg-[#FFFACD] transition-colors">
+                        <tr id="jersey-row-XL" class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="p-3 text-center font-bold">
                                 <span class="px-2 py-0.5 bg-[#111111] text-white border border-[#111111]">XL</span>
                             </td>
@@ -128,7 +128,7 @@
                                 </button>
                             </td>
                         </tr>
-                        <tr id="jersey-row-XXL" class="hover:bg-[#FFFACD] transition-colors">
+                        <tr id="jersey-row-XXL" class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="p-3 text-center font-bold">
                                 <span class="px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111]">XXL</span>
                             </td>
@@ -152,7 +152,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <div class="border-2 border-[#111111] p-4 bg-[#FFFACD] space-y-2">
+            <div class="border-2 border-[#111111] p-4 bg-[#F4F4F4] space-y-2">
                 <h5 class="font-bold text-xs uppercase tracking-wider text-[#111111] flex items-center gap-2">
                     <span class="w-5 h-5 bg-[#111111] text-white flex items-center justify-center text-[10px] font-mono">1</span>
                     Cara Mengukur Lebar Dada (Width)
@@ -162,7 +162,7 @@
                 </p>
             </div>
 
-            <div class="border-2 border-[#111111] p-4 bg-[#FFFACD] space-y-2">
+            <div class="border-2 border-[#111111] p-4 bg-[#F4F4F4] space-y-2">
                 <h5 class="font-bold text-xs uppercase tracking-wider text-[#111111] flex items-center gap-2">
                     <span class="w-5 h-5 bg-[#FF8C00] text-[#111111] flex items-center justify-center text-[10px] font-mono">2</span>
                     Cara Mengukur Panjang Baju (Length)
@@ -175,7 +175,7 @@
 
     </div>
 
-    <div class="p-4 sm:p-5 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FFFACD] shrink-0">
+    <div class="p-4 sm:p-5 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F4F4F4] shrink-0">
         <span class="text-xs font-mono text-[#525252]">
             Apparel SSB Mekar Jaya &bull; Subang
         </span>
@@ -299,7 +299,7 @@
 
             if (rec) {
                 helperBox.innerHTML = `
-                    <div class="mt-2 p-2 bg-[#FFFACD] border-2 border-[#111111] text-[11px] flex items-center justify-between gap-2">
+                    <div class="mt-2 p-2 bg-[#F4F4F4] border-2 border-[#111111] text-[11px] flex items-center justify-between gap-2">
                         <span>Saran otomatis berdasarkan postur: <strong class="font-mono text-[#C83600] font-bold">Size ${rec}</strong></span>
                         <button type="button" onclick="selectJerseySize('${rec}')" class="px-2 py-0.5 bg-[#111111] text-[#FFD700] font-mono font-bold hover:bg-[#FF8C00] hover:text-[#111111] transition-colors">
                             Terapkan

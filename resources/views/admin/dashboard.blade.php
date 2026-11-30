@@ -78,7 +78,7 @@
                     <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Presensi Hari Ini</span>
                     <span class="text-4xl font-bold font-mono text-[#111111] mt-2 block">{{ $todayHadir }}</span>
                 </div>
-                <div class="w-11 h-11 bg-[#FFFACD] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-lg shrink-0">
+                <div class="w-11 h-11 bg-[#F4F4F4] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-lg shrink-0">
                     <i class="fa-solid fa-clipboard-user" aria-hidden="true"></i>
                 </div>
             </div>
@@ -112,7 +112,7 @@
                     </div>
                 </div>
             </div>
-            <div class="lg:col-span-5 p-5 sm:p-6 bg-[#FFFACD] flex flex-wrap items-center justify-between gap-3">
+            <div class="lg:col-span-5 p-5 sm:p-6 bg-[#F4F4F4] flex flex-wrap items-center justify-between gap-3">
                 <span class="text-xs font-mono font-bold text-[#111111] uppercase">Aksi Cepat Hari Ini</span>
                 <div class="flex flex-wrap items-center gap-2">
                     <a href="{{ route('admin.schedules.index') }}" class="btn-blue text-xs py-2 px-3.5">
@@ -176,7 +176,7 @@
                                 elseif ($age > 14 && $age <= 16) $kuLabel = 'U-16';
                                 elseif ($age > 16) $kuLabel = 'U-18';
                             @endphp
-                            <tr class="hover:bg-[#FFFACD] transition-colors">
+                            <tr class="hover:bg-[#F4F4F4] transition-colors">
                                 <td class="p-3.5 font-bold text-[#111111]">
                                     <span class="px-2.5 py-1 bg-[#111111] text-[#FFD700] font-mono font-bold text-xs inline-block">
                                         {{ $py->birth_year }}
@@ -221,7 +221,7 @@
                 @if($recentRegs->count() > 0)
                     <div class="space-y-3">
                         @foreach($recentRegs as $reg)
-                            <div class="p-4 border-2 border-[#111111] bg-[#FFFACD] space-y-2.5">
+                            <div class="p-4 border-2 border-[#111111] bg-[#F4F4F4] space-y-2.5">
                                 <div class="flex justify-between items-start gap-2">
                                     <div>
                                         <h4 class="font-bold text-[#111111] text-xs">{{ $reg->full_name }}</h4>

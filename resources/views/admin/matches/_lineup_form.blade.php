@@ -49,7 +49,7 @@
     </div>
 
     <!-- Starting XI Header -->
-    <div class="bg-[#FFFACD] border-2 border-[#111111] p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div class="bg-[#F4F4F4] border-2 border-[#111111] p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div>
             <strong class="font-mono uppercase text-[#111111] block">Susunan Starting XI (11 Pemain Inti)</strong>
             <span class="text-[11px] text-[#525252]">Wajib 11 pemain berbeda dan tepat 1 pemain di posisi Kiper inti.</span>
@@ -107,7 +107,7 @@
 
     <!-- Substitutes Section -->
     <div class="border-t-2 border-[#111111] pt-4 space-y-3">
-        <div class="bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
                 <strong class="font-mono uppercase text-[#111111] block">Daftar Pemain Cadangan (Substitutes)</strong>
                 <span class="text-[11px] text-[#525252]">Opsional, dapat ditambah hingga 15 pemain dan harus berbeda dari Starting XI.</span>
@@ -160,7 +160,7 @@
                     <div class="col-span-3 sm:col-span-1 flex justify-end">
                         <button type="button" onclick="removeSubstituteRow(this, '{{ $prefix }}')"
                                 aria-label="Hapus slot cadangan"
-                                class="w-11 h-11 bg-white hover:bg-[#FF4500] hover:text-[#000000] text-[#991B1B] border-2 border-[#111111] flex items-center justify-center cursor-pointer transition-colors">
+                                class="w-11 h-11 bg-white hover:bg-[#DC2626] hover:text-white text-[#991B1B] border-2 border-[#111111] flex items-center justify-center cursor-pointer transition-colors">
                             <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -200,7 +200,7 @@
                 <div class="col-span-3 sm:col-span-1 flex justify-end">
                     <button type="button" onclick="removeSubstituteRow(this, '{{ $prefix }}')"
                             aria-label="Hapus slot cadangan"
-                            class="w-11 h-11 bg-white hover:bg-[#FF4500] hover:text-[#000000] text-[#991B1B] border-2 border-[#111111] flex items-center justify-center cursor-pointer transition-colors">
+                            class="w-11 h-11 bg-white hover:bg-[#DC2626] hover:text-white text-[#991B1B] border-2 border-[#111111] flex items-center justify-center cursor-pointer transition-colors">
                         <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                     </button>
                 </div>

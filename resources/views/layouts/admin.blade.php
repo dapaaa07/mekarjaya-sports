@@ -152,7 +152,7 @@
     </aside>
 
     <!-- Main Content Layout -->
-    <div class="flex-grow flex flex-col min-w-0 overflow-x-hidden lg:pl-64 print-reset-pl bg-[#FFFACD]">
+    <div class="flex-grow flex flex-col min-w-0 overflow-x-hidden lg:pl-64 print-reset-pl bg-[#F4F4F4]">
 
         <!-- Top Navbar Header -->
         @php
@@ -218,7 +218,7 @@
                                             ? 'bg-[#DCFCE7] text-[#14532D] border-[#166534]'
                                             : 'bg-[#FEE2E2] text-[#991B1B] border-[#991B1B]',
                                         'training_reminder' => 'bg-[#FF8C00] text-[#111111] border-[#111111]',
-                                        default => 'bg-[#FFFACD] text-[#111111] border-[#111111]',
+                                        default => 'bg-[#F4F4F4] text-[#111111] border-[#111111]',
                                     };
                                 @endphp
                                 <div class="p-3.5 {{ $isUnread ? 'bg-[#FEF9C3]/60 border-l-[6px] border-l-[#FF4500]' : 'bg-white' }}">
@@ -263,7 +263,7 @@
                                         @if($isUnread)
                                             <form action="{{ route('admin.notifications.read', $notif->id) }}" method="POST" class="inline">
                                                 @csrf
-                                                <button type="submit" class="min-h-[44px] px-3 py-1 bg-white hover:bg-[#FFFACD] text-[#111111] border border-[#111111] font-mono font-bold text-[11px] cursor-pointer">
+                                                <button type="submit" class="min-h-[44px] px-3 py-1 bg-white hover:bg-[#F4F4F4] text-[#111111] border border-[#111111] font-mono font-bold text-[11px] cursor-pointer">
                                                     Dibaca
                                                 </button>
                                             </form>
@@ -298,7 +298,7 @@
         </header>
 
         <!-- Main Workspace Area -->
-        <main class="p-4 sm:p-6 lg:p-8 flex-grow bg-[#FFFACD]">
+        <main class="p-4 sm:p-6 lg:p-8 flex-grow bg-[#F4F4F4]">
             <!-- Flash & Validation Alerts -->
             @if(session('success'))
                 <x-alert type="success" title="Berhasil" class="mb-6">
@@ -329,7 +329,7 @@
                             @endif
                         </div>
                     </div>
-                    <p class="text-xs font-mono text-[#111111] bg-[#FFFACD] border border-[#111111] p-3 leading-relaxed">{{ $waInfo['message'] ?? '' }}</p>
+                    <p class="text-xs font-mono text-[#111111] bg-[#F4F4F4] border border-[#111111] p-3 leading-relaxed">{{ $waInfo['message'] ?? '' }}</p>
                 </div>
             @endif
 

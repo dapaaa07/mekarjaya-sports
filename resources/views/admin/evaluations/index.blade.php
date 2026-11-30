@@ -96,7 +96,7 @@
                             $accumulated = $player->accumulated_stats;
                             $avg = $accumulated->average_score;
                         @endphp
-                        <tr class="hover:bg-[#FFFACD] transition-colors">
+                        <tr class="hover:bg-[#F4F4F4] transition-colors">
                             <td class="p-4">
                                 <span class="font-bold text-[#111111] text-sm block">{{ $player->full_name }}</span>
                                 <span class="text-xs font-mono text-[#525252]">{{ $player->nis }}</span>
