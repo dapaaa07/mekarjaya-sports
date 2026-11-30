@@ -12,7 +12,7 @@
             <h2 class="font-bold text-[#111111] text-lg">Input Data Pemain Baru</h2>
             <p class="text-xs text-[#525252]">Tahun kelahiran akan otomatis diklasifikasikan ke Kelompok Umur (KU).</p>
         </div>
-        <a href="{{ route('admin.players.index') }}" class="text-xs font-mono font-bold text-[#0000FF] hover:underline inline-flex items-center gap-1 min-h-[40px]">
+        <a href="{{ route('admin.players.index') }}" class="text-xs font-mono font-bold text-[#C83600] hover:underline inline-flex items-center gap-1 min-h-[40px]">
             &larr; Kembali Ke List
         </a>
     </div>
@@ -46,7 +46,7 @@
                 <label for="birth_date" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Tanggal Lahir * (Penentu KU)</label>
                 <input type="date" id="birth_date" name="birth_date" required value="{{ old('birth_date') }}"
                        class="ds-input text-sm font-bold">
-                <div id="admin-ku-helper" class="hidden mt-1.5 px-2.5 py-1 bg-[#FFFF00] border border-[#111111] text-[11px] font-mono font-bold text-[#111111]"></div>
+                <div id="admin-ku-helper" class="hidden mt-1.5 px-2.5 py-1 bg-[#FFD700] border border-[#111111] text-[11px] font-mono font-bold text-[#111111]"></div>
             </div>
 
             <div>
@@ -67,7 +67,7 @@
                 <div class="flex items-center justify-between mb-1.5">
                     <label for="jersey_size" class="block font-bold text-[#111111] uppercase tracking-wider text-xs">Ukuran Jersey *</label>
                     <button type="button" onclick="openJerseyModal()"
-                            class="text-xs text-[#0000FF] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
+                            class="text-xs text-[#C83600] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
                         <i class="fa-solid fa-ruler-combined text-[11px]" aria-hidden="true"></i> Panduan Ukuran
                     </button>
                 </div>

@@ -11,28 +11,28 @@
     <div class="bg-[#111111] text-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] dark-surface">
         <!-- 3-color top bar -->
         <div class="grid grid-cols-12 h-2 border-b-2 border-[#FFFFFF]" aria-hidden="true">
-            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#FFFF00]"></div>
+            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FFD700]"></div>
         </div>
 
         <div class="p-6 sm:p-8 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-6">
 
             <div class="flex items-start sm:items-center gap-5">
-                <div class="w-16 h-16 bg-[#0000FF] text-white font-mono font-bold text-3xl flex items-center justify-center border-2 border-[#FFFFFF] shrink-0">
+                <div class="w-16 h-16 bg-[#FF8C00] text-[#111111] font-mono font-bold text-3xl flex items-center justify-center border-2 border-[#FFFFFF] shrink-0">
                     {{ strtoupper(substr($player->full_name, 0, 1)) }}
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <h2 class="font-bold text-xl sm:text-2xl text-white">{{ $player->full_name }}</h2>
-                        <span class="px-2.5 py-0.5 bg-[#FFFF00] text-[#111111] border border-[#FFFFFF] font-mono font-bold text-xs uppercase">
+                        <span class="px-2.5 py-0.5 bg-[#FFD700] text-[#111111] border border-[#FFFFFF] font-mono font-bold text-xs uppercase">
                             {{ $player->position }}
                         </span>
                     </div>
                     <p class="text-xs text-[#D4D4D4] font-mono mt-1">NIS: {{ $player->nis }} | Panggilan: {{ $player->nickname ?? '-' }}</p>
 
                     <div class="flex flex-wrap items-center gap-2 mt-3 text-xs">
-                        <span class="px-3 py-1 bg-[#181818] text-[#FFFF00] font-mono font-bold border border-[#FFFFFF]">
+                        <span class="px-3 py-1 bg-[#181818] text-[#FFD700] font-mono font-bold border border-[#FFFFFF]">
                             Lahir {{ $player->birth_year }} (Usia {{ $player->age }} Thn)
                         </span>
                         <span class="px-3 py-1 bg-[#181818] text-white font-mono border border-[#525252]">
@@ -53,7 +53,7 @@
 
             <div class="no-print flex flex-wrap items-center gap-2">
                 <a href="{{ route('admin.players.print-rapor', $player->id) }}" target="_blank"
-                   class="min-h-[44px] px-4 py-2 bg-[#181818] hover:bg-[#FFFF00] hover:text-[#111111] border-2 border-[#FFFFFF] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                   class="min-h-[44px] px-4 py-2 bg-[#181818] hover:bg-[#FFD700] hover:text-[#111111] border-2 border-[#FFFFFF] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
                     <i class="fa-solid fa-print text-xs" aria-hidden="true"></i> Cetak Rapor
                 </a>
 
@@ -65,7 +65,7 @@
                     $waText = rawurlencode("Halo Bapak/Ibu {$player->parent_name}, kami dari Pengurus SSB Mekar Jaya Subang mengingatkan perihal tagihan SPP bulanan untuk siswa ananda {$player->full_name} (NIS: {$player->nis}). Mohon konfirmasi jika pembayaran telah dilakukan. Terima kasih.");
                 @endphp
                 <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waText }}" target="_blank"
-                   class="min-h-[44px] px-4 py-2 bg-[#FFFF00] hover:bg-[#E6E600] border-2 border-[#FFFFFF] text-[#111111] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                   class="min-h-[44px] px-4 py-2 bg-[#FFD700] hover:bg-[#FFA500] border-2 border-[#FFFFFF] text-[#111111] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
                     <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Pengingat SPP WA
                 </a>
 
@@ -90,9 +90,9 @@
             <!-- Printable Digital ID Card + QR Verification -->
             <div id="admin-digital-card" class="bg-[#111111] text-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] dark-surface print-card-clean">
                 <div class="grid grid-cols-12 h-2 border-b-2 border-[#FFFFFF]" aria-hidden="true">
-                    <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-                    <div class="col-span-4 bg-[#FFFF00] border-r-2 border-[#111111]"></div>
-                    <div class="col-span-3 bg-[#0000FF]"></div>
+                    <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+                    <div class="col-span-4 bg-[#FFD700] border-r-2 border-[#111111]"></div>
+                    <div class="col-span-3 bg-[#FF8C00]"></div>
                 </div>
                 <div class="p-5 space-y-4">
                     <div class="flex items-center justify-between gap-2 border-b border-[#333333] pb-3">
@@ -100,10 +100,10 @@
                             <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports Logo" class="h-9 w-9 object-cover border border-[#FFFFFF]">
                             <div>
                                 <span class="text-xs font-bold text-white block leading-none">KARTU SISWA DIGITAL</span>
-                                <span class="text-[10px] font-mono text-[#FFFF00] uppercase">SSB MEKAR JAYA SUBANG</span>
+                                <span class="text-[10px] font-mono text-[#FFD700] uppercase">SSB MEKAR JAYA SUBANG</span>
                             </div>
                         </div>
-                        <button type="button" onclick="window.print()" class="no-print min-h-[44px] px-3 py-1.5 bg-white hover:bg-[#FFFF00] text-[#111111] border border-[#FFFFFF] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors">
+                        <button type="button" onclick="window.print()" class="no-print min-h-[44px] px-3 py-1.5 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#FFFFFF] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors">
                             <i class="fa-solid fa-print" aria-hidden="true"></i> Cetak Kartu
                         </button>
                     </div>
@@ -114,13 +114,13 @@
                         </div>
                         <div class="min-w-0 space-y-1.5 text-xs">
                             <p class="font-bold text-white text-sm leading-tight truncate">{{ $player->full_name }}</p>
-                            <span class="inline-block px-2 py-0.5 bg-[#181818] text-[#FFFF00] border border-[#FFFFFF] font-mono font-bold text-xs">
+                            <span class="inline-block px-2 py-0.5 bg-[#181818] text-[#FFD700] border border-[#FFFFFF] font-mono font-bold text-xs">
                                 {{ $player->nis }}
                             </span>
                             <p class="text-[11px] font-mono text-[#D4D4D4] leading-snug">
                                 KU: {{ $player->age_category_badge }}
                             </p>
-                            <a href="{{ $player->portal_qr_url }}" target="_blank" class="no-print inline-flex items-center min-h-[44px] gap-1 text-[11px] font-mono text-[#FFFF00] hover:underline">
+                            <a href="{{ $player->portal_qr_url }}" target="_blank" class="no-print inline-flex items-center min-h-[44px] gap-1 text-[11px] font-mono text-[#FFD700] hover:underline">
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i> Buka Portal Ortu
                             </a>
                         </div>
@@ -128,14 +128,14 @@
 
                     <div class="pt-2.5 border-t border-[#333333] text-[10px] font-mono text-[#D4D4D4] flex justify-between items-center gap-2">
                         <span>Scan QR untuk verifikasi &amp; rapor siswa</span>
-                        <span class="text-[#FFFF00] font-bold uppercase">{{ $player->status }}</span>
+                        <span class="text-[#FFD700] font-bold uppercase">{{ $player->status }}</span>
                     </div>
                 </div>
             </div>
 
             <div class="editorial-card p-6 space-y-4">
                 <h3 class="font-bold text-[#111111] text-sm border-b-2 border-[#111111] pb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-id-card text-[#0000FF]" aria-hidden="true"></i> Informasi Pribadi & Orang Tua
+                    <i class="fa-solid fa-id-card text-[#C83600]" aria-hidden="true"></i> Informasi Pribadi & Orang Tua
                 </h3>
 
                 <div class="space-y-2.5 text-xs text-[#111111]">
@@ -178,7 +178,7 @@
                         <div class="flex justify-between items-center pt-3 border-t-2 border-[#111111]">
                             <span class="text-[#525252] font-bold">Dokumen KK:</span>
                             <a href="{{ asset('storage/' . $player->kk_document) }}" target="_blank"
-                               class="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFF00] hover:bg-[#E6E600] text-[#111111] border-2 border-[#111111] text-xs font-bold transition-colors">
+                               class="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold transition-colors">
                                 <i class="fa-solid fa-file-image" aria-hidden="true"></i> Lihat Dokumen KK
                             </a>
                         </div>
@@ -195,7 +195,7 @@
                 @if($attendances->count() > 0)
                     <div class="space-y-2">
                         @foreach($attendances as $att)
-                            <div class="flex justify-between items-center p-3 bg-[#F4F4F4] border-2 border-[#111111] text-xs">
+                            <div class="flex justify-between items-center p-3 bg-[#FFFACD] border-2 border-[#111111] text-xs">
                                 <span class="font-mono font-bold text-[#111111]">{{ date('d M Y', strtotime($att->date)) }}</span>
                                 @if($att->status == 'hadir')
                                     <span class="badge-success uppercase font-mono">Hadir</span>
@@ -222,9 +222,9 @@
             <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2 flex-wrap">
-                        <i class="fa-solid fa-chart-pie text-[#0000FF]" aria-hidden="true"></i> Diagram Radar Rapor Performa Pemain
+                        <i class="fa-solid fa-chart-pie text-[#C83600]" aria-hidden="true"></i> Diagram Radar Rapor Performa Pemain
                         @if($evaluation && ($evaluation->is_accumulated ?? false))
-                            <span class="bg-[#0000FF] text-white text-[11px] font-mono font-bold px-2 py-0.5 border border-[#111111]">
+                            <span class="bg-[#FF8C00] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 border border-[#111111]">
                                 Akumulasi {{ $evaluation->matches_count }} Laga
                             </span>
                         @endif
@@ -250,34 +250,34 @@
             <!-- Score breakdown grid -->
             @if($evaluation)
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 border-t-2 border-[#111111] pt-4 text-xs">
-                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Passing / Operan</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->passing_score }}</span>
                     </div>
-                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Dribbling / Giring</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->dribbling_score }}</span>
                     </div>
-                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Shooting / Tendangan</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->shooting_score }}</span>
                     </div>
-                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Fisik & Ketahanan</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->physical_score }}</span>
                     </div>
-                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Kedisiplinan</span>
-                        <span class="text-2xl font-bold text-[#0000FF] font-mono">{{ $evaluation->discipline_score }}</span>
+                        <span class="text-2xl font-bold text-[#C83600] font-mono">{{ $evaluation->discipline_score }}</span>
                     </div>
-                    <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] text-center">
+                    <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] text-center">
                         <span class="text-[#525252] block text-[11px] font-bold">Pemahaman Taktik</span>
                         <span class="text-2xl font-bold text-[#111111] font-mono">{{ $evaluation->tactical_score }}</span>
                     </div>
                 </div>
 
                 @if($evaluation->coach_notes)
-                    <div class="bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#0000FF] p-4 text-xs text-[#111111] space-y-1">
+                    <div class="bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-4 text-xs text-[#111111] space-y-1">
                         <span class="font-mono font-bold block text-[#111111] uppercase tracking-wider">Catatan Evaluasi Pelatih</span>
                         <p class="text-[#525252] text-sm">"{{ $evaluation->coach_notes }}"</p>
                     </div>
@@ -299,7 +299,7 @@
 
         @if(Auth::user()?->isAdmin())
         <!-- Left Form: Record SPP Payment (5 Cols) -->
-        <div class="lg:col-span-5 no-print editorial-card p-6 border-t-[6px] border-t-[#FF0000] space-y-5">
+        <div class="lg:col-span-5 no-print editorial-card p-6 border-t-[6px] border-t-[#FF4500] space-y-5">
             @php
                 $curPaid = $player->getTotalSppPaidForMonth();
                 $curShortage = $player->getSppShortageForMonth();
@@ -310,7 +310,7 @@
             <div class="flex items-start justify-between gap-3 border-b-2 border-[#111111] pb-3.5">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base flex items-center gap-2">
-                        <i class="fa-solid fa-receipt text-[#CC0000]" aria-hidden="true"></i> Catat Pembayaran SPP
+                        <i class="fa-solid fa-receipt text-[#C83600]" aria-hidden="true"></i> Catat Pembayaran SPP
                     </h3>
                     <p class="text-xs text-[#525252] mt-0.5">
                         Tarif standar kelompok umur {{ $player->age_category?->code ?? $player->age_category_badge }}: <strong class="font-mono text-[#111111]">Rp {{ number_format($player->default_monthly_fee, 0, ',', '.') }}</strong>/bulan
@@ -411,15 +411,15 @@
         @endif
 
         <!-- Right Table: SPP Payment History Ledger (7 or 12 Cols) -->
-        <div class="{{ Auth::user()?->isAdmin() ? 'lg:col-span-7' : 'lg:col-span-12' }} editorial-card p-6 border-t-[6px] border-t-[#0000FF] space-y-5">
+        <div class="{{ Auth::user()?->isAdmin() ? 'lg:col-span-7' : 'lg:col-span-12' }} editorial-card p-6 border-t-[6px] border-t-[#FF8C00] space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-3.5">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base flex items-center gap-2">
-                        <i class="fa-solid fa-clock-rotate-left text-[#0000FF]" aria-hidden="true"></i> Riwayat Pembayaran SPP
+                        <i class="fa-solid fa-clock-rotate-left text-[#C83600]" aria-hidden="true"></i> Riwayat Pembayaran SPP
                     </h3>
                     <p class="text-xs text-[#525252] mt-0.5">Catatan historis iuran bulanan siswa per periode.</p>
                 </div>
-                <div class="px-3 py-1.5 bg-[#111111] text-[#FFFF00] font-mono text-xs font-bold border border-[#111111]">
+                <div class="px-3 py-1.5 bg-[#111111] text-[#FFD700] font-mono text-xs font-bold border border-[#111111]">
                     Total: Rp {{ number_format($sppPayments->sum('jumlah'), 0, ',', '.') }}
                 </div>
             </div>
@@ -445,7 +445,7 @@
                                     $periodTotal = $sppPayments->where('periode_bulan', $payment->periode_bulan)->where('periode_tahun', $payment->periode_tahun)->sum('jumlah');
                                     $isPeriodLunas = $periodTotal >= $player->default_monthly_fee;
                                 @endphp
-                                <tr class="hover:bg-[#F4F4F4] transition-colors">
+                                <tr class="hover:bg-[#FFFACD] transition-colors">
                                     <td class="p-3.5 font-bold font-mono">
                                         {{ $payment->period_label }}
                                         <div class="mt-1 flex flex-wrap items-center gap-1">
@@ -455,7 +455,7 @@
                                                 <span class="inline-block px-1.5 py-0.5 text-[10px] bg-[#FEF3C7] text-[#92400E] border border-[#92400E] font-bold uppercase">Belum Lunas (-Rp {{ number_format($player->default_monthly_fee - $periodTotal, 0, ',', '.') }})</span>
                                             @endif
                                             @if($payment->periode_bulan === (int) now()->month && $payment->periode_tahun === (int) now()->year)
-                                                <span class="inline-block px-1.5 py-0.5 text-[10px] bg-[#111111] text-[#FFFF00] font-mono font-bold uppercase">Bulan Berjalan</span>
+                                                <span class="inline-block px-1.5 py-0.5 text-[10px] bg-[#111111] text-[#FFD700] font-mono font-bold uppercase">Bulan Berjalan</span>
                                             @endif
                                         </div>
                                     </td>
@@ -482,7 +482,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" aria-label="Hapus pembayaran periode {{ $payment->period_label }}"
-                                                    class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#FF0000] hover:text-[#000000] border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer">
+                                                    class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer">
                                                 <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                             </button>
                                         </form>
@@ -494,7 +494,7 @@
                     </table>
                 </div>
             @else
-                <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#F4F4F4] space-y-2">
+                <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#FFFACD] space-y-2">
                     <i class="fa-solid fa-file-invoice text-2xl text-[#525252]" aria-hidden="true"></i>
                     <p class="text-xs font-bold text-[#111111]">Belum Ada Riwayat Pembayaran SPP</p>
                     <p class="text-xs text-[#525252]">{{ Auth::user()?->isAdmin() ? 'Gunakan formulir di sebelah kiri untuk mencatat pembayaran SPP siswa ini.' : 'Belum ada data pembayaran yang tercatat oleh administrasi.' }}</p>
@@ -525,10 +525,10 @@
                         {{ $evaluation->discipline_score ?? 80 }},
                         {{ $evaluation->tactical_score ?? 70 }}
                     ],
-                    backgroundColor: 'rgba(0, 0, 255, 0.14)',
-                    borderColor: '#0000FF',
+                    backgroundColor: 'rgba(255, 140, 0, 0.14)',
+                    borderColor: '#FF8C00',
                     borderWidth: 2,
-                    pointBackgroundColor: '#FF0000',
+                    pointBackgroundColor: '#FF4500',
                     pointBorderColor: '#111111',
                     pointBorderWidth: 1.5,
                     pointRadius: 4,

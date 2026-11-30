@@ -5,17 +5,17 @@
     --font-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* De Stijl Abstrato Color Tokens (WCAG Verified) */
-    --color-red: #FF0000;
-    --color-red-hover: #EB0000;
-    --color-red-ink: #CC0000;
-    --color-blue: #0000FF;
-    --color-blue-hover: #0000D6;
-    --color-yellow: #FFFF00;
-    --color-yellow-hover: #E6E600;
+    /* Warm Solar Palette Tokens (WCAG Verified) */
+    --color-red: #FF4500;
+    --color-red-hover: #E03E00;
+    --color-red-ink: #C83600;
+    --color-blue: #FF8C00;
+    --color-blue-hover: #FFA500;
+    --color-yellow: #FFD700;
+    --color-yellow-hover: #FFA500;
     --color-ink: #111111;
     --color-surface: #FFFFFF;
-    --color-surface-muted: #F4F4F4;
+    --color-surface-muted: #FFFACD;
     --color-muted: #525252;
     --color-muted-dark: #D4D4D4;
 }
@@ -50,13 +50,13 @@
 
     /* High-visibility keyboard focus indicator (R-32 + modern-web-guidance) */
     :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-        outline: 2px solid #0000FF;
+        outline: 2px solid #FF4500;
         outline-offset: 2px;
     }
 
-    /* Dark section focus ring override for 17.58:1 visibility */
+    /* Dark section focus ring override */
     .dark-surface :is(a, button, input, select, textarea):focus-visible {
-        outline: 2px solid #FFFF00;
+        outline: 2px solid #FFD700;
         outline-offset: 2px;
     }
 }
@@ -88,7 +88,7 @@ input.ds-input:user-invalid,
 select.ds-input:user-invalid,
 textarea.ds-input:user-invalid,
 .ds-input.user-invalid-fallback {
-    border-color: #CC0000;
+    border-color: #C83600;
     background-color: #FEF2F2;
 }
 
@@ -112,10 +112,10 @@ textarea.ds-input:user-valid {
         transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms ease-out;
     }
 
-    /* Primary Button: #FF0000 fill + #000000 ink (5.25:1 AA) -> 8% darken #EB0000 hover (4.53:1 AA) */
+    /* Primary Button: #FF4500 fill + #000000 ink (5.49:1 AA) -> #E03E00 hover */
     .btn-primary,
     .btn-fin {
-        background-color: #FF0000;
+        background-color: #FF4500;
         color: #000000;
         border: 2px solid #111111;
         border-radius: 0px;
@@ -135,7 +135,7 @@ textarea.ds-input:user-valid {
 
     .btn-primary:hover,
     .btn-fin:hover {
-        background-color: #EB0000;
+        background-color: #E03E00;
         color: #000000;
         transform: translate(-1px, -1px);
         box-shadow: 2px 3px 0px #111111;
@@ -167,7 +167,7 @@ textarea.ds-input:user-valid {
     }
 
     .btn-secondary:hover {
-        background-color: #FFFF00;
+        background-color: #FFD700;
         color: #111111;
         transform: translate(-1px, -1px);
         box-shadow: 2px 3px 0px #111111;
@@ -178,14 +178,14 @@ textarea.ds-input:user-valid {
         box-shadow: 0 0 0 transparent;
     }
 
-    /* Blue Action Button (#0000FF fill + #FFFFFF text = 8.59:1 AAA) */
+    /* Dark Orange Action Button (#FF8C00 fill + #111111 ink = 8.09:1 AAA) */
     .btn-blue {
-        background-color: #0000FF;
-        color: #FFFFFF;
+        background-color: #FF8C00;
+        color: #111111;
         border: 2px solid #111111;
         border-radius: 0px;
         padding: 12px 20px;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.875rem;
         line-height: 1.25;
         display: inline-flex;
@@ -198,8 +198,8 @@ textarea.ds-input:user-valid {
     }
 
     .btn-blue:hover {
-        background-color: #0000D6;
-        color: #FFFFFF;
+        background-color: #FFA500;
+        color: #111111;
         transform: translate(-1px, -1px);
         box-shadow: 2px 3px 0px #111111;
     }
@@ -209,9 +209,9 @@ textarea.ds-input:user-valid {
         box-shadow: 0 0 0 transparent;
     }
 
-    /* Yellow Action Button (#FFFF00 fill + #111111 ink = 17.58:1 AAA) */
+    /* Gold Action Button (#FFD700 fill + #111111 ink = 13.49:1 AAA) */
     .btn-yellow {
-        background-color: #FFFF00;
+        background-color: #FFD700;
         color: #111111;
         border: 2px solid #111111;
         border-radius: 0px;
@@ -229,7 +229,7 @@ textarea.ds-input:user-valid {
     }
 
     .btn-yellow:hover {
-        background-color: #E6E600;
+        background-color: #FFA500;
         transform: translate(-1px, -1px);
         box-shadow: 2px 3px 0px #111111;
     }
@@ -260,7 +260,7 @@ textarea.ds-input:user-valid {
 
     /* Semantic Sharp Badges */
     .badge-primary {
-        background-color: #FFFF00;
+        background-color: #FFD700;
         color: #111111;
         border: 1.5px solid #111111;
         border-radius: 0px;
@@ -272,8 +272,8 @@ textarea.ds-input:user-valid {
     }
 
     .badge-blue {
-        background-color: #0000FF;
-        color: #FFFFFF;
+        background-color: #FF8C00;
+        color: #111111;
         border: 1.5px solid #111111;
         border-radius: 0px;
         padding: 2px 8px;
@@ -284,7 +284,7 @@ textarea.ds-input:user-valid {
     }
 
     .badge-red {
-        background-color: #FF0000;
+        background-color: #FF4500;
         color: #000000;
         border: 1.5px solid #111111;
         border-radius: 0px;
@@ -296,7 +296,7 @@ textarea.ds-input:user-valid {
     }
 
     .badge-secondary {
-        background-color: #F4F4F4;
+        background-color: #FFFACD;
         color: #111111;
         border: 1.5px solid #111111;
         border-radius: 0px;
@@ -353,7 +353,7 @@ textarea.ds-input:user-valid {
 .destijl-loading-bar {
     width: 40%;
     height: 100%;
-    background: #FFFF00;
+    background: #FFD700;
     animation: destijl-bar-slide 900ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
@@ -456,7 +456,7 @@ textarea.ds-input:user-valid {
     width: 7px;
     height: 7px;
     border-radius: 9999px;
-    background-color: #FFFF00;
+    background-color: #FFD700;
     animation: destijl-pulse-dot 1.8s ease-in-out infinite;
 }
 
@@ -506,7 +506,7 @@ textarea.ds-input:user-valid {
     border-radius: 0px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #FF0000;
+    background: #FF4500;
 }
 
 /* QR Code SVG scaling & crisp print rendering */

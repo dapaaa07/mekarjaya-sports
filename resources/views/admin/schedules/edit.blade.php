@@ -12,7 +12,7 @@
             <h2 class="font-bold text-[#111111] text-lg">Edit Sesi Latihan: {{ $schedule->title }}</h2>
             <p class="text-xs text-[#525252] mt-0.5">Tanggal Sesi: <span class="badge-primary font-mono">{{ $schedule->schedule_date->format('d M Y') }}</span></p>
         </div>
-        <a href="{{ route('admin.schedules.index') }}" class="text-xs font-mono font-bold text-[#0000FF] hover:underline inline-flex items-center gap-1 min-h-[40px]">
+        <a href="{{ route('admin.schedules.index') }}" class="text-xs font-mono font-bold text-[#C83600] hover:underline inline-flex items-center gap-1 min-h-[40px]">
             &larr; Kembali Ke Daftar Jadwal
         </a>
     </div>

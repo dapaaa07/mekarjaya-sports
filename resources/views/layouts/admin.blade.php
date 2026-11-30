@@ -28,15 +28,15 @@
     <div class="lg:hidden no-print bg-[#111111] text-white px-4 py-3 border-b-2 border-[#111111] flex items-center justify-between sticky top-0 z-[100] dark-surface">
         <div class="flex items-center gap-3">
             <button type="button" id="admin-sidebar-toggle" aria-label="Buka menu navigasi admin" aria-expanded="false" aria-controls="admin-sidebar"
-                    class="min-w-[44px] min-h-[44px] border-2 border-[#FFFFFF] bg-[#111111] hover:bg-[#FFFF00] hover:text-[#111111] text-white flex items-center justify-center transition-colors cursor-pointer">
+                    class="min-w-[44px] min-h-[44px] border-2 border-[#FFFFFF] bg-[#111111] hover:bg-[#FFD700] hover:text-[#111111] text-white flex items-center justify-center transition-colors cursor-pointer">
                 <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
             </button>
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
                 <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports Logo" class="h-8 w-8 object-cover border border-[#FFFFFF]">
-                <span class="font-bold text-sm text-white tracking-tight">MEKARJAYA<span class="text-[#FFFF00]">.SPORTS</span></span>
+                <span class="font-bold text-sm text-white tracking-tight">MEKARJAYA<span class="text-[#FFD700]">.SPORTS</span></span>
             </a>
         </div>
-        <span class="text-xs font-mono font-bold text-[#111111] bg-[#FFFF00] px-2.5 py-1 border border-[#FFFFFF] uppercase">
+        <span class="text-xs font-mono font-bold text-[#111111] bg-[#FFD700] px-2.5 py-1 border border-[#FFFFFF] uppercase">
             {{ Auth::user()?->isCoach() ? 'PELATIH' : 'ADMIN' }}
         </span>
     </div>
@@ -49,9 +49,9 @@
 
         <!-- Mondrian Thin Top Ribbon -->
         <div class="grid grid-cols-12 h-2 border-b-2 border-[#FFFFFF] shrink-0" aria-hidden="true">
-            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#FFFF00]"></div>
+            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FFD700]"></div>
         </div>
 
         <!-- Brand Logo -->
@@ -59,14 +59,14 @@
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
                 <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports Logo" class="h-9 w-9 object-cover border-2 border-[#FFFFFF] shrink-0">
                 <div class="min-w-0">
-                    <span class="font-bold text-white text-sm leading-tight block truncate">MEKARJAYA<span class="text-[#FFFF00]">.SPORTS</span></span>
+                    <span class="font-bold text-white text-sm leading-tight block truncate">MEKARJAYA<span class="text-[#FFD700]">.SPORTS</span></span>
                     <span class="text-[10px] font-mono font-bold text-[#D4D4D4] uppercase tracking-widest block">
                         {{ Auth::user()?->isCoach() ? 'PORTAL PELATIH' : 'ADMIN PORTAL' }}
                     </span>
                 </div>
             </a>
             <button type="button" id="close-sidebar-btn" aria-label="Tutup menu admin"
-                    class="lg:hidden min-w-[44px] min-h-[44px] text-white hover:bg-[#FFFF00] hover:text-[#111111] border border-[#525252] flex items-center justify-center cursor-pointer">
+                    class="lg:hidden min-w-[44px] min-h-[44px] text-white hover:bg-[#FFD700] hover:text-[#111111] border border-[#525252] flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
             </button>
         </div>
@@ -74,56 +74,56 @@
         <!-- Navigation Links -->
         <nav aria-label="Menu Portal Pengurus" class="p-3 space-y-1.5 text-xs flex-1 overflow-y-auto min-h-0 custom-scrollbar">
             <a href="{{ route('admin.dashboard') }}"
-               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-[#FF0000] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
                 <i class="fa-solid fa-chart-pie w-4 text-center" aria-hidden="true"></i> Dashboard Utama
             </a>
 
             <!-- Core Solution Feature: Data Pemain -->
             <a href="{{ route('admin.players.index') }}"
-               class="flex items-center justify-between min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.players.*') ? 'bg-[#FF0000] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+               class="flex items-center justify-between min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.players.*') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-users w-4 text-center" aria-hidden="true"></i> Data Pemain Per Tahun
                 </div>
-                <span class="bg-[#FFFF00] text-[#111111] text-[10px] font-mono px-1.5 py-0.5 uppercase font-bold border border-[#111111]">Utama</span>
+                <span class="bg-[#FFD700] text-[#111111] text-[10px] font-mono px-1.5 py-0.5 uppercase font-bold border border-[#111111]">Utama</span>
             </a>
 
             @if(Auth::user()?->isAdmin())
                 <a href="{{ route('admin.registrations.index') }}"
-                   class="flex items-center justify-between min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.registrations.*') ? 'bg-[#FF0000] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+                   class="flex items-center justify-between min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.registrations.*') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
                     <div class="flex items-center gap-3">
                         <i class="fa-solid fa-user-plus w-4 text-center" aria-hidden="true"></i> Pendaftaran Online
                     </div>
                     @php $pendingCnt = \App\Models\Registration::where('status', 'pending')->count(); @endphp
                     @if($pendingCnt > 0)
-                        <span class="bg-[#FFFF00] text-[#111111] font-mono font-bold text-xs px-2 py-0.5 border border-[#111111]">{{ $pendingCnt }}</span>
+                        <span class="bg-[#FFD700] text-[#111111] font-mono font-bold text-xs px-2 py-0.5 border border-[#111111]">{{ $pendingCnt }}</span>
                     @endif
                 </a>
             @endif
 
             <a href="{{ route('admin.schedules.index') }}"
-               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ (request()->routeIs('admin.schedules.*') || request()->routeIs('admin.attendances.*')) ? 'bg-[#FF0000] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ (request()->routeIs('admin.schedules.*') || request()->routeIs('admin.attendances.*')) ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
                 <i class="fa-solid fa-calendar-days w-4 text-center" aria-hidden="true"></i> Kelola Jadwal Latihan
             </a>
 
             <a href="{{ route('admin.evaluations.index') }}"
-               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.evaluations.*') ? 'bg-[#FF0000] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.evaluations.*') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
                 <i class="fa-solid fa-sliders w-4 text-center" aria-hidden="true"></i> Evaluasi Pemain
             </a>
 
             <a href="{{ route('admin.matches.index') }}"
-               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.matches.*') ? 'bg-[#FF0000] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.matches.*') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
                 <i class="fa-solid fa-trophy w-4 text-center" aria-hidden="true"></i> Match Center Laga
             </a>
 
             @if(Auth::user()?->isAdmin())
                 <a href="{{ route('admin.inventories.index') }}"
-                   class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.inventories.*') ? 'bg-[#FF0000] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+                   class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.inventories.*') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
                     <i class="fa-solid fa-boxes-packing w-4 text-center" aria-hidden="true"></i> Inventaris Peralatan
                 </a>
             @endif
 
             <a href="{{ route('home') }}" target="_blank"
-               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 text-[#FFFF00] hover:bg-[#262626] transition-colors mt-5 border-t-2 border-[#333333] pt-4 font-bold">
+               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 text-[#FFD700] hover:bg-[#262626] transition-colors mt-5 border-t-2 border-[#333333] pt-4 font-bold">
                 <i class="fa-solid fa-globe w-4 text-center" aria-hidden="true"></i> Website Publik
             </a>
         </nav>
@@ -131,7 +131,7 @@
         <!-- Sidebar User Footer -->
         <div class="p-4 border-t-2 border-[#333333] bg-[#111111] flex-shrink-0">
             <div class="flex items-center gap-2.5 mb-3 px-1">
-                <div class="w-9 h-9 bg-[#0000FF] text-white font-mono font-bold flex items-center justify-center text-sm border-2 border-[#FFFFFF] shrink-0">
+                <div class="w-9 h-9 bg-[#FF8C00] text-[#111111] font-mono font-bold flex items-center justify-center text-sm border-2 border-[#FFFFFF] shrink-0">
                     {{ strtoupper(substr(Auth::user()->name ?? 'A', 0, 1)) }}
                 </div>
                 <div class="min-w-0">
@@ -144,7 +144,7 @@
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="w-full min-h-[44px] py-2 bg-[#222222] hover:bg-[#FF0000] hover:text-[#000000] text-white border-2 border-[#525252] hover:border-[#FFFFFF] text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                <button type="submit" class="w-full min-h-[44px] py-2 bg-[#222222] hover:bg-[#FF4500] hover:text-[#000000] text-white border-2 border-[#525252] hover:border-[#FFFFFF] text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-right-from-bracket text-xs" aria-hidden="true"></i> Keluar
                 </button>
             </form>
@@ -152,7 +152,7 @@
     </aside>
 
     <!-- Main Content Layout -->
-    <div class="flex-grow flex flex-col min-w-0 overflow-x-hidden lg:pl-64 print-reset-pl bg-[#F4F4F4]">
+    <div class="flex-grow flex flex-col min-w-0 overflow-x-hidden lg:pl-64 print-reset-pl bg-[#FFFACD]">
 
         <!-- Top Navbar Header -->
         @php
@@ -174,11 +174,11 @@
                             aria-expanded="false"
                             aria-controls="admin-notif-panel"
                             aria-label="Notifikasi sistem ({{ $unreadNotifCount }} belum dibaca)"
-                            class="relative min-w-[44px] min-h-[44px] px-3 bg-white hover:bg-[#FFFF00] text-[#111111] border-2 border-[#111111] flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            class="relative min-w-[44px] min-h-[44px] px-3 bg-white hover:bg-[#FFD700] text-[#111111] border-2 border-[#111111] flex items-center justify-center gap-2 transition-colors cursor-pointer">
                         <i class="fa-solid fa-bell text-base" aria-hidden="true"></i>
                         <span class="hidden md:inline text-xs font-bold uppercase tracking-wider">Notifikasi</span>
                         @if($unreadNotifCount > 0)
-                            <span id="admin-notif-badge" class="bg-[#FF0000] text-[#000000] border-2 border-[#111111] font-mono font-bold text-[11px] leading-none px-1.5 py-0.5">
+                            <span id="admin-notif-badge" class="bg-[#FF4500] text-[#000000] border-2 border-[#111111] font-mono font-bold text-[11px] leading-none px-1.5 py-0.5">
                                 {{ $unreadNotifCount > 99 ? '99+' : $unreadNotifCount }}
                             </span>
                         @endif
@@ -192,14 +192,14 @@
                          class="fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-20 sm:top-full sm:mt-2 sm:w-96 max-w-[calc(100vw-2rem)] max-h-[75dvh] flex flex-col bg-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] z-[200]">
                         <div class="px-4 py-3 bg-[#111111] text-white border-b-2 border-[#111111] flex items-center justify-between gap-2 shrink-0">
                             <div class="flex items-center gap-2 min-w-0">
-                                <i class="fa-solid fa-bell text-[#FFFF00] text-sm" aria-hidden="true"></i>
+                                <i class="fa-solid fa-bell text-[#FFD700] text-sm" aria-hidden="true"></i>
                                 <span class="font-bold text-xs uppercase tracking-wider truncate">Notifikasi Sistem</span>
-                                <span class="bg-[#FFFF00] text-[#111111] font-mono font-bold text-[11px] px-1.5 py-0.5 shrink-0">{{ $unreadNotifCount }}</span>
+                                <span class="bg-[#FFD700] text-[#111111] font-mono font-bold text-[11px] px-1.5 py-0.5 shrink-0">{{ $unreadNotifCount }}</span>
                             </div>
                             @if($unreadNotifCount > 0)
                                 <form action="{{ route('admin.notifications.read-all') }}" method="POST" class="shrink-0">
                                     @csrf
-                                    <button type="submit" class="min-h-[44px] px-3 py-1 bg-[#FFFFFF] hover:bg-[#FFFF00] text-[#111111] border border-[#FFFFFF] font-mono font-bold text-[11px] uppercase cursor-pointer">
+                                    <button type="submit" class="min-h-[44px] px-3 py-1 bg-[#FFFFFF] hover:bg-[#FFD700] text-[#111111] border border-[#FFFFFF] font-mono font-bold text-[11px] uppercase cursor-pointer">
                                         Baca Semua
                                     </button>
                                 </form>
@@ -213,15 +213,15 @@
                                     $isUnread = is_null($notif->read_at);
                                     $nType = $nData['type'] ?? 'info';
                                     $badgeStyle = match($nType) {
-                                        'registration_new' => 'bg-[#FFFF00] text-[#111111] border-[#111111]',
+                                        'registration_new' => 'bg-[#FFD700] text-[#111111] border-[#111111]',
                                         'registration_status' => ($nData['status'] ?? '') === 'approved'
                                             ? 'bg-[#DCFCE7] text-[#14532D] border-[#166534]'
                                             : 'bg-[#FEE2E2] text-[#991B1B] border-[#991B1B]',
-                                        'training_reminder' => 'bg-[#0000FF] text-white border-[#111111]',
-                                        default => 'bg-[#F4F4F4] text-[#111111] border-[#111111]',
+                                        'training_reminder' => 'bg-[#FF8C00] text-[#111111] border-[#111111]',
+                                        default => 'bg-[#FFFACD] text-[#111111] border-[#111111]',
                                     };
                                 @endphp
-                                <div class="p-3.5 {{ $isUnread ? 'bg-[#FEF9C3]/60 border-l-[6px] border-l-[#FF0000]' : 'bg-white' }}">
+                                <div class="p-3.5 {{ $isUnread ? 'bg-[#FEF9C3]/60 border-l-[6px] border-l-[#FF4500]' : 'bg-white' }}">
                                     <div class="flex items-center justify-between gap-2 mb-1.5">
                                         <span class="inline-block px-2 py-0.5 border font-mono font-bold text-[10px] uppercase {{ $badgeStyle }}">
                                             {{ $nData['badge'] ?? 'INFO' }}
@@ -239,7 +239,7 @@
 
                                     <div class="mt-2.5 flex flex-wrap items-center gap-2">
                                         @if(!empty($nData['url']))
-                                            <a href="{{ $nData['url'] }}" class="min-h-[44px] inline-flex items-center px-3 py-1 bg-[#111111] hover:bg-[#0000FF] text-white font-bold text-[11px] transition-colors">
+                                            <a href="{{ $nData['url'] }}" class="min-h-[44px] inline-flex items-center px-3 py-1 bg-[#111111] hover:bg-[#FF8C00] text-[#111111] font-bold text-[11px] transition-colors">
                                                 Buka Halaman
                                             </a>
                                         @endif
@@ -248,7 +248,7 @@
                                             <button type="button"
                                                     data-wa-message="{{ $nData['wa_message'] }}"
                                                     onclick="copyWaMessage(this)"
-                                                    class="min-h-[44px] inline-flex items-center gap-1 px-3 py-1 bg-[#FFFF00] hover:bg-[#E6E600] text-[#111111] border border-[#111111] font-bold text-[11px] cursor-pointer">
+                                                    class="min-h-[44px] inline-flex items-center gap-1 px-3 py-1 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border border-[#111111] font-bold text-[11px] cursor-pointer">
                                                 <i class="fa-solid fa-copy" aria-hidden="true"></i> <span>Salin WA</span>
                                             </button>
                                         @endif
@@ -263,7 +263,7 @@
                                         @if($isUnread)
                                             <form action="{{ route('admin.notifications.read', $notif->id) }}" method="POST" class="inline">
                                                 @csrf
-                                                <button type="submit" class="min-h-[44px] px-3 py-1 bg-white hover:bg-[#F4F4F4] text-[#111111] border border-[#111111] font-mono font-bold text-[11px] cursor-pointer">
+                                                <button type="submit" class="min-h-[44px] px-3 py-1 bg-white hover:bg-[#FFFACD] text-[#111111] border border-[#111111] font-mono font-bold text-[11px] cursor-pointer">
                                                     Dibaca
                                                 </button>
                                             </form>
@@ -298,7 +298,7 @@
         </header>
 
         <!-- Main Workspace Area -->
-        <main class="p-4 sm:p-6 lg:p-8 flex-grow bg-[#F4F4F4]">
+        <main class="p-4 sm:p-6 lg:p-8 flex-grow bg-[#FFFACD]">
             <!-- Flash & Validation Alerts -->
             @if(session('success'))
                 <x-alert type="success" title="Berhasil" class="mb-6">
@@ -318,7 +318,7 @@
                             <button type="button"
                                     data-wa-message="{{ $waInfo['message'] ?? '' }}"
                                     onclick="copyWaMessage(this)"
-                                    class="min-h-[44px] px-3.5 py-2 bg-[#FFFF00] hover:bg-[#E6E600] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                                    class="min-h-[44px] px-3.5 py-2 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-copy" aria-hidden="true"></i> <span>Salin Pesan WA</span>
                             </button>
                             @if(!empty($waInfo['url']))
@@ -329,7 +329,7 @@
                             @endif
                         </div>
                     </div>
-                    <p class="text-xs font-mono text-[#111111] bg-[#F4F4F4] border border-[#111111] p-3 leading-relaxed">{{ $waInfo['message'] ?? '' }}</p>
+                    <p class="text-xs font-mono text-[#111111] bg-[#FFFACD] border border-[#111111] p-3 leading-relaxed">{{ $waInfo['message'] ?? '' }}</p>
                 </div>
             @endif
 

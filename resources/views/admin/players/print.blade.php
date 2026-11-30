@@ -38,16 +38,16 @@
             gap: 8px;
             margin-bottom: 15px;
             font-weight: 600;
-            background: #F4F4F4;
+            background: #FFFACD;
             padding: 12px;
             border: 2px solid #111111;
         }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; border: 2px solid #111111; }
         th, td { border: 1px solid #111111; padding: 8px 10px; text-align: left; }
         th { background-color: #111111; color: #FFFFFF; text-transform: uppercase; font-size: 11px; letter-spacing: 0.4px; font-family: 'JetBrains Mono', monospace; }
-        tr:nth-child(even) { background-color: #F4F4F4; }
+        tr:nth-child(even) { background-color: #FFFACD; }
         .badge {
-            background: #FFFF00;
+            background: #FFD700;
             color: #111111;
             border: 1px solid #111111;
             padding: 2px 6px;
@@ -56,7 +56,7 @@
             font-size: 11px;
         }
         .print-btn {
-            background: #FF0000;
+            background: #FF4500;
             color: #000000;
             padding: 10px 20px;
             border: 2px solid #111111;
@@ -84,9 +84,9 @@
     </div>
 
     <div class="mondrian-bar" aria-hidden="true">
-        <div style="background: #FF0000; border-right: 2px solid #111111;"></div>
-        <div style="background: #0000FF; border-right: 2px solid #111111;"></div>
-        <div style="background: #FFFF00;"></div>
+        <div style="background: #FF4500; border-right: 2px solid #111111;"></div>
+        <div style="background: #FF8C00; border-right: 2px solid #111111;"></div>
+        <div style="background: #FFD700;"></div>
     </div>
 
     <div class="header">

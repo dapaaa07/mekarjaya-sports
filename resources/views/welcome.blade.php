@@ -21,12 +21,12 @@
             <!-- Left Hero Column (7 cols) -->
             <div class="lg:col-span-7 flex flex-col justify-between space-y-6 text-left destijl-enter">
                 <div class="space-y-5">
-                    <div class="inline-flex items-center border-2 border-[#111111] bg-[#FFFF00] text-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
+                    <div class="inline-flex items-center border-2 border-[#111111] bg-[#FFD700] text-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
                         Akademi Sepak Bola & Mini Soccer Subang
                     </div>
 
                     <h1 class="text-[clamp(2.35rem,5vw,3.85rem)] font-bold text-[#111111] tracking-tight leading-[1.06]">
-                        Mencetak Pesepakbola <span class="inline-block bg-[#FF0000] text-[#000000] px-2.5 border-2 border-[#111111]">Berkarakter</span> & Berprestasi
+                        Mencetak Pesepakbola <span class="inline-block bg-[#FF4500] text-[#000000] px-2.5 border-2 border-[#111111]">Berkarakter</span> & Berprestasi
                     </h1>
 
                     <p class="text-base sm:text-lg text-[#525252] max-w-[65ch] leading-relaxed font-normal">
@@ -36,7 +36,7 @@
 
                 <!-- Asymmetric Mondrian KPI Grid (5 / 3 / 4 split - NO 3 equal columns) -->
                 <div class="grid grid-cols-12 border-2 border-[#111111] bg-[#111111] gap-[2px] max-w-xl">
-                    <div class="col-span-6 sm:col-span-5 bg-[#FFFF00] text-[#111111] p-4 sm:p-5">
+                    <div class="col-span-6 sm:col-span-5 bg-[#FFD700] text-[#111111] p-4 sm:p-5">
                         <span class="block text-3xl sm:text-4xl font-bold font-mono leading-none" data-counter="{{ $totalPlayers }}">{{ $totalPlayers }}</span>
                         <span class="text-xs text-[#111111] font-bold uppercase tracking-wider mt-2 block">Siswa Terdaftar</span>
                     </div>
@@ -44,7 +44,7 @@
                         <span class="block text-3xl sm:text-4xl font-bold font-mono leading-none" data-counter="{{ $yearsCovered }}">{{ $yearsCovered }}</span>
                         <span class="text-xs text-[#525252] font-bold uppercase tracking-wider mt-2 block">Tahun Lahir</span>
                     </div>
-                    <div class="col-span-12 sm:col-span-4 bg-[#0000FF] text-[#FFFFFF] p-4 sm:p-5">
+                    <div class="col-span-12 sm:col-span-4 bg-[#FF8C00] text-[#111111] p-4 sm:p-5">
                         <span class="block text-2xl sm:text-3xl font-bold font-mono leading-none">PSSI B/C</span>
                         <span class="text-xs text-[#FFFFFF] font-bold uppercase tracking-wider mt-2 block">Lisensi Pelatih</span>
                     </div>
@@ -67,14 +67,14 @@
                     <!-- Asymmetric Dual Header Strip -->
                     <div>
                         <div class="grid grid-cols-12 border-b-2 border-[#111111]">
-                            <div class="col-span-8 bg-[#0000FF] text-white p-4 sm:p-5 flex items-center gap-3 border-r-2 border-[#111111]">
+                            <div class="col-span-8 bg-[#FF8C00] text-[#111111] p-4 sm:p-5 flex items-center gap-3 border-r-2 border-[#111111]">
                                 <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports" class="h-11 w-11 object-cover border-2 border-[#FFFFFF] shrink-0">
                                 <div class="min-w-0">
                                     <h3 class="font-bold text-white text-sm sm:text-base leading-tight truncate">MEKARJAYA.SPORTS</h3>
                                     <p class="text-xs text-white/90 font-mono">Subang Youth Academy</p>
                                 </div>
                             </div>
-                            <div class="col-span-4 bg-[#FFFF00] text-[#111111] p-4 flex flex-col items-center justify-center text-center">
+                            <div class="col-span-4 bg-[#FFD700] text-[#111111] p-4 flex flex-col items-center justify-center text-center">
                                 <span class="font-mono font-bold text-xs uppercase tracking-wider">SUBANG</span>
                                 <span class="text-[11px] font-bold mt-0.5">RESMI SSB</span>
                             </div>
@@ -83,7 +83,7 @@
                         <div class="p-5 sm:p-6 space-y-4">
                             <div class="flex justify-between items-center border-b-2 border-[#111111] pb-3">
                                 <span class="font-bold uppercase tracking-wider text-xs text-[#111111] flex items-center gap-2">
-                                    <i class="fa-solid fa-calendar-days text-[#0000FF]" aria-hidden="true"></i> Sesi Latihan Terdekat
+                                    <i class="fa-solid fa-calendar-days text-[#C83600]" aria-hidden="true"></i> Sesi Latihan Terdekat
                                 </span>
                                 <span class="text-xs font-mono font-bold bg-[#111111] text-white px-2.5 py-0.5 inline-flex items-center gap-1.5"><span class="destijl-pulse-dot" aria-hidden="true"></span> JADWAL</span>
                             </div>
@@ -91,20 +91,20 @@
                             @if(isset($upcomingSchedules) && $upcomingSchedules->count() > 0)
                                 <div class="space-y-3">
                                     @foreach($upcomingSchedules as $sched)
-                                        <div class="bg-[#F4F4F4] p-3.5 border-2 border-[#111111] space-y-1.5 hover:bg-[#FFFF00]/25 transition-colors">
+                                        <div class="bg-[#FFFACD] p-3.5 border-2 border-[#111111] space-y-1.5 hover:bg-[#FFD700]/25 transition-colors">
                                             <div class="flex justify-between items-start gap-2">
                                                 <span class="font-bold text-sm text-[#111111] leading-snug">{{ $sched->title }}</span>
-                                                <span class="px-2 py-0.5 bg-[#FF0000] text-[#000000] border border-[#111111] font-mono text-[11px] font-bold shrink-0">{{ $sched->target_ku }}</span>
+                                                <span class="px-2 py-0.5 bg-[#FF4500] text-[#000000] border border-[#111111] font-mono text-[11px] font-bold shrink-0">{{ $sched->target_ku }}</span>
                                             </div>
                                             <div class="flex justify-between items-center text-xs text-[#525252] font-mono">
                                                 <span><i class="fa-solid fa-clock text-[#111111] mr-1" aria-hidden="true"></i> {{ date('d M Y', strtotime($sched->schedule_date)) }} ({{ substr($sched->start_time, 0, 5) }})</span>
-                                                <span><i class="fa-solid fa-location-dot mr-1 text-[#0000FF]" aria-hidden="true"></i> Subang</span>
+                                                <span><i class="fa-solid fa-location-dot mr-1 text-[#C83600]" aria-hidden="true"></i> Subang</span>
                                             </div>
                                         </div>
                                     @endforeach
                                 </div>
                             @else
-                                <div class="bg-[#F4F4F4] p-4 border-2 border-[#111111] text-xs text-[#111111] leading-relaxed">
+                                <div class="bg-[#FFFACD] p-4 border-2 border-[#111111] text-xs text-[#111111] leading-relaxed">
                                     Sesi Latihan Rutin: Selasa & Kamis (15:30 WIB) dan Minggu Pagi di Lapangan Veteran Dangdeur Subang.
                                 </div>
                             @endif
@@ -112,8 +112,8 @@
                     </div>
 
                     <!-- Quick Portal Access Strip -->
-                    <a href="{{ route('parent.portal') }}" class="border-t-2 border-[#111111] bg-[#111111] text-white hover:bg-[#0000FF] p-4 flex items-center justify-between text-xs font-bold uppercase tracking-wider transition-colors">
-                        <span><i class="fa-solid fa-id-card mr-2 text-[#FFFF00]" aria-hidden="true"></i> Cek Kartu Siswa Digital & Rapor</span>
+                    <a href="{{ route('parent.portal') }}" class="border-t-2 border-[#111111] bg-[#111111] text-white hover:bg-[#FF8C00] hover:text-[#111111] p-4 flex items-center justify-between text-xs font-bold uppercase tracking-wider transition-colors">
+                        <span><i class="fa-solid fa-id-card mr-2 text-[#FFD700]" aria-hidden="true"></i> Cek Kartu Siswa Digital & Rapor</span>
                         <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -130,7 +130,7 @@
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
 
         <div class="max-w-3xl mb-10 reveal-on-scroll">
-            <span class="text-xs font-mono font-bold text-[#CC0000] uppercase tracking-wider block">Kurikulum Pembinaan</span>
+            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Kurikulum Pembinaan</span>
             <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
                 Program Kelompok Umur (KU)
             </h2>
@@ -152,9 +152,9 @@
                         default => 'md:col-span-12',
                     };
                     $accentHeader = match($idx % 3) {
-                        0 => 'bg-[#FFFF00] text-[#111111]',
-                        1 => 'bg-[#0000FF] text-[#FFFFFF]',
-                        default => 'bg-[#FF0000] text-[#000000]',
+                        0 => 'bg-[#FFD700] text-[#111111]',
+                        1 => 'bg-[#FF8C00] text-[#111111]',
+                        default => 'bg-[#FF4500] text-[#000000]',
                     };
                 @endphp
                 <div class="{{ $colClass }} bg-[#FFFFFF] border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] flex flex-col justify-between destijl-hover-card reveal-on-scroll stagger-{{ ($idx % 5) + 1 }}">
@@ -187,7 +187,7 @@
                         </div>
                     </div>
 
-                    <div class="px-6 py-4 bg-[#F4F4F4] border-t-2 border-[#111111] flex flex-wrap items-center justify-between gap-4">
+                    <div class="px-6 py-4 bg-[#FFFACD] border-t-2 border-[#111111] flex flex-wrap items-center justify-between gap-4">
                         <div>
                             <span class="text-[11px] font-mono text-[#525252] block uppercase tracking-wider font-bold">SPP Bulanan</span>
                             <span class="text-2xl font-bold text-[#111111] font-mono">
@@ -212,7 +212,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b-2 border-[#333333] mb-10 reveal-on-scroll">
             <div class="lg:col-span-8">
-                <span class="text-xs font-mono font-bold text-[#FFFF00] uppercase tracking-wider block">Fasilitas Mini Soccer</span>
+                <span class="text-xs font-mono font-bold text-[#FFD700] uppercase tracking-wider block">Fasilitas Mini Soccer</span>
                 <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mt-1">
                     Sewa Lapangan Mekar Jaya Mini Soccer
                 </h2>
@@ -220,7 +220,7 @@
                     Lapangan rumput sintetis berstandar di Jl. Arief Rahman Hakim No.18, Cigadung, Subang. Operasional setiap hari pukul 06.00 - 00.00 WIB.
                 </p>
             </div>
-            <div class="lg:col-span-4 bg-[#FFFF00] text-[#111111] border-2 border-[#FFFFFF] p-4 font-mono text-xs space-y-1">
+            <div class="lg:col-span-4 bg-[#FFD700] text-[#111111] border-2 border-[#FFFFFF] p-4 font-mono text-xs space-y-1">
                 <span class="font-bold uppercase tracking-wider block">Reservasi Resmi (WA)</span>
                 <span class="text-base font-bold block">0851-3346-3626</span>
                 <span class="block text-[#111111]">Konfirmasi slot jadwal langsung dengan pengelola lapangan.</span>
@@ -232,9 +232,9 @@
             @foreach($miniSoccerRates as $rate)
                 @php
                     $barBg = match($loop->index % 3) {
-                        0 => 'bg-[#FF0000] text-[#000000]',
-                        1 => 'bg-[#0000FF] text-[#FFFFFF]',
-                        default => 'bg-[#FFFF00] text-[#111111]',
+                        0 => 'bg-[#FF4500] text-[#000000]',
+                        1 => 'bg-[#FF8C00] text-[#111111]',
+                        default => 'bg-[#FFD700] text-[#111111]',
                     };
                 @endphp
                 <div class="bg-[#1A1A1A] border-2 border-[#FFFFFF] flex flex-col justify-between destijl-hover-card-dark reveal-on-scroll stagger-{{ ($loop->index % 3) + 1 }}">
@@ -247,13 +247,13 @@
                         <div class="p-6 space-y-4">
                             <h3 class="font-bold text-white text-lg">{{ $rate->time_slot }}</h3>
                             <div>
-                                <span class="text-3xl sm:text-4xl font-bold text-[#FFFF00] font-mono">
+                                <span class="text-3xl sm:text-4xl font-bold text-[#FFD700] font-mono">
                                     Rp {{ number_format($rate->price_per_hour, 0, ',', '.') }}
                                 </span>
                                 <span class="text-sm text-[#D4D4D4] ml-1">/ Jam</span>
                             </div>
                             <p class="text-xs sm:text-sm text-[#D4D4D4] leading-relaxed border-t border-[#333333] pt-4">
-                                <i class="fa-solid fa-check text-[#FFFF00] mr-1.5" aria-hidden="true"></i> {{ $rate->facilities }}
+                                <i class="fa-solid fa-check text-[#FFD700] mr-1.5" aria-hidden="true"></i> {{ $rate->facilities }}
                             </p>
                         </div>
                     </div>
@@ -278,7 +278,7 @@
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
 
         <div class="max-w-3xl mb-10 reveal-on-scroll">
-            <span class="text-xs font-mono font-bold text-[#0000FF] uppercase tracking-wider block">Tim Profesional</span>
+            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Tim Profesional</span>
             <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
                 Staf Pelatih Berlisensi PSSI & AFC
             </h2>
@@ -293,17 +293,17 @@
                 @if($loop->first)
                     <div class="lg:col-span-6 lg:row-span-2 bg-[#FFFFFF] border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] flex flex-col justify-between destijl-hover-card reveal-on-scroll stagger-1">
                         <div>
-                            <div class="bg-[#FF0000] text-[#000000] border-b-2 border-[#111111] px-5 py-3 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
+                            <div class="bg-[#FF4500] text-[#000000] border-b-2 border-[#111111] px-5 py-3 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
                                 <span><i class="fa-solid fa-certificate mr-1.5" aria-hidden="true"></i> {{ $coach->license }}</span>
                                 <span>PELATIH UTAMA</span>
                             </div>
 
                             <div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
-                                <div class="w-40 h-44 shrink-0 border-2 border-[#111111] bg-[#F4F4F4] overflow-hidden">
+                                <div class="w-40 h-44 shrink-0 border-2 border-[#111111] bg-[#FFFACD] overflow-hidden">
                                     @if($coach->photo && file_exists(public_path($coach->photo)))
                                         <img src="{{ asset($coach->photo) }}" alt="{{ $coach->name }}" class="w-full h-full object-cover object-top">
                                     @else
-                                        <div class="w-full h-full flex items-center justify-center bg-[#FFFF00] text-[#111111] text-4xl font-mono font-bold">
+                                        <div class="w-full h-full flex items-center justify-center bg-[#FFD700] text-[#111111] text-4xl font-mono font-bold">
                                             {{ strtoupper(substr($coach->name, 6, 1)) }}
                                         </div>
                                     @endif
@@ -311,7 +311,7 @@
 
                                 <div class="space-y-3 min-w-0">
                                     <h3 class="font-bold text-[#111111] text-2xl leading-tight">{{ $coach->name }}</h3>
-                                    <p class="text-sm font-bold text-[#0000FF]">{{ $coach->role_title }}</p>
+                                    <p class="text-sm font-bold text-[#C83600]">{{ $coach->role_title }}</p>
                                     <p class="text-xs sm:text-sm text-[#525252] leading-relaxed">
                                         Memimpin perancangan kurikulum latihan usia dini, pemantauan rapor teknik berkala, serta persiapan kejuaraan regional Askab PSSI Subang.
                                     </p>
@@ -319,9 +319,9 @@
                             </div>
                         </div>
 
-                        <div class="px-6 py-4 bg-[#F4F4F4] border-t-2 border-[#111111] flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div class="px-6 py-4 bg-[#FFFACD] border-t-2 border-[#111111] flex flex-wrap items-center justify-between gap-3 text-xs">
                             <span class="font-mono font-bold text-[#111111]">
-                                <i class="fa-solid fa-clock-rotate-left text-[#CC0000] mr-1.5" aria-hidden="true"></i> Pengalaman {{ $coach->experience_years }} Tahun
+                                <i class="fa-solid fa-clock-rotate-left text-[#C83600] mr-1.5" aria-hidden="true"></i> Pengalaman {{ $coach->experience_years }} Tahun
                             </span>
                             @if($coach->phone)
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $coach->phone) }}?text=Halo%20{{ urlencode($coach->name) }},%20saya%20ingin%20bertanya%20mengenai%20latihan%20di%20SSB%20Mekar%20Jaya"
@@ -334,11 +334,11 @@
                     </div>
                 @else
                     <div class="lg:col-span-6 bg-[#FFFFFF] border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] flex flex-col sm:flex-row items-stretch destijl-hover-card reveal-on-scroll stagger-{{ ($loop->iteration % 3) + 1 }}">
-                        <div class="sm:w-40 h-48 sm:h-auto shrink-0 border-b-2 sm:border-b-0 sm:border-r-2 border-[#111111] bg-[#F4F4F4] overflow-hidden">
+                        <div class="sm:w-40 h-48 sm:h-auto shrink-0 border-b-2 sm:border-b-0 sm:border-r-2 border-[#111111] bg-[#FFFACD] overflow-hidden">
                             @if($coach->photo && file_exists(public_path($coach->photo)))
                                 <img src="{{ asset($coach->photo) }}" alt="{{ $coach->name }}" class="w-full h-full object-cover object-top">
                             @else
-                                <div class="w-full h-full flex items-center justify-center bg-[#0000FF] text-white text-3xl font-mono font-bold">
+                                <div class="w-full h-full flex items-center justify-center bg-[#FF8C00] text-[#111111] text-3xl font-mono font-bold">
                                     {{ strtoupper(substr($coach->name, 6, 1)) }}
                                 </div>
                             @endif
@@ -346,7 +346,7 @@
 
                         <div class="p-5 flex-grow flex flex-col justify-between gap-4">
                             <div class="space-y-2">
-                                <span class="inline-block px-2.5 py-0.5 border border-[#111111] bg-[#FFFF00] text-[#111111] text-[11px] font-mono font-bold uppercase">
+                                <span class="inline-block px-2.5 py-0.5 border border-[#111111] bg-[#FFD700] text-[#111111] text-[11px] font-mono font-bold uppercase">
                                     {{ $coach->license }}
                                 </span>
                                 <h3 class="font-bold text-[#111111] text-lg leading-tight">{{ $coach->name }}</h3>
@@ -355,12 +355,12 @@
 
                             <div class="pt-3 border-t border-[#D4D4D4] flex items-center justify-between gap-3 text-xs">
                                 <span class="font-mono font-bold text-[#111111]">
-                                    <i class="fa-solid fa-clock-rotate-left text-[#0000FF] mr-1" aria-hidden="true"></i> {{ $coach->experience_years }} Th Pengalaman
+                                    <i class="fa-solid fa-clock-rotate-left text-[#C83600] mr-1" aria-hidden="true"></i> {{ $coach->experience_years }} Th Pengalaman
                                 </span>
                                 @if($coach->phone)
                                     <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $coach->phone) }}?text=Halo%20{{ urlencode($coach->name) }},%20saya%20ingin%20bertanya%20mengenai%20latihan%20di%20SSB%20Mekar%20Jaya"
                                        target="_blank"
-                                       class="min-h-[44px] px-3.5 py-2 border-2 border-[#111111] bg-[#FFFFFF] hover:bg-[#FFFF00] text-[#111111] font-bold inline-flex items-center gap-1.5 transition-colors">
+                                       class="min-h-[44px] px-3.5 py-2 border-2 border-[#111111] bg-[#FFFFFF] hover:bg-[#FFD700] text-[#111111] font-bold inline-flex items-center gap-1.5 transition-colors">
                                         <i class="fa-brands fa-whatsapp text-sm text-[#166534]" aria-hidden="true"></i>
                                         <span>Konsultasi</span>
                                     </a>
@@ -381,7 +381,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
 
         <div class="mb-8 border-b-2 border-[#111111] pb-6 reveal-on-scroll">
-            <span class="text-xs font-mono font-bold text-[#CC0000] uppercase tracking-wider block">Formulir Pendaftaran</span>
+            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Formulir Pendaftaran</span>
             <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
                 Pendaftaran Siswa Baru SSB
             </h2>
@@ -391,7 +391,7 @@
 
             <!-- Interactive 3-Part Progress Indicator Strip -->
             <div class="grid grid-cols-3 border-2 border-[#111111] bg-[#111111] gap-[2px] mt-6 text-xs font-mono font-bold" id="reg-step-indicator">
-                <div data-step="1" class="step-pill bg-[#FF0000] text-[#000000] p-3 text-center">1. Data Siswa</div>
+                <div data-step="1" class="step-pill bg-[#FF4500] text-[#000000] p-3 text-center">1. Data Siswa</div>
                 <div data-step="2" class="step-pill bg-[#FFFFFF] text-[#111111] p-3 text-center">2. Data Orang Tua</div>
                 <div data-step="3" class="step-pill bg-[#FFFFFF] text-[#111111] p-3 text-center">3. Upload KK & Kirim</div>
             </div>
@@ -427,7 +427,7 @@
                 <!-- Step 1 -->
                 <fieldset data-reg-step="1" class="space-y-5">
                     <legend class="w-full font-bold text-[#111111] text-base border-b-2 border-[#111111] pb-3 flex items-center gap-3">
-                        <span class="w-7 h-7 bg-[#FF0000] text-[#000000] border-2 border-[#111111] flex items-center justify-center text-xs font-mono font-bold">1</span>
+                        <span class="w-7 h-7 bg-[#FF4500] text-[#000000] border-2 border-[#111111] flex items-center justify-center text-xs font-mono font-bold">1</span>
                         Data Calon Siswa
                     </legend>
 
@@ -455,7 +455,7 @@
                             <div class="flex items-center justify-between mb-1.5">
                                 <label for="jersey_size" class="block text-xs font-bold text-[#111111] uppercase tracking-wider">Ukuran Jersey Tim *</label>
                                 <button type="button" onclick="openJerseyModal()"
-                                        class="text-xs text-[#0000FF] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
+                                        class="text-xs text-[#C83600] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
                                     <i class="fa-solid fa-ruler-combined text-[11px]" aria-hidden="true"></i> Panduan Ukuran
                                 </button>
                             </div>
@@ -495,9 +495,9 @@
                                    aria-describedby="auto-ku-helper"
                                    class="ds-input font-mono font-bold">
                             <!-- Live Auto-KU Helper Output -->
-                            <div id="auto-ku-helper" aria-live="polite" class="hidden mt-2.5 p-3 bg-[#FFFF00] border-2 border-[#111111] text-xs text-[#111111] flex flex-wrap items-center justify-between gap-2">
+                            <div id="auto-ku-helper" aria-live="polite" class="hidden mt-2.5 p-3 bg-[#FFD700] border-2 border-[#111111] text-xs text-[#111111] flex flex-wrap items-center justify-between gap-2">
                                 <span id="auto-ku-text" class="font-bold"></span>
-                                <span id="auto-ku-badge" class="bg-[#0000FF] text-white px-2.5 py-0.5 font-mono font-bold border border-[#111111]"></span>
+                                <span id="auto-ku-badge" class="bg-[#FF8C00] text-[#111111] px-2.5 py-0.5 font-mono font-bold border border-[#111111]"></span>
                             </div>
                         </div>
 
@@ -513,7 +513,7 @@
                 <!-- Step 2 -->
                 <fieldset data-reg-step="2" class="space-y-5">
                     <legend class="w-full font-bold text-[#111111] text-base border-b-2 border-[#111111] pb-3 flex items-center gap-3">
-                        <span class="w-7 h-7 bg-[#0000FF] text-white border-2 border-[#111111] flex items-center justify-center text-xs font-mono font-bold">2</span>
+                        <span class="w-7 h-7 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-xs font-mono font-bold">2</span>
                         Data Orang Tua / Wali
                     </legend>
 
@@ -550,7 +550,7 @@
                 <!-- Step 3 -->
                 <fieldset data-reg-step="3" class="space-y-5">
                     <legend class="w-full font-bold text-[#111111] text-base border-b-2 border-[#111111] pb-3 flex items-center gap-3">
-                        <span class="w-7 h-7 bg-[#FFFF00] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-xs font-mono font-bold">3</span>
+                        <span class="w-7 h-7 bg-[#FFD700] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-xs font-mono font-bold">3</span>
                         Dokumen Persyaratan
                     </legend>
 
@@ -565,10 +565,10 @@
                             <input type="file" id="kk_document" name="kk_document" required
                                    accept="image/jpeg,image/png,image/webp,image/jpg"
                                    aria-describedby="kk-format-hint"
-                                   class="w-full p-2.5 border-2 border-[#111111] bg-[#F4F4F4] text-[#111111] text-xs file:mr-4 file:py-2.5 file:px-4 file:border-2 file:border-[#111111] file:text-xs file:font-bold file:bg-[#0000FF] file:text-white hover:file:bg-[#0000D6] cursor-pointer">
+                                   class="w-full p-2.5 border-2 border-[#111111] bg-[#FFFACD] text-[#111111] text-xs file:mr-4 file:py-2.5 file:px-4 file:border-2 file:border-[#111111] file:text-xs file:font-bold file:bg-[#FF8C00] file:text-[#111111] hover:file:bg-[#FFA500] cursor-pointer">
 
                             <!-- Live KK Preview Box (Hidden until file selected) -->
-                            <div id="kk-preview-card" class="hidden mt-3 border-2 border-[#111111] bg-[#F4F4F4] p-4 space-y-3">
+                            <div id="kk-preview-card" class="hidden mt-3 border-2 border-[#111111] bg-[#FFFACD] p-4 space-y-3">
                                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                                     <img id="kk-preview-img" src="" alt="Preview dokumen Kartu Keluarga" class="w-32 h-24 object-contain bg-white border-2 border-[#111111] shrink-0">
                                     <div class="flex-grow min-w-0 space-y-1.5 text-xs">
@@ -584,13 +584,13 @@
                         </div>
 
                         <!-- Checkbox Persetujuan Syarat & Ketentuan -->
-                        <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#0000FF]">
+                        <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00]">
                             <label for="terms_agreement" class="flex items-start gap-3 text-xs sm:text-sm text-[#111111] cursor-pointer">
                                 <input type="checkbox" id="terms_agreement" name="terms_agreement" value="1" required {{ old('terms_agreement') ? 'checked' : '' }}
-                                       class="mt-1 h-5 w-5 shrink-0 border-2 border-[#111111] accent-[#0000FF] cursor-pointer">
+                                       class="mt-1 h-5 w-5 shrink-0 border-2 border-[#111111] accent-[#FF8C00] cursor-pointer">
                                 <span class="leading-relaxed">
                                     Saya menyatakan bahwa seluruh data yang diisi adalah benar, dan saya menyetujui
-                                    <button type="button" onclick="openPrivacyModal()" class="font-bold text-[#0000FF] underline underline-offset-2 hover:bg-[#FFFF00] hover:text-[#111111] px-0.5 cursor-pointer inline">
+                                    <button type="button" onclick="openPrivacyModal()" class="font-bold text-[#C83600] underline underline-offset-2 hover:bg-[#FFD700] hover:text-[#111111] px-0.5 cursor-pointer inline">
                                         Syarat & Ketentuan serta Kebijakan Privasi Dokumen KK
                                     </button>
                                     SSB Mekar Jaya Subang. *
@@ -619,11 +619,11 @@
 
 
 <!-- SECTION 6: FAQ (Frequently Asked Questions & Keamanan Data) -->
-<section id="faq" class="py-14 sm:py-16 lg:py-20 bg-[#F4F4F4] border-t-2 border-[#111111]">
+<section id="faq" class="py-14 sm:py-16 lg:py-20 bg-[#FFFACD] border-t-2 border-[#111111]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
 
         <div class="mb-10 reveal-on-scroll">
-            <span class="text-xs font-mono font-bold text-[#0000FF] uppercase tracking-wider block">Tanya Jawab Umum</span>
+            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Tanya Jawab Umum</span>
             <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
                 Pertanyaan yang Sering Diajukan
             </h2>
@@ -638,7 +638,7 @@
             <!-- FAQ 1 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-1">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         1. Mengapa pendaftaran siswa SSB Mekar Jaya mewajibkan upload foto Kartu Keluarga (KK)?
                     </span>
@@ -652,7 +652,7 @@
             <!-- FAQ 2 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-2">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         2. Bagaimana SSB Mekar Jaya menjaga keamanan dan privasi foto KK anak saya?
                     </span>
@@ -666,7 +666,7 @@
             <!-- FAQ 3 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-3">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         3. Bagaimana jika ukuran foto KK saya lebih dari 2 MB?
                     </span>
@@ -680,7 +680,7 @@
             <!-- FAQ 4 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-4">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         4. Format file dokumen KK apa saja yang diterima pada form pendaftaran?
                     </span>
@@ -694,7 +694,7 @@
             <!-- FAQ 5 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-1">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         5. Kapan jadwal latihan rutin SSB Mekar Jaya dan di mana lokasinya?
                     </span>
@@ -708,7 +708,7 @@
             <!-- FAQ 6 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-2">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         6. Bagaimana alur proses setelah mengirim formulir pendaftaran online?
                     </span>
@@ -722,7 +722,7 @@
             <!-- FAQ 7 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-3">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         7. Bagaimana cara orang tua memantau nilai rapor perkembangan anak?
                     </span>
@@ -736,7 +736,7 @@
             <!-- FAQ 8 -->
             <div class="faq-item bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden destijl-hover-card reveal-on-scroll stagger-4">
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
-                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFFF00]/30 transition-colors cursor-pointer">
+                        class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
                         8. Apakah pemesanan lapangan Mini Soccer dapat dilakukan langsung melalui WhatsApp?
                     </span>
@@ -755,7 +755,7 @@
                 <h4 class="font-bold text-base text-[#111111]">Masih Memiliki Pertanyaan Lain?</h4>
                 <p class="text-xs sm:text-sm text-[#525252] mt-1">Pengurus SSB Mekar Jaya Subang siap membantu melalui layanan pesan WhatsApp resmi.</p>
             </div>
-            <div class="sm:col-span-4 bg-[#FFFF00] p-6 flex items-center justify-center">
+            <div class="sm:col-span-4 bg-[#FFD700] p-6 flex items-center justify-center">
                 <a href="https://wa.me/6285133463626?text={{ rawurlencode('Halo Pengurus SSB Mekar Jaya, saya ingin bertanya seputar pendaftaran siswa...') }}" target="_blank"
                    class="w-full btn-blue text-xs py-3 px-4">
                     <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Chat Sekretariat WA
@@ -857,7 +857,7 @@
 
             if (sizeMb > 2) {
                 fileStatusEl.textContent = 'Di atas 2 MB: otomatis dikompresi saat dikirim';
-                fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#FFFF00] text-[#111111] border border-[#111111]';
+                fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#FFD700] text-[#111111] border border-[#111111]';
             } else {
                 fileStatusEl.textContent = 'Dokumen siap diunggah';
                 fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#DCFCE7] text-[#14532D] border border-[#111111]';
@@ -881,9 +881,9 @@
             pills.forEach(p => {
                 const s = p.getAttribute('data-step');
                 if (s === String(stepNum)) {
-                    p.className = 'step-pill bg-[#FF0000] text-[#000000] p-3 text-center';
+                    p.className = 'step-pill bg-[#FF4500] text-[#000000] p-3 text-center';
                 } else if (Number(s) < Number(stepNum)) {
-                    p.className = 'step-pill bg-[#0000FF] text-[#FFFFFF] p-3 text-center';
+                    p.className = 'step-pill bg-[#FF8C00] text-[#111111] p-3 text-center';
                 } else {
                     p.className = 'step-pill bg-[#FFFFFF] text-[#111111] p-3 text-center';
                 }

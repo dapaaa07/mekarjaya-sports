@@ -8,10 +8,10 @@
 <div class="space-y-6">
 
     <!-- Header Control Bar -->
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 editorial-card p-6 border-l-[6px] border-l-[#0000FF]">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 editorial-card p-6 border-l-[6px] border-l-[#FF8C00]">
         <div>
             <h2 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-[#0000FF]" aria-hidden="true"></i> Master Kelola Jadwal Latihan
+                <i class="fa-solid fa-calendar-days text-[#C83600]" aria-hidden="true"></i> Master Kelola Jadwal Latihan
             </h2>
             <p class="text-xs text-[#525252] mt-0.5">Jadwal latihan terhubung langsung dengan modul Presensi Harian Siswa.</p>
         </div>
@@ -75,12 +75,12 @@
                 </thead>
                 <tbody class="divide-y-2 divide-[#111111] bg-white">
                     @forelse($schedules as $sched)
-                        <tr class="hover:bg-[#F4F4F4] transition-colors">
+                        <tr class="hover:bg-[#FFFACD] transition-colors">
 
                             <!-- Date & Time -->
                             <td class="p-4">
                                 <span class="font-mono font-bold text-sm block leading-tight text-[#111111]">{{ date('d M Y', strtotime($sched->schedule_date)) }}</span>
-                                <span class="text-xs text-[#0000FF] font-mono font-bold"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i> {{ $sched->formatted_time }}</span>
+                                <span class="text-xs text-[#C83600] font-mono font-bold"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i> {{ $sched->formatted_time }}</span>
                             </td>
 
                             <!-- Title & Notes -->
@@ -93,7 +93,7 @@
 
                             <!-- KU & Location -->
                             <td class="p-4">
-                                <span class="px-2.5 py-0.5 bg-[#111111] text-[#FFFF00] font-mono font-bold text-xs inline-block mb-1">
+                                <span class="px-2.5 py-0.5 bg-[#111111] text-[#FFD700] font-mono font-bold text-xs inline-block mb-1">
                                     {{ $sched->target_ku }}
                                 </span>
                                 <span class="block text-xs text-[#525252]"><i class="fa-solid fa-location-dot text-[#166534] mr-1" aria-hidden="true"></i> {{ $sched->location }}</span>
@@ -119,7 +119,7 @@
 
                                     <a href="{{ route('admin.schedules.edit', $sched->id) }}"
                                        aria-label="Edit sesi {{ $sched->title }}"
-                                       class="w-10 h-10 bg-white text-[#111111] hover:bg-[#FFFF00] border-2 border-[#111111] flex items-center justify-center transition-colors" title="Edit Sesi">
+                                       class="w-10 h-10 bg-white text-[#111111] hover:bg-[#FFD700] border-2 border-[#111111] flex items-center justify-center transition-colors" title="Edit Sesi">
                                         <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
                                     </a>
 
@@ -127,7 +127,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" aria-label="Hapus sesi {{ $sched->title }}"
-                                                class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#FF0000] hover:text-[#000000] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Sesi">
+                                                class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Sesi">
                                             <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                         </button>
                                     </form>

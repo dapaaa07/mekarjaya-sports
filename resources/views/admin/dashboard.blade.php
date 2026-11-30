@@ -14,57 +14,57 @@
         <div class="lg:col-span-5 bg-[#111111] text-white border-2 border-[#111111] p-6 flex flex-col justify-between gap-4 dark-surface shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <span class="text-xs font-mono font-bold text-[#FFFF00] uppercase tracking-wider block">Total Siswa Aktif</span>
+                    <span class="text-xs font-mono font-bold text-[#FFD700] uppercase tracking-wider block">Total Siswa Aktif</span>
                     <span class="text-4xl font-bold font-mono text-white mt-2 block">{{ $totalPlayers }}</span>
                 </div>
-                <div class="w-12 h-12 bg-[#0000FF] text-white border-2 border-[#FFFFFF] flex items-center justify-center text-xl shrink-0">
+                <div class="w-12 h-12 bg-[#FF8C00] text-[#111111] border-2 border-[#FFFFFF] flex items-center justify-center text-xl shrink-0">
                     <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
                 </div>
             </div>
             <div class="pt-3 border-t border-[#333333] flex items-center justify-between gap-2 text-xs">
-                <span class="text-[#D4D4D4]"><i class="fa-solid fa-users text-[#FFFF00] mr-1" aria-hidden="true"></i> Terdaftar di SSB Mekar Jaya</span>
+                <span class="text-[#D4D4D4]"><i class="fa-solid fa-users text-[#FFD700] mr-1" aria-hidden="true"></i> Terdaftar di SSB Mekar Jaya</span>
                 @if(Auth::user()?->isAdmin())
-                    <a href="{{ route('admin.players.index') }}" class="font-mono font-bold text-[#FFFF00] hover:underline whitespace-nowrap shrink-0">Buka Roster</a>
+                    <a href="{{ route('admin.players.index') }}" class="font-mono font-bold text-[#FFD700] hover:underline whitespace-nowrap shrink-0">Buka Roster</a>
                 @else
-                    <a href="{{ route('admin.evaluations.index') }}" class="font-mono font-bold text-[#FFFF00] hover:underline whitespace-nowrap shrink-0">Evaluasi Siswa</a>
+                    <a href="{{ route('admin.evaluations.index') }}" class="font-mono font-bold text-[#FFD700] hover:underline whitespace-nowrap shrink-0">Evaluasi Siswa</a>
                 @endif
             </div>
         </div>
 
         <!-- 2. Pending Registrations (Admin) or Match Center Quick Stat (Coach) (4 cols) -->
         @if(Auth::user()?->isAdmin())
-            <div class="lg:col-span-4 {{ $pendingRegistrations > 0 ? 'bg-[#FFFF00]' : 'bg-white' }} border-2 border-[#111111] p-6 flex flex-col justify-between gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+            <div class="lg:col-span-4 {{ $pendingRegistrations > 0 ? 'bg-[#FFD700]' : 'bg-white' }} border-2 border-[#111111] p-6 flex flex-col justify-between gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
                 <div class="flex items-start justify-between gap-4">
                     <div>
                         <span class="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider block">Pendaftaran Baru</span>
                         <span class="text-4xl font-bold font-mono text-[#111111] mt-2 block">{{ $pendingRegistrations }}</span>
                     </div>
-                    <div class="w-12 h-12 bg-[#FF0000] text-[#000000] border-2 border-[#111111] flex items-center justify-center text-xl shrink-0">
+                    <div class="w-12 h-12 bg-[#FF4500] text-[#000000] border-2 border-[#111111] flex items-center justify-center text-xl shrink-0">
                         <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
                     </div>
                 </div>
                 <div class="pt-3 border-t-2 border-[#111111] flex items-center justify-between gap-2 text-xs">
                     <span class="font-bold text-[#111111]">Verifikasi KK</span>
-                    <a href="{{ route('admin.registrations.index') }}" class="font-mono font-bold bg-[#111111] text-white px-2.5 py-1 hover:bg-[#0000FF] transition-colors whitespace-nowrap shrink-0">
+                    <a href="{{ route('admin.registrations.index') }}" class="font-mono font-bold bg-[#111111] text-white px-2.5 py-1 hover:bg-[#FF8C00] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0">
                         Cek Antrean
                     </a>
                 </div>
             </div>
         @else
             @php $upcomingScheduleCnt = \App\Models\TrainingSchedule::where('status', 'scheduled')->count(); @endphp
-            <div class="lg:col-span-4 bg-[#FFFF00] border-2 border-[#111111] p-6 flex flex-col justify-between gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+            <div class="lg:col-span-4 bg-[#FFD700] border-2 border-[#111111] p-6 flex flex-col justify-between gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
                 <div class="flex items-start justify-between gap-4">
                     <div>
                         <span class="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider block">Jadwal Terjadwal</span>
                         <span class="text-4xl font-bold font-mono text-[#111111] mt-2 block">{{ $upcomingScheduleCnt }}</span>
                     </div>
-                    <div class="w-12 h-12 bg-[#FF0000] text-[#000000] border-2 border-[#111111] flex items-center justify-center text-xl shrink-0">
+                    <div class="w-12 h-12 bg-[#FF4500] text-[#000000] border-2 border-[#111111] flex items-center justify-center text-xl shrink-0">
                         <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
                     </div>
                 </div>
                 <div class="pt-3 border-t-2 border-[#111111] flex items-center justify-between gap-2 text-xs">
                     <span class="font-bold text-[#111111]">Agenda Latihan</span>
-                    <a href="{{ route('admin.schedules.index') }}" class="font-mono font-bold bg-[#111111] text-white px-2.5 py-1 hover:bg-[#0000FF] transition-colors whitespace-nowrap shrink-0">
+                    <a href="{{ route('admin.schedules.index') }}" class="font-mono font-bold bg-[#111111] text-white px-2.5 py-1 hover:bg-[#FF8C00] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0">
                         Buka Jadwal
                     </a>
                 </div>
@@ -72,19 +72,19 @@
         @endif
 
         <!-- 3. Presensi Today (White Structural Tile with Blue Accent - 3 cols) -->
-        <div class="lg:col-span-3 bg-white border-2 border-[#111111] border-t-[6px] border-t-[#0000FF] p-6 flex flex-col justify-between gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+        <div class="lg:col-span-3 bg-white border-2 border-[#111111] border-t-[6px] border-t-[#FF8C00] p-6 flex flex-col justify-between gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <span class="text-xs font-mono font-bold text-[#0000FF] uppercase tracking-wider block">Presensi Hari Ini</span>
+                    <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Presensi Hari Ini</span>
                     <span class="text-4xl font-bold font-mono text-[#111111] mt-2 block">{{ $todayHadir }}</span>
                 </div>
-                <div class="w-11 h-11 bg-[#F4F4F4] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-lg shrink-0">
+                <div class="w-11 h-11 bg-[#FFFACD] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-lg shrink-0">
                     <i class="fa-solid fa-clipboard-user" aria-hidden="true"></i>
                 </div>
             </div>
             <div class="pt-3 border-t border-[#D4D4D4] flex items-center justify-between gap-2 text-xs text-[#525252]">
                 <span>Dari {{ $todayAtt }} siswa hadir</span>
-                <a href="{{ route('admin.schedules.index') }}" class="font-mono font-bold text-[#0000FF] hover:underline whitespace-nowrap shrink-0">Lihat Jadwal</a>
+                <a href="{{ route('admin.schedules.index') }}" class="font-mono font-bold text-[#C83600] hover:underline whitespace-nowrap shrink-0">Lihat Jadwal</a>
             </div>
         </div>
 
@@ -112,7 +112,7 @@
                     </div>
                 </div>
             </div>
-            <div class="lg:col-span-5 p-5 sm:p-6 bg-[#F4F4F4] flex flex-wrap items-center justify-between gap-3">
+            <div class="lg:col-span-5 p-5 sm:p-6 bg-[#FFFACD] flex flex-wrap items-center justify-between gap-3">
                 <span class="text-xs font-mono font-bold text-[#111111] uppercase">Aksi Cepat Hari Ini</span>
                 <div class="flex flex-wrap items-center gap-2">
                     <a href="{{ route('admin.schedules.index') }}" class="btn-blue text-xs py-2 px-3.5">
@@ -134,7 +134,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#111111] pb-4">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2">
-                        <i class="fa-solid fa-chart-column text-[#0000FF]" aria-hidden="true"></i> Distribusi Data Pemain Berdasarkan Tahun Lahir
+                        <i class="fa-solid fa-chart-column text-[#C83600]" aria-hidden="true"></i> Distribusi Data Pemain Berdasarkan Tahun Lahir
                     </h3>
                     <p class="text-xs text-[#525252]">Pengelompokan siswa SSB Mekar Jaya Subang per angkatan kelahiran.</p>
                 </div>
@@ -176,9 +176,9 @@
                                 elseif ($age > 14 && $age <= 16) $kuLabel = 'U-16';
                                 elseif ($age > 16) $kuLabel = 'U-18';
                             @endphp
-                            <tr class="hover:bg-[#F4F4F4] transition-colors">
+                            <tr class="hover:bg-[#FFFACD] transition-colors">
                                 <td class="p-3.5 font-bold text-[#111111]">
-                                    <span class="px-2.5 py-1 bg-[#111111] text-[#FFFF00] font-mono font-bold text-xs inline-block">
+                                    <span class="px-2.5 py-1 bg-[#111111] text-[#FFD700] font-mono font-bold text-xs inline-block">
                                         {{ $py->birth_year }}
                                     </span>
                                 </td>
@@ -213,15 +213,15 @@
             <div class="lg:col-span-4 editorial-card p-6 space-y-4">
                 <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3">
                     <h3 class="font-bold text-[#111111] text-sm flex items-center gap-2">
-                        <i class="fa-solid fa-clock-rotate-left text-[#CC0000]" aria-hidden="true"></i> Pendaftaran Terbaru
+                        <i class="fa-solid fa-clock-rotate-left text-[#C83600]" aria-hidden="true"></i> Pendaftaran Terbaru
                     </h3>
-                    <a href="{{ route('admin.registrations.index') }}" class="text-xs text-[#0000FF] font-mono font-bold hover:underline">Lihat Semua</a>
+                    <a href="{{ route('admin.registrations.index') }}" class="text-xs text-[#C83600] font-mono font-bold hover:underline">Lihat Semua</a>
                 </div>
 
                 @if($recentRegs->count() > 0)
                     <div class="space-y-3">
                         @foreach($recentRegs as $reg)
-                            <div class="p-4 border-2 border-[#111111] bg-[#F4F4F4] space-y-2.5">
+                            <div class="p-4 border-2 border-[#111111] bg-[#FFFACD] space-y-2.5">
                                 <div class="flex justify-between items-start gap-2">
                                     <div>
                                         <h4 class="font-bold text-[#111111] text-xs">{{ $reg->full_name }}</h4>
@@ -277,7 +277,7 @@
                 datasets: [{
                     label: 'Jumlah Siswa SSB',
                     data: data,
-                    backgroundColor: '#0000FF',
+                    backgroundColor: '#FF8C00',
                     borderColor: '#111111',
                     borderWidth: 2,
                     borderRadius: 0,

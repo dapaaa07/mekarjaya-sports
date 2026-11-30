@@ -8,10 +8,10 @@
 <div class="space-y-6">
 
     <!-- Header Card -->
-    <div class="editorial-card p-6 border-l-[6px] border-l-[#0000FF] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div class="editorial-card p-6 border-l-[6px] border-l-[#FF8C00] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
             <h2 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2">
-                <i class="fa-solid fa-sliders text-[#0000FF]" aria-hidden="true"></i> Daftar Evaluasi Performa Siswa Aktif
+                <i class="fa-solid fa-sliders text-[#C83600]" aria-hidden="true"></i> Daftar Evaluasi Performa Siswa Aktif
             </h2>
             <p class="text-xs text-[#525252] mt-0.5">Pilih siswa untuk mencatat skor evaluasi teknik, fisik, disiplin, serta catatan perkembangan pelatih.</p>
         </div>
@@ -19,7 +19,7 @@
     </div>
 
     <!-- Info Banner: Evaluated Per Match -->
-    <div class="bg-[#FFFF00] border-2 border-[#111111] p-4 text-xs text-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <div class="bg-[#FFD700] border-2 border-[#111111] p-4 text-xs text-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-info text-base mt-0.5 text-[#111111]" aria-hidden="true"></i>
             <div>
@@ -96,13 +96,13 @@
                             $accumulated = $player->accumulated_stats;
                             $avg = $accumulated->average_score;
                         @endphp
-                        <tr class="hover:bg-[#F4F4F4] transition-colors">
+                        <tr class="hover:bg-[#FFFACD] transition-colors">
                             <td class="p-4">
                                 <span class="font-bold text-[#111111] text-sm block">{{ $player->full_name }}</span>
                                 <span class="text-xs font-mono text-[#525252]">{{ $player->nis }}</span>
                             </td>
                             <td class="p-4">
-                                <span class="px-2.5 py-0.5 bg-[#111111] text-[#FFFF00] font-mono font-bold text-xs">{{ $player->birth_year }}</span>
+                                <span class="px-2.5 py-0.5 bg-[#111111] text-[#FFD700] font-mono font-bold text-xs">{{ $player->birth_year }}</span>
                                 <span class="badge-secondary font-mono ml-1">{{ $player->age_category_badge }}</span>
                             </td>
                             <td class="p-4 font-semibold">{{ $player->position }}</td>
@@ -118,7 +118,7 @@
                             </td>
                             <td class="p-4 text-center">
                                 @if($avg !== null)
-                                    <span class="px-2.5 py-1 bg-[#FFFF00] text-[#111111] border border-[#111111] font-mono font-bold text-xs">
+                                    <span class="px-2.5 py-1 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono font-bold text-xs">
                                         {{ $avg }}
                                     </span>
                                 @else

@@ -26,14 +26,14 @@
     <div class="bg-[#111111] text-[#FFFFFF] py-2.5 text-xs border-b-2 border-[#111111] dark-surface">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
-                <span class="bg-[#FFFF00] text-[#111111] px-2.5 py-0.5 border border-[#FFFFFF] text-xs font-mono font-bold tracking-tight uppercase">INFO SSB</span>
+                <span class="bg-[#FFD700] text-[#111111] px-2.5 py-0.5 border border-[#FFFFFF] text-xs font-mono font-bold tracking-tight uppercase">INFO SSB</span>
                 <span class="text-[#FFFFFF] text-xs font-normal">Pendaftaran Siswa Baru SSB Mekar Jaya Subang Angkatan {{ date('Y') }} Dibuka</span>
             </div>
             <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 text-xs text-[#D4D4D4]">
-                <span class="whitespace-nowrap"><i class="fa-solid fa-location-dot text-[#FFFF00] mr-1" aria-hidden="true"></i> Cigadung & Lapangan Veteran Subang</span>
+                <span class="whitespace-nowrap"><i class="fa-solid fa-location-dot text-[#FFD700] mr-1" aria-hidden="true"></i> Cigadung & Lapangan Veteran Subang</span>
                 <span class="hidden md:inline text-[#525252]" aria-hidden="true">|</span>
-                <a href="https://wa.me/6285133463626" target="_blank" class="whitespace-nowrap hover:text-[#FFFF00] font-mono font-medium underline underline-offset-2 transition-colors">
-                    <i class="fa-brands fa-whatsapp text-[#FFFF00] mr-1" aria-hidden="true"></i> 0851-3346-3626
+                <a href="https://wa.me/6285133463626" target="_blank" class="whitespace-nowrap hover:text-[#FFD700] font-mono font-medium underline underline-offset-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-[#FFD700] mr-1" aria-hidden="true"></i> 0851-3346-3626
                 </a>
             </div>
         </div>
@@ -48,20 +48,20 @@
                 <a href="{{ route('home') }}" id="secret-logo-trigger" class="flex items-center gap-3 group select-none min-h-[44px]">
                     <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports Logo" class="h-11 w-11 object-cover border-2 border-[#111111]">
                     <div class="hidden sm:block">
-                        <span class="font-bold text-base text-[#111111] tracking-tight block leading-tight">MEKARJAYA<span class="text-[#CC0000]">.SPORTS</span></span>
+                        <span class="font-bold text-base text-[#111111] tracking-tight block leading-tight">MEKARJAYA<span class="text-[#C83600]">.SPORTS</span></span>
                         <span class="text-[11px] font-mono font-bold text-[#525252] tracking-wider uppercase block">SUBANG ACADEMY</span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
                 <nav aria-label="Navigasi Utama" id="desktop-navbar" class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#111111]">
-                    <a href="{{ route('home') }}" data-nav="beranda" class="nav-link py-2 px-1 border-b-2 transition-colors {{ request()->routeIs('home') ? 'border-[#FF0000] font-bold text-[#111111]' : 'border-transparent font-medium text-[#111111] hover:border-[#111111]' }}">Beranda</a>
+                    <a href="{{ route('home') }}" data-nav="beranda" class="nav-link py-2 px-1 border-b-2 transition-colors {{ request()->routeIs('home') ? 'border-[#FF4500] font-bold text-[#111111]' : 'border-transparent font-medium text-[#111111] hover:border-[#111111]' }}">Beranda</a>
                     <a href="{{ route('home') }}#program" data-nav="program" class="nav-link py-2 px-1 border-b-2 border-transparent font-medium text-[#111111] hover:border-[#111111] transition-colors">Program KU</a>
                     <a href="{{ route('home') }}#mini-soccer" data-nav="mini-soccer" class="nav-link py-2 px-1 border-b-2 border-transparent font-medium text-[#111111] hover:border-[#111111] transition-colors">Mini Soccer</a>
                     <a href="{{ route('home') }}#pelatih" data-nav="pelatih" class="nav-link py-2 px-1 border-b-2 border-transparent font-medium text-[#111111] hover:border-[#111111] transition-colors">Tim Pelatih</a>
                     <a href="{{ route('home') }}#faq" data-nav="faq" class="nav-link py-2 px-1 border-b-2 border-transparent font-medium text-[#111111] hover:border-[#111111] transition-colors">FAQ</a>
-                    <a href="{{ route('parent.portal') }}" data-nav="portal" class="nav-link min-h-[40px] px-3.5 py-1.5 border-2 {{ request()->routeIs('parent.portal') ? 'bg-[#0000FF] text-white border-[#111111] font-bold shadow-[2px_2px_0px_#111111]' : 'border-[#111111] bg-[#F4F4F4] text-[#111111] hover:bg-[#FFFF00] font-bold shadow-[2px_2px_0px_#111111]' }} transition-all inline-flex items-center gap-2 text-xs uppercase tracking-wider">
-                        <i class="fa-solid fa-id-card text-xs {{ request()->routeIs('parent.portal') ? 'text-[#FFFF00]' : 'text-[#0000FF]' }}" aria-hidden="true"></i>
+                    <a href="{{ route('parent.portal') }}" data-nav="portal" class="nav-link min-h-[40px] px-3.5 py-1.5 border-2 {{ request()->routeIs('parent.portal') ? 'bg-[#FF8C00] text-[#111111] border-[#111111] font-bold shadow-[2px_2px_0px_#111111]' : 'border-[#111111] bg-[#FFFACD] text-[#111111] hover:bg-[#FFD700] font-bold shadow-[2px_2px_0px_#111111]' }} transition-all inline-flex items-center gap-2 text-xs uppercase tracking-wider">
+                        <i class="fa-solid fa-id-card text-xs {{ request()->routeIs('parent.portal') ? 'text-[#FFD700]' : 'text-[#C83600]' }}" aria-hidden="true"></i>
                         <span>Portal Orang Tua</span>
                     </a>
                 </nav>
@@ -73,7 +73,7 @@
                     </a>
 
                     <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu"
-                            class="lg:hidden min-w-[44px] min-h-[44px] px-3 border-2 border-[#111111] bg-white hover:bg-[#FFFF00] text-[#111111] font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            class="lg:hidden min-w-[44px] min-h-[44px] px-3 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
                         <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
                         <span>Menu</span>
                     </button>
@@ -83,14 +83,14 @@
 
         <!-- Mobile Drawer Menu -->
         <nav id="mobile-menu" aria-label="Menu Mobile" class="hidden lg:hidden border-t-2 border-[#111111] bg-white px-4 pt-3 pb-6 space-y-2">
-            <a href="{{ route('home') }}" data-nav="beranda" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 {{ request()->routeIs('home') ? 'border-2 border-[#111111] bg-[#111111] text-[#FFFF00] font-bold' : 'border border-[#111111] bg-white hover:bg-[#F4F4F4] text-[#111111] font-medium' }} text-sm transition-colors">Beranda</a>
-            <a href="{{ route('home') }}#program" data-nav="program" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#F4F4F4] text-[#111111] font-medium text-sm transition-colors">Program Kelompok Umur</a>
-            <a href="{{ route('home') }}#mini-soccer" data-nav="mini-soccer" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#F4F4F4] text-[#111111] font-medium text-sm transition-colors">Tarif Mini Soccer</a>
-            <a href="{{ route('home') }}#pelatih" data-nav="pelatih" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#F4F4F4] text-[#111111] font-medium text-sm transition-colors">Tim Pelatih</a>
-            <a href="{{ route('home') }}#pendaftaran" data-nav="pendaftaran" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#F4F4F4] text-[#111111] font-medium text-sm transition-colors">Pendaftaran Online</a>
-            <a href="{{ route('home') }}#faq" data-nav="faq" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#F4F4F4] text-[#111111] font-medium text-sm transition-colors">FAQ (Tanya Jawab)</a>
-            <a href="{{ route('parent.portal') }}" data-nav="portal" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 {{ request()->routeIs('parent.portal') ? 'border-2 border-[#111111] bg-[#0000FF] text-white font-bold' : 'border-2 border-[#111111] bg-[#F4F4F4] hover:bg-[#FFFF00] text-[#111111] font-bold' }} text-sm transition-colors">
-                <i class="fa-solid fa-id-card text-xs mr-2 {{ request()->routeIs('parent.portal') ? 'text-[#FFFF00]' : 'text-[#0000FF]' }}" aria-hidden="true"></i> Portal Orang Tua & Rapor
+            <a href="{{ route('home') }}" data-nav="beranda" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 {{ request()->routeIs('home') ? 'border-2 border-[#111111] bg-[#111111] text-[#FFD700] font-bold' : 'border border-[#111111] bg-white hover:bg-[#FFFACD] text-[#111111] font-medium' }} text-sm transition-colors">Beranda</a>
+            <a href="{{ route('home') }}#program" data-nav="program" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#FFFACD] text-[#111111] font-medium text-sm transition-colors">Program Kelompok Umur</a>
+            <a href="{{ route('home') }}#mini-soccer" data-nav="mini-soccer" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#FFFACD] text-[#111111] font-medium text-sm transition-colors">Tarif Mini Soccer</a>
+            <a href="{{ route('home') }}#pelatih" data-nav="pelatih" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#FFFACD] text-[#111111] font-medium text-sm transition-colors">Tim Pelatih</a>
+            <a href="{{ route('home') }}#pendaftaran" data-nav="pendaftaran" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#FFFACD] text-[#111111] font-medium text-sm transition-colors">Pendaftaran Online</a>
+            <a href="{{ route('home') }}#faq" data-nav="faq" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#FFFACD] text-[#111111] font-medium text-sm transition-colors">FAQ (Tanya Jawab)</a>
+            <a href="{{ route('parent.portal') }}" data-nav="portal" class="mobile-nav-link flex items-center min-h-[44px] px-3 py-2 {{ request()->routeIs('parent.portal') ? 'border-2 border-[#111111] bg-[#FF8C00] text-[#111111] font-bold' : 'border-2 border-[#111111] bg-[#FFFACD] hover:bg-[#FFD700] text-[#111111] font-bold' }} text-sm transition-colors">
+                <i class="fa-solid fa-id-card text-xs mr-2 {{ request()->routeIs('parent.portal') ? 'text-[#FFD700]' : 'text-[#C83600]' }}" aria-hidden="true"></i> Portal Orang Tua & Rapor
             </a>
             <div class="pt-2">
                 <a href="{{ route('home') }}#pendaftaran" id="mobile-cta-pendaftaran" class="w-full btn-yellow text-sm">
@@ -109,9 +109,9 @@
     <footer class="bg-[#111111] text-[#D4D4D4] border-t-4 border-[#111111] dark-surface">
         <!-- Mondrian Horizontal Divider Ribbon -->
         <div class="grid grid-cols-12 h-3 border-b-2 border-[#FFFFFF]" aria-hidden="true">
-            <div class="col-span-4 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-5 bg-[#FFFF00] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#0000FF]"></div>
+            <div class="col-span-4 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-5 bg-[#FFD700] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FF8C00]"></div>
         </div>
 
         <div class="max-w-[1280px] mx-auto px-4 sm:px-6 pt-14 pb-10">
@@ -123,7 +123,7 @@
                     <div class="flex items-center gap-3">
                         <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports Logo" class="h-11 w-11 object-cover border-2 border-[#FFFFFF]">
                         <div>
-                            <span class="font-bold text-lg text-white tracking-tight block leading-none">MEKARJAYA<span class="text-[#FFFF00]">.SPORTS</span></span>
+                            <span class="font-bold text-lg text-white tracking-tight block leading-none">MEKARJAYA<span class="text-[#FFD700]">.SPORTS</span></span>
                             <span class="text-xs font-mono text-[#D4D4D4] uppercase tracking-wider">SUBANG ACADEMY</span>
                         </div>
                     </div>
@@ -132,15 +132,15 @@
                     </p>
                     <div class="flex items-center gap-2 pt-2">
                         <a href="https://facebook.com" target="_blank" aria-label="Facebook Mekar Jaya Subang"
-                           class="w-11 h-11 bg-[#1C1C1C] border-2 border-[#FFFFFF] hover:bg-[#0000FF] text-white flex items-center justify-center transition-colors text-sm">
+                           class="w-11 h-11 bg-[#1C1C1C] border-2 border-[#FFFFFF] hover:bg-[#FF8C00] text-[#111111] flex items-center justify-center transition-colors text-sm">
                             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                         </a>
                         <a href="https://instagram.com" target="_blank" aria-label="Instagram Mekar Jaya Subang"
-                           class="w-11 h-11 bg-[#1C1C1C] border-2 border-[#FFFFFF] hover:bg-[#FF0000] hover:text-[#000000] text-white flex items-center justify-center transition-colors text-sm">
+                           class="w-11 h-11 bg-[#1C1C1C] border-2 border-[#FFFFFF] hover:bg-[#FF4500] hover:text-[#000000] text-white flex items-center justify-center transition-colors text-sm">
                             <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                         </a>
                         <a href="https://wa.me/6285133463626" target="_blank" aria-label="WhatsApp Sekretariat SSB"
-                           class="w-11 h-11 bg-[#FFFF00] border-2 border-[#FFFFFF] hover:bg-[#E6E600] text-[#111111] flex items-center justify-center transition-colors text-base">
+                           class="w-11 h-11 bg-[#FFD700] border-2 border-[#FFFFFF] hover:bg-[#FFA500] text-[#111111] flex items-center justify-center transition-colors text-base">
                             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -148,16 +148,16 @@
 
                 <!-- Navigation Directory (3 cols) -->
                 <div class="md:col-span-3">
-                    <h4 class="text-white font-bold text-xs font-mono uppercase tracking-wider mb-4 border-l-4 border-[#FF0000] pl-2.5">Navigasi Halaman</h4>
+                    <h4 class="text-white font-bold text-xs font-mono uppercase tracking-wider mb-4 border-l-4 border-[#FF4500] pl-2.5">Navigasi Halaman</h4>
                     <ul class="space-y-0.5 text-sm text-[#D4D4D4]">
-                        <li><a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] hover:text-[#FFFF00] transition-colors">Beranda</a></li>
-                        <li><a href="{{ route('parent.portal') }}" class="inline-flex items-center min-h-[44px] hover:text-[#FFFF00] transition-colors">Portal Orang Tua & Rapor</a></li>
-                        <li><a href="{{ route('home') }}#program" class="inline-flex items-center min-h-[44px] hover:text-[#FFFF00] transition-colors">Program Kelompok Umur</a></li>
-                        <li><a href="{{ route('home') }}#pelatih" class="inline-flex items-center min-h-[44px] hover:text-[#FFFF00] transition-colors">Profil Tim Pelatih</a></li>
-                        <li><a href="{{ route('home') }}#mini-soccer" class="inline-flex items-center min-h-[44px] hover:text-[#FFFF00] transition-colors">Tarif Sewa Mini Soccer</a></li>
-                        <li><a href="{{ route('home') }}#faq" class="inline-flex items-center min-h-[44px] hover:text-[#FFFF00] transition-colors">FAQ & Tanya Jawab</a></li>
+                        <li><a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Beranda</a></li>
+                        <li><a href="{{ route('parent.portal') }}" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Portal Orang Tua & Rapor</a></li>
+                        <li><a href="{{ route('home') }}#program" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Program Kelompok Umur</a></li>
+                        <li><a href="{{ route('home') }}#pelatih" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Profil Tim Pelatih</a></li>
+                        <li><a href="{{ route('home') }}#mini-soccer" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Tarif Sewa Mini Soccer</a></li>
+                        <li><a href="{{ route('home') }}#faq" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">FAQ & Tanya Jawab</a></li>
                         <li>
-                            <button type="button" onclick="openPrivacyModal()" class="inline-flex items-center min-h-[44px] text-left underline underline-offset-2 text-white hover:text-[#FFFF00] transition-colors cursor-pointer">
+                            <button type="button" onclick="openPrivacyModal()" class="inline-flex items-center min-h-[44px] text-left underline underline-offset-2 text-white hover:text-[#FFD700] transition-colors cursor-pointer">
                                 Syarat & Ketentuan Privasi KK
                             </button>
                         </li>
@@ -167,26 +167,26 @@
                 <!-- Location & Cohort Quick Reference (4 cols) -->
                 <div class="md:col-span-4 space-y-5">
                     <div class="border-2 border-[#333333] p-4 bg-[#181818] space-y-3 text-sm">
-                        <h4 class="text-white font-bold text-xs font-mono uppercase tracking-wider border-l-4 border-[#0000FF] pl-2.5">Lokasi & Kontak Resmi</h4>
+                        <h4 class="text-white font-bold text-xs font-mono uppercase tracking-wider border-l-4 border-[#FF8C00] pl-2.5">Lokasi & Kontak Resmi</h4>
                         <div class="flex gap-2.5 text-[#D4D4D4]">
-                            <i class="fa-solid fa-map-pin text-[#FFFF00] mt-1 shrink-0" aria-hidden="true"></i>
+                            <i class="fa-solid fa-map-pin text-[#FFD700] mt-1 shrink-0" aria-hidden="true"></i>
                             <span><strong class="text-white">Mini Soccer:</strong> Jl. Arief Rahman Hakim No.18, Cigadung, Subang.</span>
                         </div>
                         <div class="flex gap-2.5 text-[#D4D4D4]">
-                            <i class="fa-solid fa-futbol text-[#FFFF00] mt-1 shrink-0" aria-hidden="true"></i>
+                            <i class="fa-solid fa-futbol text-[#FFD700] mt-1 shrink-0" aria-hidden="true"></i>
                             <span><strong class="text-white">Latihan SSB:</strong> Lapangan Veteran Dangdeur, Subang.</span>
                         </div>
                         <div class="flex gap-2.5 text-[#D4D4D4]">
-                            <i class="fa-solid fa-phone text-[#FFFF00] mt-1 shrink-0" aria-hidden="true"></i>
+                            <i class="fa-solid fa-phone text-[#FFD700] mt-1 shrink-0" aria-hidden="true"></i>
                             <span class="font-mono text-white">0851-3346-3626 (Sekretariat / WA)</span>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
                         <span class="px-2 py-1 bg-[#FFFFFF] text-[#111111] font-bold">U-10 (2016-2017)</span>
-                        <span class="px-2 py-1 bg-[#FFFF00] text-[#111111] font-bold">U-12 (2014-2015)</span>
-                        <span class="px-2 py-1 bg-[#0000FF] text-white font-bold">U-14 (2012-2013)</span>
-                        <span class="px-2 py-1 bg-[#FF0000] text-[#000000] font-bold">U-16 & U-18</span>
+                        <span class="px-2 py-1 bg-[#FFD700] text-[#111111] font-bold">U-12 (2014-2015)</span>
+                        <span class="px-2 py-1 bg-[#FF8C00] text-[#111111] font-bold">U-14 (2012-2013)</span>
+                        <span class="px-2 py-1 bg-[#FF4500] text-[#000000] font-bold">U-16 & U-18</span>
                     </div>
                 </div>
 
@@ -196,7 +196,7 @@
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-[#D4D4D4] gap-4">
                 <p><span id="secret-footer-trigger" class="cursor-default select-none font-mono" title="Mekar Jaya Sports">&copy;</span> {{ date('Y') }} Mekar Jaya Sport Subang. Seluruh hak cipta dilindungi.</p>
                 <div>
-                    <button type="button" onclick="openPrivacyModal()" class="min-h-[44px] px-2 text-white hover:text-[#FFFF00] transition-colors underline underline-offset-2 cursor-pointer">
+                    <button type="button" onclick="openPrivacyModal()" class="min-h-[44px] px-2 text-white hover:text-[#FFD700] transition-colors underline underline-offset-2 cursor-pointer">
                         Syarat & Ketentuan serta Kebijakan Privasi Dokumen KK
                     </button>
                 </div>
@@ -208,7 +208,7 @@
     <div id="floating-quick-help" class="fixed bottom-4 right-4 z-[200] flex flex-col items-end gap-2 no-print">
         <button type="button" id="btn-back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
                 aria-label="Kembali ke atas halaman"
-                class="hidden min-w-[44px] min-h-[44px] px-3.5 bg-[#FFFFFF] text-[#111111] border-2 border-[#111111] hover:bg-[#FFFF00] font-mono font-bold text-xs items-center justify-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-colors cursor-pointer">
+                class="hidden min-w-[44px] min-h-[44px] px-3.5 bg-[#FFFFFF] text-[#111111] border-2 border-[#111111] hover:bg-[#FFD700] font-mono font-bold text-xs items-center justify-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-colors cursor-pointer">
             <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
             <span class="hidden sm:inline">Atas</span>
         </button>
@@ -217,7 +217,7 @@
            href="https://wa.me/6285133463626?text={{ rawurlencode('Halo Pengurus SSB Mekar Jaya Subang, saya ingin bertanya mengenai pendaftaran siswa atau layanan.') }}"
            target="_blank"
            aria-label="Chat Pengurus SSB via WhatsApp"
-           class="min-w-[44px] min-h-[44px] px-3.5 sm:px-4 bg-[#FFFF00] text-[#111111] border-2 border-[#111111] hover:bg-[#E6E600] font-bold text-xs inline-flex items-center justify-center gap-2 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-colors">
+           class="min-w-[44px] min-h-[44px] px-3.5 sm:px-4 bg-[#FFD700] text-[#111111] border-2 border-[#111111] hover:bg-[#FFA500] font-bold text-xs inline-flex items-center justify-center gap-2 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-colors">
             <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
             <span class="hidden sm:inline">Butuh Bantuan? Chat WA</span>
         </a>
@@ -250,19 +250,19 @@
                     const navId = link.getAttribute('data-nav');
                     if (navId === 'portal') {
                         if (activeId === 'portal') {
-                            link.className = 'nav-link min-h-[40px] px-3.5 py-1.5 border-2 bg-[#0000FF] text-white border-[#111111] font-bold shadow-[2px_2px_0px_#111111] transition-all inline-flex items-center gap-2 text-xs uppercase tracking-wider';
+                            link.className = 'nav-link min-h-[40px] px-3.5 py-1.5 border-2 bg-[#FF8C00] text-[#111111] border-[#111111] font-bold shadow-[2px_2px_0px_#111111] transition-all inline-flex items-center gap-2 text-xs uppercase tracking-wider';
                             link.setAttribute('aria-current', 'page');
                         } else {
-                            link.className = 'nav-link min-h-[40px] px-3.5 py-1.5 border-2 border-[#111111] bg-[#F4F4F4] text-[#111111] hover:bg-[#FFFF00] font-bold shadow-[2px_2px_0px_#111111] transition-all inline-flex items-center gap-2 text-xs uppercase tracking-wider';
+                            link.className = 'nav-link min-h-[40px] px-3.5 py-1.5 border-2 border-[#111111] bg-[#FFFACD] text-[#111111] hover:bg-[#FFD700] font-bold shadow-[2px_2px_0px_#111111] transition-all inline-flex items-center gap-2 text-xs uppercase tracking-wider';
                             link.removeAttribute('aria-current');
                         }
                     } else {
                         if (navId === activeId) {
                             link.classList.remove('border-transparent', 'font-medium');
-                            link.classList.add('border-[#FF0000]', 'font-bold');
+                            link.classList.add('border-[#FF4500]', 'font-bold');
                             link.setAttribute('aria-current', 'page');
                         } else {
-                            link.classList.remove('border-[#FF0000]', 'font-bold');
+                            link.classList.remove('border-[#FF4500]', 'font-bold');
                             link.classList.add('border-transparent', 'font-medium');
                             link.removeAttribute('aria-current');
                         }
@@ -273,18 +273,18 @@
                     const navId = link.getAttribute('data-nav');
                     if (navId === 'portal') {
                         if (activeId === 'portal') {
-                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border-2 border-[#111111] bg-[#0000FF] text-white font-bold text-sm transition-colors';
+                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border-2 border-[#111111] bg-[#FF8C00] text-[#111111] font-bold text-sm transition-colors';
                             link.setAttribute('aria-current', 'page');
                         } else {
-                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border-2 border-[#111111] bg-[#F4F4F4] hover:bg-[#FFFF00] text-[#111111] font-bold text-sm transition-colors';
+                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border-2 border-[#111111] bg-[#FFFACD] hover:bg-[#FFD700] text-[#111111] font-bold text-sm transition-colors';
                             link.removeAttribute('aria-current');
                         }
                     } else {
                         if (navId === activeId) {
-                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border-2 border-[#111111] bg-[#111111] text-[#FFFF00] font-bold text-sm transition-colors';
+                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border-2 border-[#111111] bg-[#111111] text-[#FFD700] font-bold text-sm transition-colors';
                             link.setAttribute('aria-current', 'page');
                         } else {
-                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#F4F4F4] text-[#111111] font-medium text-sm transition-colors';
+                            link.className = 'mobile-nav-link flex items-center min-h-[44px] px-3 py-2 border border-[#111111] bg-white hover:bg-[#FFFACD] text-[#111111] font-medium text-sm transition-colors';
                             link.removeAttribute('aria-current');
                         }
                     }

@@ -10,7 +10,7 @@
     <!-- Top Action & Navigation Bar -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <a href="{{ route('admin.schedules.index') }}"
-           class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#FFFF00] text-[#111111] border-2 border-[#111111] text-xs font-mono font-bold inline-flex items-center gap-2 transition-colors">
+           class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#FFD700] text-[#111111] border-2 border-[#111111] text-xs font-mono font-bold inline-flex items-center gap-2 transition-colors">
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             <span>Kembali ke Kelola Jadwal Latihan</span>
         </a>
@@ -23,30 +23,30 @@
     <!-- Active Correlated Schedule Banner -->
     <div class="bg-[#111111] text-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
         <div class="grid grid-cols-12 h-2 border-b-2 border-[#FFFFFF]" aria-hidden="true">
-            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#FFFF00]"></div>
+            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FFD700]"></div>
         </div>
 
         <div class="p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
             <div class="space-y-2">
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="px-2.5 py-0.5 bg-[#FFFF00] text-[#111111] font-mono font-bold text-xs border border-[#FFFFFF]">
+                    <span class="px-2.5 py-0.5 bg-[#FFD700] text-[#111111] font-mono font-bold text-xs border border-[#FFFFFF]">
                         SESI #{{ $selectedSchedule->id }}
                     </span>
                     <h2 class="font-bold text-white text-lg sm:text-xl">{{ $selectedSchedule->title }}</h2>
                     {!! $selectedSchedule->status_badge !!}
                 </div>
                 <div class="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-[#D4D4D4] font-mono">
-                    <span><i class="fa-solid fa-calendar-day text-[#FFFF00] mr-1" aria-hidden="true"></i> {{ date('l, d F Y', strtotime($selectedSchedule->schedule_date)) }}</span>
+                    <span><i class="fa-solid fa-calendar-day text-[#FFD700] mr-1" aria-hidden="true"></i> {{ date('l, d F Y', strtotime($selectedSchedule->schedule_date)) }}</span>
                     <span class="text-[#525252]">&bull;</span>
-                    <span><i class="fa-solid fa-clock text-[#FFFF00] mr-1" aria-hidden="true"></i> {{ $selectedSchedule->formatted_time }} WIB</span>
+                    <span><i class="fa-solid fa-clock text-[#FFD700] mr-1" aria-hidden="true"></i> {{ $selectedSchedule->formatted_time }} WIB</span>
                     <span class="text-[#525252]">&bull;</span>
-                    <span><i class="fa-solid fa-location-dot text-[#FFFF00] mr-1" aria-hidden="true"></i> {{ $selectedSchedule->location }}</span>
+                    <span><i class="fa-solid fa-location-dot text-[#FFD700] mr-1" aria-hidden="true"></i> {{ $selectedSchedule->location }}</span>
                     <span class="text-[#525252]">&bull;</span>
-                    <span><i class="fa-solid fa-user-shield text-[#FFFF00] mr-1" aria-hidden="true"></i> Pelatih: {{ $selectedSchedule->coach_in_charge ?? 'Tim Pelatih' }}</span>
+                    <span><i class="fa-solid fa-user-shield text-[#FFD700] mr-1" aria-hidden="true"></i> Pelatih: {{ $selectedSchedule->coach_in_charge ?? 'Tim Pelatih' }}</span>
                     <span class="text-[#525252]">&bull;</span>
-                    <span class="text-[#FFFF00] font-bold"><i class="fa-solid fa-users text-[#FFFF00] mr-1" aria-hidden="true"></i> Target KU: {{ $selectedSchedule->target_ku }}</span>
+                    <span class="text-[#FFD700] font-bold"><i class="fa-solid fa-users text-[#FFD700] mr-1" aria-hidden="true"></i> Target KU: {{ $selectedSchedule->target_ku }}</span>
                 </div>
             </div>
 
@@ -65,7 +65,7 @@
                 </select>
                 @if(request('year'))
                     <a href="{{ route('admin.attendances.index', ['schedule_id' => $selectedSchedule->id, 'date' => $date]) }}"
-                       class="text-xs text-[#FFFF00] hover:underline font-mono ml-1">Reset</a>
+                       class="text-xs text-[#FFD700] hover:underline font-mono ml-1">Reset</a>
                 @endif
             </form>
         </div>
@@ -79,7 +79,7 @@
 
         <div class="editorial-card p-0 overflow-hidden">
 
-            <div class="p-5 sm:p-6 bg-[#F4F4F4] border-b-2 border-[#111111] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="p-5 sm:p-6 bg-[#FFFACD] border-b-2 border-[#111111] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base sm:text-lg">
                         Checklist Presensi: {{ date('l, d F Y', strtotime($date)) }}
@@ -120,14 +120,14 @@
                                 $att = $attendances->get($player->id);
                                 $currentStatus = $att ? $att->status : 'hadir';
                             @endphp
-                            <tr class="hover:bg-[#F4F4F4] transition-colors">
+                            <tr class="hover:bg-[#FFFACD] transition-colors">
                                 <td class="p-4 text-[#525252] font-mono font-bold text-center">{{ $index + 1 }}</td>
                                 <td class="p-4">
                                     <span class="font-bold text-[#111111] text-sm block leading-tight">{{ $player->full_name }}</span>
                                     <span class="text-xs text-[#525252] font-mono">{{ $player->nis }}</span>
                                 </td>
                                 <td class="p-4">
-                                    <span class="px-2.5 py-1 bg-[#111111] text-[#FFFF00] font-mono font-bold text-xs">
+                                    <span class="px-2.5 py-1 bg-[#111111] text-[#FFD700] font-mono font-bold text-xs">
                                         {{ $player->birth_year }}
                                     </span>
                                     <span class="text-xs text-[#111111] font-bold ml-1">({{ $player->age_category_badge }})</span>
@@ -136,13 +136,13 @@
                                     {{ $player->position }}
                                 </td>
                                 <td class="p-4 text-center">
-                                    <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-[#F4F4F4] p-2.5 border-2 border-[#111111]">
+                                    <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-[#FFFACD] p-2.5 border-2 border-[#111111]">
                                         <label class="flex items-center gap-1.5 cursor-pointer min-h-[32px] px-1.5">
                                             <input type="radio" name="attendance[{{ $player->id }}]" value="hadir" {{ $currentStatus == 'hadir' ? 'checked' : '' }} class="w-4 h-4 accent-[#166534]">
                                             <span class="font-bold text-[#14532D] text-xs">Hadir</span>
                                         </label>
                                         <label class="flex items-center gap-1.5 cursor-pointer min-h-[32px] px-1.5">
-                                            <input type="radio" name="attendance[{{ $player->id }}]" value="izin" {{ $currentStatus == 'izin' ? 'checked' : '' }} class="w-4 h-4 accent-[#0000FF]">
+                                            <input type="radio" name="attendance[{{ $player->id }}]" value="izin" {{ $currentStatus == 'izin' ? 'checked' : '' }} class="w-4 h-4 accent-[#FF8C00]">
                                             <span class="font-bold text-[#111111] text-xs">Izin</span>
                                         </label>
                                         <label class="flex items-center gap-1.5 cursor-pointer min-h-[32px] px-1.5">
@@ -167,7 +167,7 @@
                 </table>
             </div>
 
-            <div class="p-5 bg-[#F4F4F4] border-t-2 border-[#111111] flex justify-end">
+            <div class="p-5 bg-[#FFFACD] border-t-2 border-[#111111] flex justify-end">
                 <button type="submit" class="btn-primary text-xs py-2.5 px-6 font-bold">
                     <i class="fa-solid fa-floppy-disk text-xs" aria-hidden="true"></i> Simpan Presensi Sesi Ini
                 </button>

@@ -14,25 +14,25 @@
             'badgeClass' => 'bg-[#166534] text-white border border-[#111111]',
         ],
         'error' => [
-            'accentBorder' => 'border-l-[6px] border-l-[#FF0000]',
-            'iconBox' => 'bg-[#FF0000] text-[#000000] border-2 border-[#111111]',
+            'accentBorder' => 'border-l-[6px] border-l-[#FF4500]',
+            'iconBox' => 'bg-[#FF4500] text-[#000000] border-2 border-[#111111]',
             'icon' => 'fa-solid fa-triangle-exclamation',
             'badge' => 'PERHATIAN',
-            'badgeClass' => 'bg-[#FF0000] text-[#000000] border border-[#111111]',
+            'badgeClass' => 'bg-[#FF4500] text-[#000000] border border-[#111111]',
         ],
         'warning' => [
             'accentBorder' => 'border-l-[6px] border-l-[#111111]',
-            'iconBox' => 'bg-[#FFFF00] text-[#111111] border-2 border-[#111111]',
+            'iconBox' => 'bg-[#FFD700] text-[#111111] border-2 border-[#111111]',
             'icon' => 'fa-solid fa-circle-exclamation',
             'badge' => 'PERINGATAN',
-            'badgeClass' => 'bg-[#FFFF00] text-[#111111] border border-[#111111]',
+            'badgeClass' => 'bg-[#FFD700] text-[#111111] border border-[#111111]',
         ],
         'info' => [
-            'accentBorder' => 'border-l-[6px] border-l-[#0000FF]',
-            'iconBox' => 'bg-[#0000FF] text-white border-2 border-[#111111]',
+            'accentBorder' => 'border-l-[6px] border-l-[#FF8C00]',
+            'iconBox' => 'bg-[#FF8C00] text-[#111111] border-2 border-[#111111]',
             'icon' => 'fa-solid fa-circle-info',
             'badge' => 'INFORMASI',
-            'badgeClass' => 'bg-[#0000FF] text-white border border-[#111111]',
+            'badgeClass' => 'bg-[#FF8C00] text-[#111111] border border-[#111111]',
         ],
     ];
 
@@ -62,7 +62,7 @@
     @if($dismissible)
         <button type="button"
                 onclick="dismissAlert(this)"
-                class="shrink-0 w-11 h-11 -mr-1.5 -mt-1.5 bg-white text-[#111111] border-2 border-transparent hover:border-[#111111] hover:bg-[#FFFF00] transition-colors flex items-center justify-center cursor-pointer"
+                class="shrink-0 w-11 h-11 -mr-1.5 -mt-1.5 bg-white text-[#111111] border-2 border-transparent hover:border-[#111111] hover:bg-[#FFD700] transition-colors flex items-center justify-center cursor-pointer"
                 aria-label="Tutup notifikasi">
             <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
         </button>

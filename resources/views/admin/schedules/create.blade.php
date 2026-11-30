@@ -12,7 +12,7 @@
             <h2 class="font-bold text-[#111111] text-lg">Tambah Sesi Latihan Baru</h2>
             <p class="text-xs text-[#525252]">Jadwal ini akan menjadi acuan presensi dan tampil di portal informasi SSB.</p>
         </div>
-        <a href="{{ route('admin.schedules.index') }}" class="text-xs font-mono font-bold text-[#0000FF] hover:underline inline-flex items-center gap-1 min-h-[40px]">
+        <a href="{{ route('admin.schedules.index') }}" class="text-xs font-mono font-bold text-[#C83600] hover:underline inline-flex items-center gap-1 min-h-[40px]">
             &larr; Kembali Ke Daftar Jadwal
         </a>
     </div>

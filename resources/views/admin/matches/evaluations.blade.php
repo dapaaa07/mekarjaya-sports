@@ -7,14 +7,14 @@
 <div class="max-w-6xl mx-auto space-y-6">
 
     <!-- Header & Match Info Card -->
-    <div class="editorial-card p-6 border-l-[6px] border-l-[#0000FF] space-y-4">
+    <div class="editorial-card p-6 border-l-[6px] border-l-[#FF8C00] space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-[#111111] pb-4">
             <div>
                 <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-                    <span class="bg-[#0000FF] text-white text-[11px] font-mono font-bold px-2 py-0.5 uppercase border border-[#111111]">{{ $match->match_type }}</span>
-                    <span class="bg-[#FFFF00] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 uppercase border border-[#111111]">{{ $match->target_ku }}</span>
-                    <span class="bg-[#111111] text-[#FFFF00] text-[11px] font-mono font-bold px-2.5 py-0.5 border border-[#111111]">Skor: {{ $match->score_result ?? '-' }}</span>
-                    <span class="bg-[#F4F4F4] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 border border-[#111111]">Formasi {{ $match->formation ?? '4-3-3' }}</span>
+                    <span class="bg-[#FF8C00] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 uppercase border border-[#111111]">{{ $match->match_type }}</span>
+                    <span class="bg-[#FFD700] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 uppercase border border-[#111111]">{{ $match->target_ku }}</span>
+                    <span class="bg-[#111111] text-[#FFD700] text-[11px] font-mono font-bold px-2.5 py-0.5 border border-[#111111]">Skor: {{ $match->score_result ?? '-' }}</span>
+                    <span class="bg-[#FFFACD] text-[#111111] text-[11px] font-mono font-bold px-2 py-0.5 border border-[#111111]">Formasi {{ $match->formation ?? '4-3-3' }}</span>
                 </div>
                 <h2 class="font-bold text-lg sm:text-xl text-[#111111]">{{ $match->match_title }}</h2>
                 <p class="text-xs text-[#525252] mt-0.5">
@@ -28,7 +28,7 @@
             </a>
         </div>
 
-        <div class="bg-[#FFFF00] border-2 border-[#111111] p-3.5 text-xs text-[#111111] flex items-start gap-2.5">
+        <div class="bg-[#FFD700] border-2 border-[#111111] p-3.5 text-xs text-[#111111] flex items-start gap-2.5">
             <i class="fa-solid fa-circle-info text-base mt-0.5 text-[#111111]" aria-hidden="true"></i>
             <div>
                 <p class="font-bold">Sistem Akumulasi Statistik Pemain</p>
@@ -46,11 +46,11 @@
                 Daftar Skuad Laga ({{ count($squad) }} Pemain Terdaftar)
             </span>
             <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleAllSquadCheckboxes(true)" class="text-xs font-mono font-bold text-[#0000FF] hover:underline px-2 py-1">
+                <button type="button" onclick="toggleAllSquadCheckboxes(true)" class="text-xs font-mono font-bold text-[#C83600] hover:underline px-2 py-1">
                     Pilih Semua
                 </button>
                 <span class="text-[#525252]">&middot;</span>
-                <button type="button" onclick="toggleAllSquadCheckboxes(false)" class="text-xs font-mono font-bold text-[#CC0000] hover:underline px-2 py-1">
+                <button type="button" onclick="toggleAllSquadCheckboxes(false)" class="text-xs font-mono font-bold text-[#C83600] hover:underline px-2 py-1">
                     Batalkan Semua
                 </button>
             </div>
@@ -74,7 +74,7 @@
                                        value="1"
                                        {{ $isChecked ? 'checked' : '' }}
                                        onchange="handleSquadCheckboxChange(this)"
-                                       class="squad-include-cb w-5 h-5 rounded-none border-2 border-[#111111] text-[#0000FF] focus:ring-0">
+                                       class="squad-include-cb w-5 h-5 rounded-none border-2 border-[#111111] text-[#C83600] focus:ring-0">
                                 <span class="font-bold text-sm text-[#111111]">{{ $slot['player_name'] ?? 'Pemain' }}</span>
                             </label>
 
@@ -84,10 +84,10 @@
                         </div>
 
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2 py-0.5 text-[11px] font-mono font-bold border border-[#111111] {{ $isStarter ? 'bg-[#111111] text-white' : 'bg-[#0000FF] text-white' }}">
+                            <span class="px-2 py-0.5 text-[11px] font-mono font-bold border border-[#111111] {{ $isStarter ? 'bg-[#111111] text-white' : 'bg-[#FF8C00] text-[#111111]' }}">
                                 {{ $isStarter ? 'Starting XI' : 'Cadangan' }}
                             </span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono font-bold border border-[#111111] bg-[#FFFF00] text-[#111111]">
+                            <span class="px-2 py-0.5 text-[11px] font-mono font-bold border border-[#111111] bg-[#FFD700] text-[#111111]">
                                 Posisi: {{ $slot['position'] ?? 'Gelandang' }}
                             </span>
                             @if($existing)

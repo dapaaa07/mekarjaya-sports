@@ -10,7 +10,7 @@
     <!-- Top Action & Navigation Bar -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <a href="{{ route('admin.registrations.index') }}"
-           class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#FFFF00] text-[#111111] border-2 border-[#111111] text-xs font-mono font-bold inline-flex items-center gap-2 transition-colors">
+           class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#FFD700] text-[#111111] border-2 border-[#111111] text-xs font-mono font-bold inline-flex items-center gap-2 transition-colors">
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             <span>Kembali ke Daftar Permohonan</span>
         </a>
@@ -51,7 +51,7 @@
                 @endif
                 @if($matchedPlayer)
                     <a href="{{ route('admin.players.show', $matchedPlayer->id) }}"
-                       class="min-h-[44px] px-4 py-2 bg-[#0000FF] hover:bg-[#0000CC] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors">
+                       class="min-h-[44px] px-4 py-2 bg-[#FF8C00] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors">
                         <i class="fa-solid fa-id-card" aria-hidden="true"></i>
                         <span>Buka Profil Pemain</span>
                     </a>
@@ -59,7 +59,7 @@
             @endif
 
             <a href="https://wa.me/{{ $registration->clean_parent_phone }}" target="_blank" rel="noopener noreferrer"
-               class="min-h-[44px] px-4 py-2 bg-[#FFFF00] hover:bg-[#E6E600] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors">
+               class="min-h-[44px] px-4 py-2 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors">
                 <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
                 <span>Chat WA Orang Tua</span>
             </a>
@@ -69,32 +69,32 @@
     <!-- Top Candidate Banner (De Stijl Abstrato Header) -->
     <div class="bg-[#111111] text-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
         <div class="grid grid-cols-12 h-2 border-b-2 border-[#FFFFFF]" aria-hidden="true">
-            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#FFFF00]"></div>
+            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FFD700]"></div>
         </div>
 
         <div class="p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div class="flex items-start sm:items-center gap-5">
-                <div class="w-16 h-16 bg-[#0000FF] text-white font-mono font-bold text-3xl flex items-center justify-center border-2 border-[#FFFFFF] shrink-0">
+                <div class="w-16 h-16 bg-[#FF8C00] text-[#111111] font-mono font-bold text-3xl flex items-center justify-center border-2 border-[#FFFFFF] shrink-0">
                     {{ strtoupper(substr($registration->full_name, 0, 1)) }}
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-3">
                         <h2 class="font-bold text-xl sm:text-2xl text-white">{{ $registration->full_name }}</h2>
-                        <span class="px-2.5 py-0.5 bg-[#FFFF00] text-[#111111] border border-[#FFFFFF] font-mono font-bold text-xs uppercase">
+                        <span class="px-2.5 py-0.5 bg-[#FFD700] text-[#111111] border border-[#FFFFFF] font-mono font-bold text-xs uppercase">
                             {{ $registration->position_preference }}
                         </span>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 mt-2 text-xs font-mono">
-                        <span class="text-[#FFFF00] font-bold">KODE: {{ $registration->registration_code }}</span>
+                        <span class="text-[#FFD700] font-bold">KODE: {{ $registration->registration_code }}</span>
                         <span class="text-[#D4D4D4]">&bull;</span>
                         <span class="text-[#D4D4D4]">Masuk: {{ $registration->created_at->translatedFormat('d F Y, H:i') }} WIB</span>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 mt-3 text-xs">
-                        <span class="px-3 py-1 bg-[#181818] text-[#FFFF00] font-mono font-bold border border-[#525252]">
+                        <span class="px-3 py-1 bg-[#181818] text-[#FFD700] font-mono font-bold border border-[#525252]">
                             Lahir {{ $registration->birth_year }} (Usia {{ $registration->age }} Thn)
                         </span>
                         <span class="px-3 py-1 bg-[#181818] text-white font-mono border border-[#525252]">
@@ -102,7 +102,7 @@
                         </span>
                         @if($registration->jersey_size)
                             <span class="px-3 py-1 bg-[#181818] text-white font-mono border border-[#525252]">
-                                Jersey: <strong class="text-[#FFFF00]">{{ $registration->jersey_size }}</strong>
+                                Jersey: <strong class="text-[#FFD700]">{{ $registration->jersey_size }}</strong>
                             </span>
                         @endif
                     </div>
@@ -130,7 +130,7 @@
 
     <!-- Status Callouts -->
     @if($registration->status == 'rejected' && $registration->rejection_notes)
-        <div class="bg-[#FEF2F2] border-2 border-[#CC0000] p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)] space-y-2">
+        <div class="bg-[#FEF2F2] border-2 border-[#C83600] p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)] space-y-2">
             <div class="flex items-center gap-2 text-[#991B1B] font-bold text-sm uppercase tracking-wider font-mono">
                 <i class="fa-solid fa-triangle-exclamation text-base" aria-hidden="true"></i>
                 <span>Catatan / Alasan Penolakan Pendaftaran</span>
@@ -200,7 +200,7 @@
 
                 <div class="p-5 sm:p-6 space-y-4">
                     @if(!empty($registration->health_notes) && trim($registration->health_notes) !== '')
-                        <div class="p-4 bg-[#FFFBEB] border-2 border-[#111111] border-l-[6px] border-l-[#CC0000] space-y-2">
+                        <div class="p-4 bg-[#FFFBEB] border-2 border-[#111111] border-l-[6px] border-l-[#C83600] space-y-2">
                             <span class="text-[11px] font-mono uppercase tracking-wider text-[#92400E] font-bold block">
                                 Deskripsi Riwayat Medis / Penyakit yang Dilaporkan:
                             </span>
@@ -209,8 +209,8 @@
                             </div>
                         </div>
 
-                        <div class="p-3 bg-[#F4F4F4] border-2 border-[#111111] flex items-start gap-3">
-                            <i class="fa-solid fa-triangle-exclamation text-[#CC0000] text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                        <div class="p-3 bg-[#FFFACD] border-2 border-[#111111] flex items-start gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-[#C83600] text-base shrink-0 mt-0.5" aria-hidden="true"></i>
                             <p class="text-xs text-[#525252] leading-relaxed">
                                 <strong class="text-[#111111]">Instruksi Pelatih Fisik &amp; Medis:</strong> Harap verifikasi kembali riwayat kondisi fisik ini dengan orang tua saat tes fisik awal, terutama mengenai porsi lari endurance, riwayat asma, alergi obat, atau cedera sendi/tulang yang pernah dialami.
                             </p>
@@ -233,9 +233,9 @@
 
             <!-- BIODATA CALON SISWA -->
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#F4F4F4] flex items-center justify-between gap-3">
+                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#FFFACD] flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-[#111111] flex items-center gap-2">
-                        <i class="fa-solid fa-id-card text-[#0000FF]" aria-hidden="true"></i>
+                        <i class="fa-solid fa-id-card text-[#C83600]" aria-hidden="true"></i>
                         Biodata Lengkap Calon Siswa
                     </h3>
                     <span class="text-xs font-mono text-[#525252]">Data Pendaftaran Online</span>
@@ -249,7 +249,7 @@
                         </div>
                         <div>
                             <span class="text-[11px] font-mono text-[#525252] uppercase block">Kode Pendaftaran</span>
-                            <span class="font-mono font-bold text-sm text-[#CC0000]">{{ $registration->registration_code }}</span>
+                            <span class="font-mono font-bold text-sm text-[#C83600]">{{ $registration->registration_code }}</span>
                         </div>
                     </div>
 
@@ -263,7 +263,7 @@
                         <div>
                             <span class="text-[11px] font-mono text-[#525252] uppercase block">Usia &amp; Kelompok Umur (KU)</span>
                             <span class="font-bold text-sm text-[#111111]">
-                                {{ $registration->age }} Tahun &bull; <span class="font-mono text-[#0000FF]">{{ $registration->age_category_badge }}</span>
+                                {{ $registration->age }} Tahun &bull; <span class="font-mono text-[#C83600]">{{ $registration->age_category_badge }}</span>
                             </span>
                         </div>
                     </div>
@@ -271,7 +271,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3">
                         <div>
                             <span class="text-[11px] font-mono text-[#525252] uppercase block">Posisi Bermain Favorit</span>
-                            <span class="inline-block mt-1 px-2.5 py-0.5 bg-[#FFFF00] text-[#111111] border border-[#111111] font-bold text-xs">
+                            <span class="inline-block mt-1 px-2.5 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-bold text-xs">
                                 {{ $registration->position_preference }}
                             </span>
                         </div>
@@ -292,19 +292,19 @@
 
             <!-- DATA FISIK & POSTUR ATLET -->
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#F4F4F4] flex items-center justify-between gap-3">
+                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#FFFACD] flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-[#111111] flex items-center gap-2">
-                        <i class="fa-solid fa-child-reaching text-[#CC0000]" aria-hidden="true"></i>
+                        <i class="fa-solid fa-child-reaching text-[#C83600]" aria-hidden="true"></i>
                         Postur Fisik &amp; Ukuran Jersey Tim
                     </h3>
                     <button type="button" onclick="openJerseyModal()"
-                            class="text-xs text-[#0000FF] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
+                            class="text-xs text-[#C83600] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
                         <i class="fa-solid fa-ruler-combined text-[11px]" aria-hidden="true"></i> Panduan Ukuran
                     </button>
                 </div>
 
                 <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] text-center space-y-1">
+                    <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] text-center space-y-1">
                         <span class="text-[11px] font-mono uppercase text-[#525252] block">Tinggi Badan</span>
                         <span class="text-2xl font-bold font-mono text-[#111111] block">
                             {{ $registration->height_cm ? $registration->height_cm . ' cm' : '-' }}
@@ -312,7 +312,7 @@
                         <span class="text-[10px] text-[#525252] block">Postur Vertikal</span>
                     </div>
 
-                    <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] text-center space-y-1">
+                    <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] text-center space-y-1">
                         <span class="text-[11px] font-mono uppercase text-[#525252] block">Berat Badan</span>
                         <span class="text-2xl font-bold font-mono text-[#111111] block">
                             {{ $registration->weight_kg ? $registration->weight_kg . ' kg' : '-' }}
@@ -320,7 +320,7 @@
                         <span class="text-[10px] text-[#525252] block">Massa Tubuh</span>
                     </div>
 
-                    <div class="p-4 bg-[#FFFF00] border-2 border-[#111111] text-center space-y-1">
+                    <div class="p-4 bg-[#FFD700] border-2 border-[#111111] text-center space-y-1">
                         <span class="text-[11px] font-mono uppercase text-[#111111] font-bold block">Ukuran Jersey</span>
                         <span class="text-2xl font-bold font-mono text-[#111111] block">
                             Size {{ $registration->jersey_size ?? 'M' }}
@@ -339,7 +339,7 @@
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
                 <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#111111] text-white flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono flex items-center gap-2">
-                        <i class="fa-solid fa-users text-[#FFFF00]" aria-hidden="true"></i>
+                        <i class="fa-solid fa-users text-[#FFD700]" aria-hidden="true"></i>
                         Orang Tua / Wali
                     </h3>
                     <span class="text-xs font-mono text-[#D4D4D4]">Kontak Langsung</span>
@@ -364,7 +364,7 @@
                         </a>
 
                         <a href="tel:{{ preg_replace('/[^0-9+]/', '', $registration->parent_phone) }}"
-                           class="w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-[#F4F4F4] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors">
+                           class="w-full min-h-[44px] px-4 py-2.5 bg-white hover:bg-[#FFFACD] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors">
                             <i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
                             <span>Hubungi via Panggilan Telepon</span>
                         </a>
@@ -374,9 +374,9 @@
 
             <!-- DOKUMEN KARTU KELUARGA (KK) -->
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#F4F4F4] flex items-center justify-between gap-3">
+                <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#FFFACD] flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-[#111111] flex items-center gap-2">
-                        <i class="fa-solid fa-file-contract text-[#0000FF]" aria-hidden="true"></i>
+                        <i class="fa-solid fa-file-contract text-[#C83600]" aria-hidden="true"></i>
                         Dokumen Kartu Keluarga (KK)
                     </h3>
                     @if($registration->kk_document)
@@ -393,26 +393,26 @@
                         @endphp
 
                         @if($isImage)
-                            <div class="border-2 border-[#111111] overflow-hidden bg-[#F4F4F4] max-h-72 flex items-center justify-center">
+                            <div class="border-2 border-[#111111] overflow-hidden bg-[#FFFACD] max-h-72 flex items-center justify-center">
                                 <img src="{{ asset('storage/' . $registration->kk_document) }}"
                                      alt="Dokumen KK {{ $registration->full_name }}"
                                      class="w-full h-auto max-h-72 object-contain hover:scale-105 transition-transform duration-200">
                             </div>
                         @else
-                            <div class="p-6 border-2 border-[#111111] bg-[#F4F4F4] text-center space-y-2">
-                                <i class="fa-solid fa-file-pdf text-4xl text-[#CC0000]" aria-hidden="true"></i>
+                            <div class="p-6 border-2 border-[#111111] bg-[#FFFACD] text-center space-y-2">
+                                <i class="fa-solid fa-file-pdf text-4xl text-[#C83600]" aria-hidden="true"></i>
                                 <p class="text-xs font-mono font-bold text-[#111111]">Dokumen Berkas (PDF / Non-Image)</p>
                             </div>
                         @endif
 
                         <div class="flex flex-col sm:flex-row gap-2">
                             <a href="{{ asset('storage/' . $registration->kk_document) }}" target="_blank" rel="noopener noreferrer"
-                               class="flex-1 min-h-[44px] px-3 py-2 bg-[#FFFF00] hover:bg-[#E6E600] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                               class="flex-1 min-h-[44px] px-3 py-2 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
                                 <i class="fa-solid fa-up-right-from-square text-xs" aria-hidden="true"></i>
                                 <span>Buka Dokumen Penuh</span>
                             </a>
                             <a href="{{ asset('storage/' . $registration->kk_document) }}" download
-                               class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#F4F4F4] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                               class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#FFFACD] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
                                 <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
                                 <span>Unduh</span>
                             </a>
@@ -422,8 +422,8 @@
                             Dokumen ini dijaga kerahasiaannya sesuai ketentuan UU PDP Nomor 27 Tahun 2022 dan hanya digunakan untuk verifikasi data usia/KU siswa.
                         </p>
                     @else
-                        <div class="p-6 bg-[#FEF2F2] border-2 border-[#CC0000] text-center space-y-2">
-                            <i class="fa-solid fa-triangle-exclamation text-3xl text-[#CC0000]" aria-hidden="true"></i>
+                        <div class="p-6 bg-[#FEF2F2] border-2 border-[#C83600] text-center space-y-2">
+                            <i class="fa-solid fa-triangle-exclamation text-3xl text-[#C83600]" aria-hidden="true"></i>
                             <p class="text-sm font-bold text-[#991B1B]">Dokumen KK Belum Diunggah</p>
                             <p class="text-xs text-[#7F1D1D] leading-relaxed">
                                 Calon pendaftar tidak melampirkan foto/file Kartu Keluarga saat mengisi formulir. Hubungi orang tua via WhatsApp untuk meminta foto KK demi validasi KU siswa.
@@ -473,20 +473,20 @@
         class="fixed inset-0 z-[300] m-auto w-[calc(100%-2rem)] max-w-lg p-0 bg-white border-2 border-[#111111] text-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] flex-col overflow-hidden">
 
     <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111] shrink-0" aria-hidden="true">
-        <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-        <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-        <div class="col-span-3 bg-[#FFFF00]"></div>
+        <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+        <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+        <div class="col-span-3 bg-[#FFD700]"></div>
     </div>
 
     <div class="p-5 border-b-2 border-[#111111] flex items-start justify-between gap-3 bg-white shrink-0">
         <div class="space-y-0.5">
-            <span class="text-xs font-mono font-bold text-[#CC0000] uppercase tracking-wider block">Verifikasi Pendaftaran</span>
+            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Verifikasi Pendaftaran</span>
             <h3 id="reject-modal-title" class="font-bold text-[#111111] text-base sm:text-lg">
                 Tolak Pendaftaran Calon Siswa
             </h3>
         </div>
         <button type="button" onclick="closeRejectModal()" aria-label="Tutup dialog penolakan"
-                class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFFF00] text-[#111111] flex items-center justify-center transition-colors cursor-pointer">
+                class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center transition-colors cursor-pointer">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
     </div>
@@ -494,10 +494,10 @@
     <form id="reject-registration-form" action="{{ route('admin.registrations.reject', $registration->id) }}" method="POST" class="p-5 space-y-4 bg-white text-xs">
         @csrf
 
-        <div class="p-3 bg-[#F4F4F4] border-2 border-[#111111] space-y-1">
+        <div class="p-3 bg-[#FFFACD] border-2 border-[#111111] space-y-1">
             <span class="text-[10px] font-mono uppercase text-[#525252] block">Calon Siswa:</span>
             <div class="font-bold text-sm text-[#111111]" id="reject-modal-player-name">{{ $registration->full_name }}</div>
-            <div class="text-xs font-mono text-[#CC0000] font-bold" id="reject-modal-reg-code">{{ $registration->registration_code }}</div>
+            <div class="text-xs font-mono text-[#C83600] font-bold" id="reject-modal-reg-code">{{ $registration->registration_code }}</div>
         </div>
 
         <div>
@@ -513,19 +513,19 @@
             <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Pilihan Alasan Cepat (Klik untuk memilih):</span>
             <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="setRejectPreset('Foto dokumen KK buram atau tidak terbaca dengan jelas. Mohon kirimkan foto ulang yang jelas.')"
-                        class="px-2.5 py-1 bg-white hover:bg-[#FFFF00] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
                     Foto KK Buram
                 </button>
                 <button type="button" onclick="setRejectPreset('Tahun lahir calon siswa tidak sesuai dengan kuota Kelompok Umur (KU) yang tersedia.')"
-                        class="px-2.5 py-1 bg-white hover:bg-[#FFFF00] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
                     Usia Tidak Sesuai KU
                 </button>
                 <button type="button" onclick="setRejectPreset('Kuota pendaftaran untuk kelompok umur ini telah penuh untuk musim latihan berjalan.')"
-                        class="px-2.5 py-1 bg-white hover:bg-[#FFFF00] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
                     Kuota KU Penuh
                 </button>
                 <button type="button" onclick="setRejectPreset('Data nomor kontak WhatsApp orang tua tidak dapat dihubungi atau tidak valid.')"
-                        class="px-2.5 py-1 bg-white hover:bg-[#FFFF00] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
                     Kontak Tidak Valid
                 </button>
             </div>
@@ -535,7 +535,7 @@
             <button type="button" onclick="closeRejectModal()" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
                 Batal
             </button>
-            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#FF0000] text-black border-2 border-[#111111] font-bold text-xs hover:bg-[#CC0000] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
+            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#FF4500] text-black border-2 border-[#111111] font-bold text-xs hover:bg-[#E03E00] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
                 <span>Tolak &amp; Siapkan Pesan WA</span>
             </button>

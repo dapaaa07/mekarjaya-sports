@@ -7,10 +7,10 @@
 <div class="space-y-6">
 
     <!-- Header Summary & Quick Action Button -->
-    <div class="editorial-card p-6 border-l-[6px] border-l-[#0000FF] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div class="editorial-card p-6 border-l-[6px] border-l-[#FF8C00] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
             <h2 class="font-bold text-base sm:text-lg text-[#111111] flex items-center gap-2">
-                <i class="fa-solid fa-trophy text-[#0000FF]" aria-hidden="true"></i> Master Catatan Pertandingan SSB
+                <i class="fa-solid fa-trophy text-[#C83600]" aria-hidden="true"></i> Master Catatan Pertandingan SSB
             </h2>
             <p class="text-xs text-[#525252] mt-0.5">Pencatatan hasil uji tanding, game internal, turnamen KU, dan pemain Man of the Match (MOTM).</p>
         </div>
@@ -41,11 +41,11 @@
                             $subsList = $m->substitutes;
                             $totalSquad = count($startersList) + count($subsList);
                         @endphp
-                        <tr class="hover:bg-[#F4F4F4] transition-colors align-top">
+                        <tr class="hover:bg-[#FFFACD] transition-colors align-top">
                             <td class="py-3.5 px-4">
                                 <span class="font-bold font-mono text-[#111111] block">{{ $m->match_date->format('d M Y') }}</span>
-                                <span class="bg-[#0000FF] text-white text-[10px] font-mono font-bold px-2 py-0.5 uppercase mt-1 inline-block border border-[#111111]">{{ $m->match_type }}</span>
-                                <span class="bg-[#FFFF00] text-[#111111] text-[10px] font-mono font-bold px-2 py-0.5 uppercase mt-1 ml-1 inline-block border border-[#111111]">
+                                <span class="bg-[#FF8C00] text-[#111111] text-[10px] font-mono font-bold px-2 py-0.5 uppercase mt-1 inline-block border border-[#111111]">{{ $m->match_type }}</span>
+                                <span class="bg-[#FFD700] text-[#111111] text-[10px] font-mono font-bold px-2 py-0.5 uppercase mt-1 ml-1 inline-block border border-[#111111]">
                                     Formasi {{ $m->formation ?? '4-3-3' }}
                                 </span>
                                 @if($m->evaluations->count() > 0)
@@ -64,8 +64,8 @@
                                 @endif
 
                                 @if($totalSquad > 0)
-                                    <details class="mt-2.5 border-2 border-[#111111] bg-[#F4F4F4]">
-                                        <summary class="cursor-pointer px-3 py-2 text-[11px] font-mono font-bold text-[#111111] hover:bg-[#FFFF00] transition-colors select-none">
+                                    <details class="mt-2.5 border-2 border-[#111111] bg-[#FFFACD]">
+                                        <summary class="cursor-pointer px-3 py-2 text-[11px] font-mono font-bold text-[#111111] hover:bg-[#FFD700] transition-colors select-none">
                                             Lihat Skuad Laga ({{ count($startersList) }} Inti{{ count($subsList) > 0 ? ' + ' . count($subsList) . ' Cadangan' : '' }} &middot; {{ $m->formation ?? '4-3-3' }})
                                         </summary>
                                         <div class="p-3 bg-white border-t-2 border-[#111111] space-y-3 text-[11px]">
@@ -75,12 +75,12 @@
                                                 </div>
                                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                                                     @foreach($startersList as $slot)
-                                                        <div class="flex items-center justify-between gap-2 px-2 py-1.5 bg-[#F4F4F4] border border-[#111111]">
+                                                        <div class="flex items-center justify-between gap-2 px-2 py-1.5 bg-[#FFFACD] border border-[#111111]">
                                                             <span class="font-medium text-[#111111] truncate">
                                                                 <strong class="font-mono text-[#525252] mr-1">{{ str_pad((string) ($slot['slot'] ?? $loop->iteration), 2, '0', STR_PAD_LEFT) }}.</strong>
                                                                 {{ $slot['player_name'] ?? '-' }}
                                                             </span>
-                                                            <span class="px-1.5 py-0.5 font-mono font-bold text-[10px] shrink-0 border border-[#111111] {{ ($slot['position'] ?? '') === 'Kiper' ? 'bg-[#FFFF00] text-[#111111]' : 'bg-[#111111] text-white' }}">
+                                                            <span class="px-1.5 py-0.5 font-mono font-bold text-[10px] shrink-0 border border-[#111111] {{ ($slot['position'] ?? '') === 'Kiper' ? 'bg-[#FFD700] text-[#111111]' : 'bg-[#111111] text-white' }}">
                                                                 {{ $slot['position'] ?? '-' }}
                                                             </span>
                                                         </div>
@@ -90,17 +90,17 @@
 
                                             @if(count($subsList) > 0)
                                                 <div class="pt-2.5 border-t-2 border-[#111111]">
-                                                    <div class="text-[10px] font-mono font-bold uppercase text-[#0000FF] mb-1.5">
+                                                    <div class="text-[10px] font-mono font-bold uppercase text-[#C83600] mb-1.5">
                                                         Pemain Cadangan ({{ count($subsList) }} Pemain)
                                                     </div>
                                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                                                         @foreach($subsList as $subSlot)
                                                             <div class="flex items-center justify-between gap-2 px-2 py-1.5 bg-white border border-[#111111]">
                                                                 <span class="font-medium text-[#111111] truncate">
-                                                                    <strong class="font-mono text-[#0000FF] mr-1">C{{ $loop->iteration }}.</strong>
+                                                                    <strong class="font-mono text-[#C83600] mr-1">C{{ $loop->iteration }}.</strong>
                                                                     {{ $subSlot['player_name'] ?? '-' }}
                                                                 </span>
-                                                                <span class="px-1.5 py-0.5 font-mono font-bold text-[10px] shrink-0 border border-[#111111] {{ ($subSlot['position'] ?? '') === 'Kiper' ? 'bg-[#FFFF00] text-[#111111]' : 'bg-[#0000FF] text-white' }}">
+                                                                <span class="px-1.5 py-0.5 font-mono font-bold text-[10px] shrink-0 border border-[#111111] {{ ($subSlot['position'] ?? '') === 'Kiper' ? 'bg-[#FFD700] text-[#111111]' : 'bg-[#FF8C00] text-[#111111]' }}">
                                                                     {{ $subSlot['position'] ?? '-' }}
                                                                 </span>
                                                             </div>
@@ -118,13 +118,13 @@
                                 <span class="badge-secondary font-mono whitespace-nowrap">{{ $m->target_ku }}</span>
                             </td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                                <span class="inline-block whitespace-nowrap bg-[#111111] text-[#FFFF00] font-mono font-bold text-sm px-3 py-1 border border-[#111111]">
+                                <span class="inline-block whitespace-nowrap bg-[#111111] text-[#FFD700] font-mono font-bold text-sm px-3 py-1 border border-[#111111]">
                                     {{ $m->score_result ?? '0 - 0' }}
                                 </span>
                             </td>
                             <td class="py-3.5 px-4 font-bold text-[#111111]">
                                 @if($m->man_of_the_match)
-                                    <span class="inline-flex items-center gap-1.5 bg-[#FFFF00] border border-[#111111] px-2.5 py-0.5 text-xs font-bold">
+                                    <span class="inline-flex items-center gap-1.5 bg-[#FFD700] border border-[#111111] px-2.5 py-0.5 text-xs font-bold">
                                         <i class="fa-solid fa-star text-[#111111] text-xs" aria-hidden="true"></i> {{ $m->man_of_the_match }}
                                     </span>
                                 @else
@@ -136,21 +136,21 @@
                                     <a href="{{ route('admin.matches.evaluations', $m->id) }}"
                                        title="Nilai Statistik Skuad Pertandingan"
                                        aria-label="Nilai statistik skuad pertandingan {{ $m->match_title }}"
-                                       class="h-11 px-3 bg-[#FFFF00] text-[#111111] hover:bg-[#111111] hover:text-[#FFFF00] border-2 border-[#111111] inline-flex items-center gap-1.5 font-bold font-mono text-xs transition-colors">
+                                       class="h-11 px-3 bg-[#FFD700] text-[#111111] hover:bg-[#111111] hover:text-[#FFD700] border-2 border-[#111111] inline-flex items-center gap-1.5 font-bold font-mono text-xs transition-colors">
                                         <i class="fa-solid fa-chart-simple text-xs" aria-hidden="true"></i>
                                         <span>Nilai Skuad ({{ $m->evaluations->count() }})</span>
                                     </a>
                                     <a href="{{ route('admin.matches.edit', $m->id) }}"
                                        title="Edit Pertandingan &amp; Lineup"
                                        aria-label="Edit pertandingan {{ $m->match_title }}"
-                                       class="w-11 h-11 bg-white text-[#111111] hover:bg-[#FFFF00] border-2 border-[#111111] flex items-center justify-center transition-colors">
+                                       class="w-11 h-11 bg-white text-[#111111] hover:bg-[#FFD700] border-2 border-[#111111] flex items-center justify-center transition-colors">
                                         <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
                                     </a>
                                     <form action="{{ route('admin.matches.destroy', $m->id) }}" method="POST" onsubmit="return confirm('Hapus catatan pertandingan ini?')" class="inline-block">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" aria-label="Hapus pertandingan {{ $m->match_title }}"
-                                                class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#FF0000] hover:text-[#000000] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Pertandingan">
+                                                class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer" title="Hapus Pertandingan">
                                             <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                         </button>
                                     </form>
@@ -180,15 +180,15 @@
     <div id="modal-add-match-box" class="bg-white max-w-3xl w-full max-h-[92dvh] flex flex-col border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] overflow-hidden">
         <!-- Mondrian ribbon -->
         <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111] shrink-0" aria-hidden="true">
-            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#FFFF00]"></div>
+            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FFD700]"></div>
         </div>
 
         <div class="px-6 py-4 flex items-center justify-between border-b-2 border-[#111111] shrink-0 bg-white">
             <h3 id="modal-add-match-title" class="font-bold text-base text-[#111111]">Catat Pertandingan &amp; Lineup Baru</h3>
             <button type="button" onclick="closeAddMatchModal()" aria-label="Tutup dialog"
-                    class="w-11 h-11 border-2 border-[#111111] bg-white hover:bg-[#FFFF00] text-[#111111] flex items-center justify-center cursor-pointer">
+                    class="w-11 h-11 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
             </button>
         </div>
@@ -197,7 +197,7 @@
             @csrf
 
             @if($errors->any())
-                <div class="bg-[#FEE2E2] border-2 border-[#111111] border-l-[6px] border-l-[#CC0000] p-3 text-xs text-[#991B1B] font-bold">
+                <div class="bg-[#FEE2E2] border-2 border-[#111111] border-l-[6px] border-l-[#C83600] p-3 text-xs text-[#991B1B] font-bold">
                     <ul class="list-disc list-inside space-y-1">
                         @foreach($errors->all() as $err)
                             <li>{{ $err }}</li>

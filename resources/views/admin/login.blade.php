@@ -16,15 +16,15 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#F4F4F4] text-[#111111] font-sans min-h-[100dvh] flex items-center justify-center p-4 sm:p-6">
+<body class="bg-[#FFFACD] text-[#111111] font-sans min-h-[100dvh] flex items-center justify-center p-4 sm:p-6">
 
     <div class="w-full max-w-md bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] overflow-hidden">
 
         <!-- Mondrian Primary Top Ribbon -->
         <div class="grid grid-cols-12 h-3 border-b-2 border-[#111111]" aria-hidden="true">
-            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#FFFF00]"></div>
+            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FFD700]"></div>
         </div>
 
         <div class="p-6 sm:p-8 space-y-6">
@@ -69,7 +69,7 @@
                                placeholder="Masukkan kata sandi"
                                class="ds-input pl-10 pr-14">
                         <button type="button" id="toggle-password" aria-pressed="false" aria-label="Tampilkan kata sandi"
-                                class="absolute inset-y-0 right-0 min-w-[48px] px-3 bg-[#F4F4F4] hover:bg-[#FFFF00] text-[#111111] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer">
+                                class="absolute inset-y-0 right-0 min-w-[48px] px-3 bg-[#FFFACD] hover:bg-[#FFD700] text-[#111111] border-2 border-[#111111] flex items-center justify-center transition-colors cursor-pointer">
                             <i id="toggle-password-icon" class="fa-solid fa-eye text-sm" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -77,7 +77,7 @@
 
                 <div class="flex items-center justify-between text-xs text-[#525252] pt-1">
                     <label class="flex items-center gap-2.5 cursor-pointer font-medium min-h-[44px]">
-                        <input type="checkbox" name="remember" class="w-4 h-4 accent-[#0000FF] border-2 border-[#111111]">
+                        <input type="checkbox" name="remember" class="w-4 h-4 accent-[#FF8C00] border-2 border-[#111111]">
                         <span class="text-[#111111]">Ingat Saya di Perangkat Ini</span>
                     </label>
                 </div>
@@ -87,7 +87,7 @@
                 </button>
 
                 <div class="text-center pt-4 border-t-2 border-[#111111]">
-                    <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs font-mono font-bold text-[#111111] hover:text-[#0000FF] underline underline-offset-2 transition-colors">
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs font-mono font-bold text-[#111111] hover:text-[#C83600] underline underline-offset-2 transition-colors">
                         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Website Publik
                     </a>
                 </div>

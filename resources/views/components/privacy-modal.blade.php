@@ -4,21 +4,21 @@
 
     <!-- Mondrian Top Strip -->
     <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111] shrink-0" aria-hidden="true">
-        <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-        <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-        <div class="col-span-3 bg-[#FFFF00]"></div>
+        <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+        <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+        <div class="col-span-3 bg-[#FFD700]"></div>
     </div>
 
     <!-- Modal Header -->
     <div class="p-5 sm:p-6 border-b-2 border-[#111111] flex items-start justify-between gap-4 bg-white shrink-0">
         <div class="space-y-1">
-            <span class="text-xs font-mono font-bold text-[#0000FF] uppercase tracking-wider block">Standar Perlindungan Data Pribadi</span>
+            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Standar Perlindungan Data Pribadi</span>
             <h3 id="privacy-modal-title" class="font-bold text-[#111111] text-lg sm:text-xl leading-tight">
                 Syarat & Ketentuan serta Kebijakan Privasi Dokumen KK
             </h3>
         </div>
         <button type="button" onclick="closePrivacyModal()" aria-label="Tutup dialog kebijakan privasi"
-                class="w-11 h-11 shrink-0 border-2 border-[#111111] bg-white hover:bg-[#FFFF00] text-[#111111] flex items-center justify-center text-base transition-colors cursor-pointer">
+                class="w-11 h-11 shrink-0 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center text-base transition-colors cursor-pointer">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
     </div>
@@ -26,8 +26,8 @@
     <!-- Modal Body (Scrollable) -->
     <div class="p-5 sm:p-6 overflow-y-auto text-sm text-[#111111] space-y-5 leading-relaxed bg-white">
 
-        <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#0000FF] flex items-start gap-3.5">
-            <div class="w-10 h-10 bg-[#0000FF] text-white border-2 border-[#111111] flex items-center justify-center shrink-0">
+        <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] flex items-start gap-3.5">
+            <div class="w-10 h-10 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center shrink-0">
                 <i class="fa-solid fa-shield-halved text-sm" aria-hidden="true"></i>
             </div>
             <p class="text-xs sm:text-sm leading-relaxed text-[#111111]">
@@ -47,7 +47,7 @@
 
         <div class="space-y-1.5 border-b border-[#D4D4D4] pb-4">
             <h4 class="font-bold text-sm text-[#111111] flex items-center gap-2.5">
-                <span class="w-6 h-6 bg-[#0000FF] text-white border border-[#111111] flex items-center justify-center text-xs font-mono font-bold shrink-0">2</span>
+                <span class="w-6 h-6 bg-[#FF8C00] text-[#111111] border border-[#111111] flex items-center justify-center text-xs font-mono font-bold shrink-0">2</span>
                 Batasan Akses & Kerahasiaan Dokumen
             </h4>
             <p class="text-xs sm:text-sm text-[#525252] pl-8.5">
@@ -57,7 +57,7 @@
 
         <div class="space-y-1.5 border-b border-[#D4D4D4] pb-4">
             <h4 class="font-bold text-sm text-[#111111] flex items-center gap-2.5">
-                <span class="w-6 h-6 bg-[#FF0000] text-[#000000] border border-[#111111] flex items-center justify-center text-xs font-mono font-bold shrink-0">3</span>
+                <span class="w-6 h-6 bg-[#FF4500] text-[#000000] border border-[#111111] flex items-center justify-center text-xs font-mono font-bold shrink-0">3</span>
                 Keamanan Penyimpanan & Kompresi Otomatis
             </h4>
             <p class="text-xs sm:text-sm text-[#525252] pl-8.5">
@@ -67,7 +67,7 @@
 
         <div class="space-y-1.5 border-b border-[#D4D4D4] pb-4">
             <h4 class="font-bold text-sm text-[#111111] flex items-center gap-2.5">
-                <span class="w-6 h-6 bg-[#FFFF00] text-[#111111] border border-[#111111] flex items-center justify-center text-xs font-mono font-bold shrink-0">4</span>
+                <span class="w-6 h-6 bg-[#FFD700] text-[#111111] border border-[#111111] flex items-center justify-center text-xs font-mono font-bold shrink-0">4</span>
                 Masa Simpan & Hak Penghapusan Arsip
             </h4>
             <p class="text-xs sm:text-sm text-[#525252] pl-8.5">
@@ -88,7 +88,7 @@
     </div>
 
     <!-- Modal Footer -->
-    <div class="p-4 sm:p-5 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F4F4F4] shrink-0">
+    <div class="p-4 sm:p-5 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FFFACD] shrink-0">
         <span class="text-xs font-mono text-[#525252] text-center sm:text-left">
             Diperbarui: Oktober 2026 | SSB Mekar Jaya Subang
         </span>

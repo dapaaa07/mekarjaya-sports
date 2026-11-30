@@ -7,10 +7,10 @@
 <div class="space-y-6">
 
     <!-- Header Summary & Quick Action Button -->
-    <div class="editorial-card p-6 border-l-[6px] border-l-[#FFFF00] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div class="editorial-card p-6 border-l-[6px] border-l-[#FFD700] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
             <h2 class="font-bold text-base sm:text-lg text-[#111111] flex items-center gap-2">
-                <i class="fa-solid fa-boxes-packing text-[#CC0000]" aria-hidden="true"></i> Master Inventaris Peralatan SSB
+                <i class="fa-solid fa-boxes-packing text-[#C83600]" aria-hidden="true"></i> Master Inventaris Peralatan SSB
             </h2>
             <p class="text-xs text-[#525252] mt-0.5">Manajemen stok bola, rompi latihan, cone, gawang, dan fasilitas medis sekretariat.</p>
         </div>
@@ -67,7 +67,7 @@
                 </thead>
                 <tbody class="divide-y-2 divide-[#111111] bg-white">
                     @forelse($inventories as $inv)
-                        <tr class="hover:bg-[#F4F4F4] transition-colors">
+                        <tr class="hover:bg-[#FFFACD] transition-colors">
                             <td class="py-3.5 px-4 font-bold text-[#111111]">
                                 {{ $inv->item_name }}
                                 @if($inv->notes)
@@ -90,14 +90,14 @@
                                 @endif
                             </td>
                             <td class="py-3.5 px-4 text-[#525252] font-medium">
-                                <i class="fa-solid fa-location-dot text-[#CC0000] text-xs mr-1" aria-hidden="true"></i> {{ $inv->location }}
+                                <i class="fa-solid fa-location-dot text-[#C83600] text-xs mr-1" aria-hidden="true"></i> {{ $inv->location }}
                             </td>
                             <td class="py-3.5 px-4 text-right">
                                 <form action="{{ route('admin.inventories.destroy', $inv->id) }}" method="POST" onsubmit="return confirm('Hapus barang inventaris ini?')" class="inline-block">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" aria-label="Hapus {{ $inv->item_name }}"
-                                            class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#FF0000] hover:text-[#000000] border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer" title="Hapus Barang">
+                                            class="w-10 h-10 bg-white text-[#991B1B] hover:bg-[#FF4500] hover:text-[#000000] border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer" title="Hapus Barang">
                                         <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                     </button>
                                 </form>
@@ -126,16 +126,16 @@
     <div class="bg-white max-w-md w-full border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)] overflow-hidden">
         <!-- Mondrian ribbon -->
         <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111]" aria-hidden="true">
-            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-            <div class="col-span-4 bg-[#0000FF] border-r-2 border-[#111111]"></div>
-            <div class="col-span-3 bg-[#FFFF00]"></div>
+            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+            <div class="col-span-4 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+            <div class="col-span-3 bg-[#FFD700]"></div>
         </div>
 
         <div class="p-6 space-y-4">
             <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3">
                 <h3 id="modal-add-inventory-title" class="font-bold text-base text-[#111111]">Tambah Barang Inventaris Baru</h3>
                 <button type="button" onclick="closeAddInventoryModal()" aria-label="Tutup dialog"
-                        class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFFF00] text-[#111111] flex items-center justify-center cursor-pointer">
+                        class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
                 </button>
             </div>

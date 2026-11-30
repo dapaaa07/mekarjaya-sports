@@ -12,7 +12,7 @@
             <h2 class="font-bold text-[#111111] text-lg">Edit Data: {{ $player->full_name }}</h2>
             <p class="text-xs text-[#525252] mt-0.5">NIS: <span class="badge-primary font-mono">{{ $player->nis }}</span></p>
         </div>
-        <a href="{{ route('admin.players.index') }}" class="text-xs font-mono font-bold text-[#0000FF] hover:underline inline-flex items-center gap-1 min-h-[40px]">
+        <a href="{{ route('admin.players.index') }}" class="text-xs font-mono font-bold text-[#C83600] hover:underline inline-flex items-center gap-1 min-h-[40px]">
             &larr; Kembali Ke List
         </a>
     </div>
@@ -60,7 +60,7 @@
                 <div class="flex items-center justify-between mb-1.5">
                     <label for="jersey_size" class="block font-bold text-[#111111] uppercase tracking-wider text-xs">Ukuran Jersey *</label>
                     <button type="button" onclick="openJerseyModal()"
-                            class="text-xs text-[#0000FF] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
+                            class="text-xs text-[#C83600] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
                         <i class="fa-solid fa-ruler-combined text-[11px]" aria-hidden="true"></i> Panduan Ukuran
                     </button>
                 </div>
@@ -95,13 +95,13 @@
 
             <div>
                 <span class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Status SPP Bulan Berjalan</span>
-                <div class="p-2.5 bg-[#F4F4F4] border-2 border-[#111111] flex items-center justify-between gap-2 min-h-[46px]">
+                <div class="p-2.5 bg-[#FFFACD] border-2 border-[#111111] flex items-center justify-between gap-2 min-h-[46px]">
                     @if($player->current_spp_status == 'Lunas')
                         <span class="badge-success text-xs font-mono">Lunas</span>
                     @else
                         <span class="badge-danger text-xs font-mono">Belum Bayar</span>
                     @endif
-                    <a href="{{ route('admin.players.show', $player->id) }}#spp-section" class="text-[11px] font-mono font-bold text-[#0000FF] hover:underline">
+                    <a href="{{ route('admin.players.show', $player->id) }}#spp-section" class="text-[11px] font-mono font-bold text-[#C83600] hover:underline">
                         Kelola Riwayat SPP &rarr;
                     </a>
                 </div>

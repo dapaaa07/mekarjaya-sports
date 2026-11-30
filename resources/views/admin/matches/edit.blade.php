@@ -16,7 +16,7 @@
             <a href="{{ route('admin.matches.evaluations', $match->id) }}" class="btn-primary text-xs py-2 px-3.5 min-h-[44px]">
                 <i class="fa-solid fa-chart-simple mr-1" aria-hidden="true"></i> Nilai Skuad ({{ $match->evaluations->count() }})
             </a>
-            <a href="{{ route('admin.matches.index') }}" class="text-xs font-mono font-bold text-[#0000FF] hover:underline inline-flex items-center gap-1 min-h-[44px]">
+            <a href="{{ route('admin.matches.index') }}" class="text-xs font-mono font-bold text-[#C83600] hover:underline inline-flex items-center gap-1 min-h-[44px]">
                 &larr; Kembali Ke Match Center
             </a>
         </div>

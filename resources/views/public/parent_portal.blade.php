@@ -9,7 +9,7 @@
 
         <!-- Section Header (De Stijl Editorial) -->
         <div class="border-b-2 border-[#111111] pb-6 space-y-2">
-            <span class="inline-block bg-[#0000FF] text-white text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 border border-[#111111]">
+            <span class="inline-block bg-[#FF8C00] text-[#111111] text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 border border-[#111111]">
                 Portal Orang Tua & Wali Siswa
             </span>
             <h1 class="text-3xl sm:text-4xl font-bold text-[#111111] tracking-tight pt-1">
@@ -53,9 +53,9 @@
 
                         <!-- Top 3-Color Mondrian Ribbon -->
                         <div class="grid grid-cols-12 h-2.5 border-b-2 border-[#FFFFFF]" aria-hidden="true">
-                            <div class="col-span-5 bg-[#FF0000] border-r-2 border-[#111111]"></div>
-                            <div class="col-span-4 bg-[#FFFF00] border-r-2 border-[#111111]"></div>
-                            <div class="col-span-3 bg-[#0000FF]"></div>
+                            <div class="col-span-5 bg-[#FF4500] border-r-2 border-[#111111]"></div>
+                            <div class="col-span-4 bg-[#FFD700] border-r-2 border-[#111111]"></div>
+                            <div class="col-span-3 bg-[#FF8C00]"></div>
                         </div>
 
                         <div class="p-6 sm:p-8 space-y-6">
@@ -65,14 +65,14 @@
                                     <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports Logo" class="h-12 w-12 object-cover border-2 border-[#FFFFFF]">
                                     <div>
                                         <span class="font-bold text-white text-base sm:text-lg block leading-tight">MEKARJAYA.SPORTS SUBANG</span>
-                                        <span class="text-xs text-[#FFFF00] font-mono font-bold tracking-widest uppercase block mt-0.5">KARTU ANGGOTA SISWA DIGITAL</span>
+                                        <span class="text-xs text-[#FFD700] font-mono font-bold tracking-widest uppercase block mt-0.5">KARTU ANGGOTA SISWA DIGITAL</span>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span class="px-3 py-1.5 bg-[#FFFF00] text-[#111111] border border-[#FFFFFF] text-xs font-mono font-bold uppercase">
+                                    <span class="px-3 py-1.5 bg-[#FFD700] text-[#111111] border border-[#FFFFFF] text-xs font-mono font-bold uppercase">
                                         RESMI
                                     </span>
-                                    <button type="button" onclick="window.print()" class="no-print min-h-[44px] px-3.5 py-2 bg-white hover:bg-[#FFFF00] text-[#111111] border-2 border-[#FFFFFF] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                                    <button type="button" onclick="window.print()" class="no-print min-h-[44px] px-3.5 py-2 bg-white hover:bg-[#FFD700] text-[#111111] border-2 border-[#FFFFFF] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer">
                                         <i class="fa-solid fa-print" aria-hidden="true"></i>
                                         <span>Cetak / Unduh</span>
                                     </button>
@@ -85,7 +85,7 @@
                                 <!-- Left QR Verification + Badge + Copyable NIS (4 Cols) -->
                                 <div class="md:col-span-4 flex flex-col items-center justify-center bg-[#181818] border-2 border-[#333333] p-5 space-y-3">
                                     <div class="w-full flex items-center justify-center gap-3">
-                                        <div class="w-16 h-16 bg-[#0000FF] text-white font-bold text-2xl flex items-center justify-center border-2 border-[#FFFFFF] font-mono shrink-0">
+                                        <div class="w-16 h-16 bg-[#FF8C00] text-[#111111] font-bold text-2xl flex items-center justify-center border-2 border-[#FFFFFF] font-mono shrink-0">
                                             {{ strtoupper(substr($player->full_name, 0, 1)) }}
                                         </div>
                                         <div class="w-24 h-24 bg-white p-1.5 border-2 border-[#FFFFFF] qr-code-frame shrink-0" aria-label="QR Code Verifikasi Kartu Digital {{ $player->nis }}">
@@ -96,11 +96,11 @@
                                         Scan QR untuk buka Portal Orang Tua
                                     </p>
                                     <div class="text-center space-y-2 w-full">
-                                        <span class="block px-3 py-1.5 bg-[#111111] text-[#FFFF00] text-xs font-mono font-bold border border-[#FFFFFF]">
+                                        <span class="block px-3 py-1.5 bg-[#111111] text-[#FFD700] text-xs font-mono font-bold border border-[#FFFFFF]">
                                             {{ $player->nis }}
                                         </span>
                                         <button type="button" id="portal-copy-nis-btn" onclick="copyPortalNis('{{ $player->nis }}', this)"
-                                                class="no-print w-full min-h-[44px] px-3 py-2 bg-[#222222] hover:bg-[#FFFF00] hover:text-[#111111] text-white border border-[#525252] text-xs font-mono font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                                                class="no-print w-full min-h-[44px] px-3 py-2 bg-[#222222] hover:bg-[#FFD700] hover:text-[#111111] text-white border border-[#525252] text-xs font-mono font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
                                             <i class="fa-regular fa-copy" aria-hidden="true"></i>
                                             <span>Salin NIS</span>
                                         </button>
@@ -117,7 +117,7 @@
                                     <div class="grid grid-cols-2 gap-3 bg-[#181818] p-4 border-2 border-[#FFFFFF]">
                                         <div class="border-r border-[#333333] pr-2">
                                             <span class="text-[#D4D4D4] block text-[11px] font-mono uppercase">Tahun Kelahiran</span>
-                                            <span class="font-bold text-[#FFFF00] text-lg font-mono">{{ $player->birth_year }}</span>
+                                            <span class="font-bold text-[#FFD700] text-lg font-mono">{{ $player->birth_year }}</span>
                                         </div>
                                         <div class="pl-1">
                                             <span class="text-[#D4D4D4] block text-[11px] font-mono uppercase">Kelompok Umur</span>
@@ -162,7 +162,7 @@
                             <!-- Card Footer -->
                             <div class="pt-4 border-t-2 border-[#333333] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-[#D4D4D4] font-mono">
                                 <span>Lapangan Veteran Dangdeur Subang</span>
-                                <span>Sekretariat / WA: <strong class="text-[#FFFF00]">0851-3346-3626</strong></span>
+                                <span>Sekretariat / WA: <strong class="text-[#FFD700]">0851-3346-3626</strong></span>
                             </div>
                         </div>
 
@@ -173,14 +173,14 @@
                     <div class="editorial-card p-6 sm:p-8 space-y-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
                             <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 bg-[#0000FF] text-white border-2 border-[#111111] flex items-center justify-center shrink-0">
+                                <div class="w-10 h-10 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-chart-pie text-sm" aria-hidden="true"></i>
                                 </div>
                                 <div>
                                     <h3 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2 flex-wrap">
                                         Rapor Evaluasi Performa Teknik &amp; Fisik
                                         @if($accEval->is_accumulated ?? false)
-                                            <span class="bg-[#0000FF] text-white text-[10px] font-mono font-bold px-2 py-0.5 border border-[#111111]">
+                                            <span class="bg-[#FF8C00] text-[#111111] text-[10px] font-mono font-bold px-2 py-0.5 border border-[#111111]">
                                                 Akumulasi {{ $accEval->matches_count }} Laga
                                             </span>
                                         @endif
@@ -202,7 +202,7 @@
                         </div>
 
                         @if($accEval->coach_notes)
-                            <div class="bg-[#F4F4F4] border-2 border-[#111111] border-l-[6px] border-l-[#0000FF] p-4 text-sm text-[#111111] space-y-1">
+                            <div class="bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-4 text-sm text-[#111111] space-y-1">
                                 <span class="font-mono font-bold block text-[#111111] uppercase tracking-wider text-xs">Catatan Evaluasi Pelatih</span>
                                 <p class="text-[#525252] leading-relaxed">"{{ $accEval->coach_notes }}"</p>
                             </div>
@@ -214,13 +214,13 @@
                     <div id="parent-match-history" class="editorial-card p-6 sm:p-8 space-y-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
                             <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 bg-[#FF0000] text-white border-2 border-[#111111] flex items-center justify-center shrink-0">
+                                <div class="w-10 h-10 bg-[#FF4500] text-white border-2 border-[#111111] flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-trophy text-sm" aria-hidden="true"></i>
                                 </div>
                                 <div>
                                     <h3 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2 flex-wrap">
                                         Riwayat Pertandingan &amp; Statistik Per Laga
-                                        <span class="bg-[#111111] text-[#FFFF00] text-[10px] font-mono font-bold px-2 py-0.5 border border-[#111111]">
+                                        <span class="bg-[#111111] text-[#FFD700] text-[10px] font-mono font-bold px-2 py-0.5 border border-[#111111]">
                                             {{ $matchHistory->count() }} Laga Dimainkan
                                         </span>
                                     </h3>
@@ -240,7 +240,7 @@
                                 $motmCount = $matchHistory->where('is_motm', true)->count();
                             @endphp
 
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F4F4] p-4 border-2 border-[#111111]">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#FFFACD] p-4 border-2 border-[#111111]">
                                 <div class="space-y-0.5">
                                     <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Total Laga</span>
                                     <span class="text-xl sm:text-2xl font-mono font-bold text-[#111111]">
@@ -250,12 +250,12 @@
                                 <div class="space-y-0.5">
                                     <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Status Skuad</span>
                                     <span class="text-xs sm:text-sm font-mono font-bold text-[#111111] block mt-1">
-                                        <span class="text-[#0000FF]">{{ $startersCount }}</span> Starter / <span class="text-[#525252]">{{ $subsCount }}</span> Cadangan
+                                        <span class="text-[#C83600]">{{ $startersCount }}</span> Starter / <span class="text-[#525252]">{{ $subsCount }}</span> Cadangan
                                     </span>
                                 </div>
                                 <div class="space-y-0.5">
                                     <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Rata-Rata Nilai</span>
-                                    <span class="text-xl sm:text-2xl font-mono font-bold text-[#CC0000]">
+                                    <span class="text-xl sm:text-2xl font-mono font-bold text-[#C83600]">
                                         {{ $avgAllMatches ?? '-' }} <span class="text-xs font-normal text-[#525252]">/ 100</span>
                                     </span>
                                 </div>
@@ -300,8 +300,8 @@
                                                         Posisi: {{ $mItem->position }}
                                                     </span>
                                                     @if($mItem->is_motm)
-                                                        <span class="bg-[#FFFF00] text-[#111111] border border-[#111111] px-2 py-0.5 text-[10px] font-mono font-bold uppercase">
-                                                            <i class="fa-solid fa-star text-[#CC0000] mr-1" aria-hidden="true"></i> MOTM
+                                                        <span class="bg-[#FFD700] text-[#111111] border border-[#111111] px-2 py-0.5 text-[10px] font-mono font-bold uppercase">
+                                                            <i class="fa-solid fa-star text-[#C83600] mr-1" aria-hidden="true"></i> MOTM
                                                         </span>
                                                     @endif
                                                 </div>
@@ -323,14 +323,14 @@
                                             <div class="flex items-center gap-3 self-start md:self-center shrink-0">
                                                 <div class="text-right">
                                                     <span class="block text-[10px] uppercase font-mono font-bold text-[#525252]">Hasil Skor</span>
-                                                    <span class="inline-block px-3 py-1 bg-[#111111] text-[#FFFF00] font-mono font-bold text-base sm:text-lg border border-[#111111]">
+                                                    <span class="inline-block px-3 py-1 bg-[#111111] text-[#FFD700] font-mono font-bold text-base sm:text-lg border border-[#111111]">
                                                         {{ $mItem->match?->score_result ?: 'VS' }}
                                                     </span>
                                                 </div>
                                                 @if($mItem->has_evaluation)
                                                     <div class="text-right pl-3 border-l-2 border-[#111111]">
                                                         <span class="block text-[10px] uppercase font-mono font-bold text-[#525252]">Nilai Laga</span>
-                                                        <span class="inline-block px-2.5 py-1 bg-[#0000FF] text-white font-mono font-bold text-base sm:text-lg border border-[#111111]">
+                                                        <span class="inline-block px-2.5 py-1 bg-[#FF8C00] text-[#111111] font-mono font-bold text-base sm:text-lg border border-[#111111]">
                                                             {{ $mItem->average_score }}
                                                         </span>
                                                     </div>
@@ -342,31 +342,31 @@
                                             @if($mItem->has_evaluation)
                                                 <div>
                                                     <span class="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider block mb-3">
-                                                        <i class="fa-solid fa-chart-column text-[#0000FF] mr-1" aria-hidden="true"></i> Rincian 6 Parameter Nilai Pertandingan Ini
+                                                        <i class="fa-solid fa-chart-column text-[#C83600] mr-1" aria-hidden="true"></i> Rincian 6 Parameter Nilai Pertandingan Ini
                                                     </span>
 
                                                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
-                                                        <div class="bg-[#F4F4F4] border-2 border-[#111111] p-2.5 space-y-1">
+                                                        <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Passing</span>
-                                                                <span class="font-mono font-bold text-[#0000FF]">{{ $mItem->passing_score }}</span>
+                                                                <span class="font-mono font-bold text-[#C83600]">{{ $mItem->passing_score }}</span>
                                                             </div>
                                                             <div class="w-full bg-[#E5E5E5] h-1.5 border border-[#111111]">
-                                                                <div class="bg-[#0000FF] h-full" style="width: {{ min(100, max(0, (int) $mItem->passing_score)) }}%;"></div>
+                                                                <div class="bg-[#FF8C00] h-full" style="width: {{ min(100, max(0, (int) $mItem->passing_score)) }}%;"></div>
                                                             </div>
                                                         </div>
 
-                                                        <div class="bg-[#F4F4F4] border-2 border-[#111111] p-2.5 space-y-1">
+                                                        <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Dribbling</span>
-                                                                <span class="font-mono font-bold text-[#CC0000]">{{ $mItem->dribbling_score }}</span>
+                                                                <span class="font-mono font-bold text-[#C83600]">{{ $mItem->dribbling_score }}</span>
                                                             </div>
                                                             <div class="w-full bg-[#E5E5E5] h-1.5 border border-[#111111]">
-                                                                <div class="bg-[#CC0000] h-full" style="width: {{ min(100, max(0, (int) $mItem->dribbling_score)) }}%;"></div>
+                                                                <div class="bg-[#FF4500] h-full" style="width: {{ min(100, max(0, (int) $mItem->dribbling_score)) }}%;"></div>
                                                             </div>
                                                         </div>
 
-                                                        <div class="bg-[#F4F4F4] border-2 border-[#111111] p-2.5 space-y-1">
+                                                        <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Shooting</span>
                                                                 <span class="font-mono font-bold text-[#111111]">{{ $mItem->shooting_score }}</span>
@@ -376,7 +376,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="bg-[#F4F4F4] border-2 border-[#111111] p-2.5 space-y-1">
+                                                        <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Fisik</span>
                                                                 <span class="font-mono font-bold text-[#166534]">{{ $mItem->physical_score }}</span>
@@ -386,7 +386,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="bg-[#F4F4F4] border-2 border-[#111111] p-2.5 space-y-1">
+                                                        <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Disiplin</span>
                                                                 <span class="font-mono font-bold text-[#B45309]">{{ $mItem->discipline_score }}</span>
@@ -396,7 +396,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="bg-[#F4F4F4] border-2 border-[#111111] p-2.5 space-y-1">
+                                                        <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 space-y-1">
                                                             <div class="flex justify-between items-center text-xs">
                                                                 <span class="font-bold text-[#111111]">Taktik</span>
                                                                 <span class="font-mono font-bold text-[#4B5563]">{{ $mItem->tactical_score }}</span>
@@ -409,15 +409,15 @@
                                                 </div>
 
                                                 @if($mItem->coach_notes)
-                                                    <div class="bg-[#F9FAFB] border-l-4 border-l-[#0000FF] border border-[#E5E5E5] p-3.5 text-xs text-[#111111] space-y-1">
+                                                    <div class="bg-[#F9FAFB] border-l-4 border-l-[#FF8C00] border border-[#E5E5E5] p-3.5 text-xs text-[#111111] space-y-1">
                                                         <span class="font-mono font-bold uppercase text-[10px] text-[#525252] block">
-                                                            <i class="fa-solid fa-comment-dots text-[#0000FF] mr-1" aria-hidden="true"></i> Catatan Evaluasi Pelatih Laga Ini
+                                                            <i class="fa-solid fa-comment-dots text-[#C83600] mr-1" aria-hidden="true"></i> Catatan Evaluasi Pelatih Laga Ini
                                                         </span>
                                                         <p class="text-[#111111] leading-relaxed">"{{ $mItem->coach_notes }}"</p>
                                                     </div>
                                                 @endif
                                             @else
-                                                <div class="p-3.5 bg-[#F4F4F4] border border-[#D4D4D4] text-xs text-[#525252] flex items-center gap-2">
+                                                <div class="p-3.5 bg-[#FFFACD] border border-[#D4D4D4] text-xs text-[#525252] flex items-center gap-2">
                                                     <i class="fa-solid fa-clock text-[#B45309]" aria-hidden="true"></i>
                                                     <span>Siswa tercatat dalam skuad pertandingan ini. Penilaian statistik individu sedang dalam proses oleh tim pelatih.</span>
                                                 </div>
@@ -427,7 +427,7 @@
                                 @endforeach
                             </div>
                         @else
-                            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#F4F4F4] space-y-2">
+                            <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#FFFACD] space-y-2">
                                 <div class="w-12 h-12 bg-white border-2 border-[#111111] flex items-center justify-center mx-auto text-[#525252]">
                                     <i class="fa-solid fa-futbol text-lg" aria-hidden="true"></i>
                                 </div>
@@ -443,7 +443,7 @@
                     <div id="parent-spp-section" class="editorial-card p-6 sm:p-8 space-y-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
                             <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 bg-[#FFFF00] text-[#111111] border-2 border-[#111111] flex items-center justify-center shrink-0">
+                                <div class="w-10 h-10 bg-[#FFD700] text-[#111111] border-2 border-[#111111] flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-receipt text-sm" aria-hidden="true"></i>
                                 </div>
                                 <div>
@@ -468,14 +468,14 @@
                                     </p>
                                 </div>
                             </div>
-                            <div class="font-mono text-xs font-bold text-[#111111] px-3 py-1.5 bg-[#F4F4F4] border-2 border-[#111111] self-start sm:self-center">
+                            <div class="font-mono text-xs font-bold text-[#111111] px-3 py-1.5 bg-[#FFFACD] border-2 border-[#111111] self-start sm:self-center">
                                 Tarif KU: Rp {{ number_format($player->default_monthly_fee, 0, ',', '.') }} / bln
                             </div>
                         </div>
 
                         <!-- 3 Stat Metrics Cards -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] space-y-1">
+                            <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] space-y-1">
                                 <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Kelompok Umur &amp; Tarif</span>
                                 <span class="text-lg font-mono font-bold text-[#111111] block">
                                     {{ $player->age_category?->code ?? $player->age_category_badge }}
@@ -495,7 +495,7 @@
                                     <span class="text-xs text-[#DC2626] font-mono font-bold">Total: Rp {{ number_format($totalArrears, 0, ',', '.') }}</span>
                                 @endif
                             </div>
-                            <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] space-y-1">
+                            <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] space-y-1">
                                 <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Total Iuran Terbayar</span>
                                 <span class="text-lg font-mono font-bold text-[#166534] block">
                                     Rp {{ number_format($player->sppPayments->sum('jumlah'), 0, ',', '.') }}
@@ -542,7 +542,7 @@
                         @php $billingHistory = $player->getRecentSppBillingSummary(6); @endphp
                         <div class="space-y-3">
                             <h4 class="font-bold text-[#111111] text-xs font-mono uppercase tracking-wider flex items-center gap-2">
-                                <i class="fa-solid fa-calendar-days text-[#0000FF]" aria-hidden="true"></i>
+                                <i class="fa-solid fa-calendar-days text-[#C83600]" aria-hidden="true"></i>
                                 Rincian Status Tagihan &amp; Pembayaran Terkini
                             </h4>
 
@@ -560,11 +560,11 @@
                                         </thead>
                                         <tbody class="divide-y-2 divide-[#111111] bg-white">
                                             @foreach($billingHistory as $bItem)
-                                                <tr class="hover:bg-[#F4F4F4] transition-colors">
+                                                <tr class="hover:bg-[#FFFACD] transition-colors">
                                                     <td class="p-3 font-mono font-bold">
                                                         {{ $bItem->period_label }}
                                                         @if($bItem->is_current_month)
-                                                            <span class="block text-[10px] text-[#0000FF] uppercase mt-0.5">Bulan Berjalan</span>
+                                                            <span class="block text-[10px] text-[#C83600] uppercase mt-0.5">Bulan Berjalan</span>
                                                         @endif
                                                     </td>
                                                     <td class="p-3 font-mono">
@@ -613,17 +613,17 @@
                                     </table>
                                 </div>
                             @else
-                                <p class="text-xs text-[#525252] p-4 bg-[#F4F4F4] border-2 border-dashed border-[#111111] text-center">
+                                <p class="text-xs text-[#525252] p-4 bg-[#FFFACD] border-2 border-dashed border-[#111111] text-center">
                                     Belum ada data periode iuran.
                                 </p>
                             @endif
                         </div>
 
                         <!-- Payment Help & WhatsApp Confirmation Box -->
-                        <div class="bg-[#F4F4F4] border-2 border-[#111111] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="bg-[#FFFACD] border-2 border-[#111111] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                             <div class="space-y-1 text-xs">
                                 <span class="font-mono font-bold uppercase text-[11px] text-[#111111] flex items-center gap-1.5">
-                                    <i class="fa-solid fa-building-columns text-[#0000FF]" aria-hidden="true"></i> Rekening Pembayaran Resmi SSB
+                                    <i class="fa-solid fa-building-columns text-[#C83600]" aria-hidden="true"></i> Rekening Pembayaran Resmi SSB
                                 </span>
                                 <p class="text-[#525252]">
                                     Bank BCA: <strong class="text-[#111111] font-mono">123-456-7890</strong> a.n. <strong>SSB Mekar Jaya Subang</strong><br>
@@ -693,10 +693,10 @@
                                         {{ $accEval->discipline_score ?? 80 }},
                                         {{ $accEval->tactical_score ?? 70 }}
                                     ],
-                                    backgroundColor: 'rgba(0, 0, 255, 0.14)',
-                                    borderColor: '#0000FF',
+                                    backgroundColor: 'rgba(255, 140, 0, 0.14)',
+                                    borderColor: '#FF8C00',
                                     borderWidth: 2,
-                                    pointBackgroundColor: '#FF0000',
+                                    pointBackgroundColor: '#FF4500',
                                     pointBorderColor: '#111111',
                                     pointBorderWidth: 1.5,
                                     pointRadius: 4,
@@ -728,7 +728,7 @@
             @else
                 <!-- Empty State (Sharp De Stijl Bordered Composition) -->
                 <div class="editorial-card p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-5 destijl-enter">
-                    <div class="w-16 h-16 bg-[#FFFF00] border-2 border-[#111111] text-[#111111] flex items-center justify-center mx-auto">
+                    <div class="w-16 h-16 bg-[#FFD700] border-2 border-[#111111] text-[#111111] flex items-center justify-center mx-auto">
                         <i class="fa-solid fa-magnifying-glass text-2xl" aria-hidden="true"></i>
                     </div>
                     <div class="space-y-2">
