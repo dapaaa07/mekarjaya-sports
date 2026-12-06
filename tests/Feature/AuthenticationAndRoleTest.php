@@ -57,7 +57,7 @@ class AuthenticationAndRoleTest extends TestCase
         $dashboard = $this->actingAs($coach)->get('/admin');
         $dashboard->assertStatus(200);
         $dashboard->assertSee('PORTAL PELATIH');
-        $dashboard->assertSee('Data Pemain Per Tahun');
+        $dashboard->assertSee('Data Pemain');
         $dashboard->assertDontSee('Inventaris Peralatan');
         $dashboard->assertDontSee('Presensi Latihan');
 

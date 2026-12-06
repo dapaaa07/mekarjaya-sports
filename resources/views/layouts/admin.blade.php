@@ -80,11 +80,8 @@
 
             <!-- Core Solution Feature: Data Pemain -->
             <a href="{{ route('admin.players.index') }}"
-               class="flex items-center justify-between min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.players.*') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
-                <div class="flex items-center gap-3">
-                    <i class="fa-solid fa-users w-4 text-center" aria-hidden="true"></i> Data Pemain Per Tahun
-                </div>
-                <span class="bg-[#FFD700] text-[#111111] text-[10px] font-mono px-1.5 py-0.5 uppercase font-bold border border-[#111111]">Utama</span>
+               class="flex items-center gap-3 min-h-[44px] px-3.5 py-2 border-2 transition-colors {{ request()->routeIs('admin.players.*') ? 'bg-[#FF4500] text-[#000000] border-[#FFFFFF] font-bold' : 'text-[#D4D4D4] border-transparent hover:bg-[#262626] hover:text-white font-medium' }}">
+                <i class="fa-solid fa-users w-4 text-center" aria-hidden="true"></i> Data Pemain
             </a>
 
             @if(Auth::user()?->isAdmin())
