@@ -230,6 +230,37 @@
             </div>
         </div>
 
+        <!-- Mini Soccer Field Documentation Showcase -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 reveal-on-scroll">
+            <div class="lg:col-span-8 border-2 border-[#FFFFFF] bg-[#1A1A1A] overflow-hidden destijl-hover-card-dark">
+                <img src="{{ asset('images/mini-soccer-field.jpg') }}"
+                     alt="Dokumentasi Lapangan Mekar Jaya Mini Soccer Subang"
+                     class="w-full h-64 sm:h-80 lg:h-[360px] object-cover object-center block">
+            </div>
+            <div class="lg:col-span-4 border-2 border-[#FFFFFF] bg-[#1A1A1A] flex flex-col justify-between destijl-hover-card-dark">
+                <div>
+                    <div class="bg-[#FF4500] text-[#000000] border-b-2 border-[#FFFFFF] px-5 py-2.5 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
+                        <span>DOKUMENTASI LAPANGAN</span>
+                        <span>SUBANG</span>
+                    </div>
+                    <div class="p-5 sm:p-6 space-y-3 text-xs sm:text-sm text-[#D4D4D4]">
+                        <h3 class="font-bold text-white text-lg leading-snug">Mekar Jaya Mini Soccer</h3>
+                        <p class="leading-relaxed">
+                            Lapangan rumput sintetis berpagar jaring pengaman penuh dengan lampu sorot LED untuk sesi main pagi hingga malam hari.
+                        </p>
+                        <ul class="space-y-2 pt-2 border-t border-[#333333] text-xs">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Penerangan Lampu LED Malam</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Buka Setiap Hari 06.00 - 00.00 WIB</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Jl. Arief Rahman Hakim No.18, Cigadung</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="px-5 py-3.5 bg-[#111111] border-t-2 border-[#FFFFFF] text-[11px] font-mono font-bold text-[#FFD700] uppercase tracking-wider">
+                    #MINSOCITUKEREN
+                </div>
+            </div>
+        </div>
+
         <!-- 2-Column Ledger Grid (Avoids cramped 4-narrow/3-col repetition) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             @foreach($miniSoccerRates as $rate)
