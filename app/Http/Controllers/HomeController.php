@@ -108,8 +108,15 @@ class HomeController extends Controller
             Notification::send($admins, new NewRegistrationNotification($registration));
         }
 
+        $matchedCategory = AgeCategory::where('min_birth_year', '<=', $birthYear)
+            ->where('max_birth_year', '>=', $birthYear)
+            ->first();
+        $sppInfoText = $matchedCategory
+            ? " Kelompok Umur: {$matchedCategory->code} (SPP Rp " . number_format($matchedCategory->monthly_fee, 0, ',', '.') . "/bln)."
+            : '';
+
         return redirect()->to(url('/#pendaftaran'))
-            ->with('success', "Pendaftaran dikirim! Kode pendaftaran Anda: {$regCode}. Simpan kode ini untuk memantau status atau melakukan revisi berkas.")
+            ->with('success', "Pendaftaran dikirim! Kode pendaftaran Anda: {$regCode}.{$sppInfoText} Simpan kode ini untuk memantau status atau melakukan revisi berkas.")
             ->with('registration_code', $regCode);
     }
 

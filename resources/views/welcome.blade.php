@@ -12,6 +12,13 @@
         'max_year' => (int) $c->max_birth_year,
         'monthly_fee' => (int) $c->monthly_fee,
     ])->values();
+    $sppMinFee = $ageCategories->min('monthly_fee');
+    $sppMaxFee = $ageCategories->max('monthly_fee');
+    $sppFallbackText = $ageCategories->isNotEmpty()
+        ? ($sppMinFee === $sppMaxFee
+            ? 'Rp ' . number_format($sppMinFee, 0, ',', '.')
+            : 'Rp ' . number_format($sppMinFee, 0, ',', '.') . ' - Rp ' . number_format($sppMaxFee, 0, ',', '.'))
+        : 'Rp 150.000 - Rp 200.000';
 @endphp
 
 <!-- HERO SECTION (De Stijl Abstrato Asymmetric Mondrian Composition) -->
@@ -813,10 +820,10 @@
                                     </p>
                                 </div>
 
-                                <div class="bg-[#F4F4F4] border-2 border-[#111111] p-3 flex items-center justify-between gap-3">
+                                <div id="reg-spp-fee-box" class="bg-[#F4F4F4] border-2 border-[#111111] p-3 flex items-center justify-between gap-3 transition-colors">
                                     <span class="text-xs font-bold text-[#111111]">Nominal SPP:</span>
                                     <span id="reg-spp-fee" class="font-mono font-bold text-base sm:text-lg text-[#111111]">
-                                        Rp 150.000 - Rp 200.000
+                                        {{ $sppFallbackText }}
                                     </span>
                                 </div>
 
@@ -1043,20 +1050,30 @@
     // 1. Auto-KU Calculator & SPP Nominal on Birth Date change
     (function() {
         const categories = @json($kuJson);
+        const sppFallbackText = @json($sppFallbackText);
         const birthInput = document.getElementById('birth_date');
         const helperBox = document.getElementById('auto-ku-helper');
         const helperText = document.getElementById('auto-ku-text');
         const helperBadge = document.getElementById('auto-ku-badge');
+        const sppFeeBox = document.getElementById('reg-spp-fee-box');
         const sppFeeEl = document.getElementById('reg-spp-fee');
 
         if (!birthInput || !helperBox) return;
 
         const formatRupiah = (amount) => 'Rp ' + Number(amount).toLocaleString('id-ID');
 
+        const setFallbackSpp = () => {
+            if (sppFeeEl) sppFeeEl.textContent = sppFallbackText;
+            if (sppFeeBox) {
+                sppFeeBox.classList.remove('bg-[#FFFACD]');
+                sppFeeBox.classList.add('bg-[#F4F4F4]');
+            }
+        };
+
         const updateKuHelper = () => {
             if (!birthInput.value) {
                 helperBox.classList.add('hidden');
-                if (sppFeeEl) sppFeeEl.textContent = 'Rp 150.000 - Rp 200.000';
+                setFallbackSpp();
                 return;
             }
             const parts = birthInput.value.split('-');
@@ -1069,10 +1086,14 @@
                 helperText.textContent = 'Kelompok Umur (Kelahiran ' + yr + '): ' + match.name + ' — SPP ' + formatRupiah(match.monthly_fee) + '/bln';
                 helperBadge.textContent = match.code;
                 if (sppFeeEl) sppFeeEl.textContent = formatRupiah(match.monthly_fee) + ' (' + match.code + ')';
+                if (sppFeeBox) {
+                    sppFeeBox.classList.remove('bg-[#F4F4F4]');
+                    sppFeeBox.classList.add('bg-[#FFFACD]');
+                }
             } else {
                 helperText.textContent = 'Tahun kelahiran ' + yr + ' terdeteksi. Pengurus SSB akan mengonfirmasi kategori usia yang sesuai.';
                 helperBadge.textContent = 'Kelahiran ' + yr;
-                if (sppFeeEl) sppFeeEl.textContent = 'Rp 150.000 - Rp 200.000';
+                setFallbackSpp();
             }
         };
 

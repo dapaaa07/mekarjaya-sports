@@ -79,6 +79,8 @@
                     default => ['label' => 'MENUNGGU VERIFIKASI', 'class' => 'bg-[#FFD700] text-[#111111]', 'border' => 'border-t-[#FFD700]'],
                 };
                 $matchedPlayer = $registration->matched_player;
+                $regAgeCategory = $registration->age_category;
+                $expectedSpp = $regAgeCategory ? (int) $regAgeCategory->monthly_fee : null;
             @endphp
 
             <div class="bg-[#FFFFFF] border-2 border-[#111111] border-t-[6px] {{ $statusConfig['border'] }} shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 space-y-6">
@@ -87,7 +89,11 @@
                         <span class="font-mono text-xs font-bold text-[#525252] block">{{ $registration->registration_code }}</span>
                         <h2 class="text-xl sm:text-2xl font-bold text-[#111111] mt-0.5">{{ $registration->full_name }}</h2>
                         <p class="text-xs text-[#525252] mt-1">
-                            {{ $registration->age_category_badge }} &bull; Orang Tua: <strong class="text-[#111111]">{{ $registration->parent_name }}</strong>
+                            {{ $registration->age_category_badge }}
+                            @if($expectedSpp !== null)
+                                &bull; SPP Bulan Pertama: <strong class="font-mono text-[#111111]">Rp {{ number_format($expectedSpp, 0, ',', '.') }}</strong>
+                            @endif
+                            &bull; Orang Tua: <strong class="text-[#111111]">{{ $registration->parent_name }}</strong>
                         </p>
                     </div>
                     <span class="px-3.5 py-1.5 border-2 border-[#111111] font-mono font-bold text-xs uppercase self-start {{ $statusConfig['class'] }}">
@@ -205,6 +211,12 @@
                                 <label for="rev_payment" class="block text-xs font-bold text-[#111111] uppercase tracking-wider">
                                     Upload Ulang Bukti Transfer (Opsional)
                                 </label>
+                                <div class="bg-[#FFFACD] border-2 border-[#111111] p-2.5 flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-bold text-[#111111]">SPP Bulan Pertama (<span id="rev-ku-code">{{ $regAgeCategory?->code ?? 'Sesuai KU' }}</span>):</span>
+                                    <span id="rev-spp-fee" class="font-mono font-bold text-[#111111]">
+                                        {{ $expectedSpp !== null ? 'Rp ' . number_format($expectedSpp, 0, ',', '.') : 'Dikonfirmasi Admin' }}
+                                    </span>
+                                </div>
                                 @if($registration->payment_proof)
                                     <a href="{{ asset('storage/' . $registration->payment_proof) }}" target="_blank" class="text-xs font-mono text-[#C83600] underline block">
                                         Lihat Bukti Transfer Saat Ini
@@ -225,4 +237,41 @@
 
     </div>
 </section>
+
+@if($registration && $registration->status === 'revision')
+@php
+    $revKuJson = $ageCategories->map(fn($c) => [
+        'code' => $c->code,
+        'min_year' => (int) $c->min_birth_year,
+        'max_year' => (int) $c->max_birth_year,
+        'monthly_fee' => (int) $c->monthly_fee,
+    ])->values();
+@endphp
+<script>
+    (function() {
+        const categories = @json($revKuJson);
+        const birthInput = document.getElementById('rev_birth_date');
+        const kuEl = document.getElementById('rev-ku-code');
+        const feeEl = document.getElementById('rev-spp-fee');
+        if (!birthInput || !kuEl || !feeEl) return;
+
+        const updateRevSpp = () => {
+            if (!birthInput.value) return;
+            const yr = parseInt(birthInput.value.split('-')[0], 10);
+            if (!yr || isNaN(yr)) return;
+            const match = categories.find(c => yr >= c.min_year && yr <= c.max_year);
+            if (match) {
+                kuEl.textContent = match.code;
+                feeEl.textContent = 'Rp ' + Number(match.monthly_fee).toLocaleString('id-ID');
+            } else {
+                kuEl.textContent = 'Sesuai KU';
+                feeEl.textContent = 'Dikonfirmasi Admin';
+            }
+        };
+
+        birthInput.addEventListener('change', updateRevSpp);
+        birthInput.addEventListener('input', updateRevSpp);
+    })();
+</script>
+@endif
 @endsection
