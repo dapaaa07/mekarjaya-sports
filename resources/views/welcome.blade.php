@@ -145,13 +145,15 @@
             @foreach($ageCategories as $cat)
                 @php
                     $idx = $loop->index;
-                    $colClass = match($idx % 5) {
-                        0 => 'md:col-span-7',
-                        1 => 'md:col-span-5',
-                        2 => 'md:col-span-5',
-                        3 => 'md:col-span-7',
-                        default => 'md:col-span-12',
-                    };
+                    $colClass = ($loop->last && ($idx % 5 === 0 || $idx % 5 === 2))
+                        ? 'md:col-span-12'
+                        : match($idx % 5) {
+                            0 => 'md:col-span-7',
+                            1 => 'md:col-span-5',
+                            2 => 'md:col-span-5',
+                            3 => 'md:col-span-7',
+                            default => 'md:col-span-12',
+                        };
                     $accentHeader = match($idx % 3) {
                         0 => 'bg-[#FFD700] text-[#111111]',
                         1 => 'bg-[#FF8C00] text-[#111111]',
