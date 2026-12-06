@@ -288,13 +288,13 @@
 
 <!-- Modal Minta Revisi Pendaftaran (Untuk Kesalahan Non-Krusial) -->
 <dialog id="revision-registration-modal" aria-labelledby="revision-modal-title" closedby="any"
-        class="m-auto w-[92%] max-w-lg border-2 border-[#111111] bg-white p-0 shadow-[6px_6px_0px_#111111] rounded-none">
-    <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111]" aria-hidden="true">
+        class="fixed inset-0 z-[300] m-auto w-[calc(100%-2rem)] max-w-lg border-2 border-[#111111] bg-white p-0 text-[#111111] shadow-[6px_6px_0px_#111111] rounded-none flex-col overflow-hidden">
+    <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111] shrink-0" aria-hidden="true">
         <div class="col-span-6 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
         <div class="col-span-6 bg-[#FFD700]"></div>
     </div>
 
-    <div class="p-5 border-b-2 border-[#111111] flex items-center justify-between gap-3 bg-white">
+    <div class="p-5 border-b-2 border-[#111111] flex items-center justify-between gap-3 bg-white shrink-0">
         <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-sm shrink-0">
                 <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
@@ -305,7 +305,7 @@
             </div>
         </div>
         <button type="button" onclick="closeModalById('revision-registration-modal')" aria-label="Tutup modal revisi"
-                class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center cursor-pointer">
+                class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center cursor-pointer shrink-0">
             <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
         </button>
     </div>
