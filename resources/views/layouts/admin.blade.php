@@ -65,8 +65,8 @@
                     </span>
                 </div>
             </a>
-            <button type="button" id="close-sidebar-btn" aria-label="Tutup menu admin"
-                    class="lg:hidden min-w-[44px] min-h-[44px] text-white hover:bg-[#FFD700] hover:text-[#111111] border border-[#525252] flex items-center justify-center cursor-pointer">
+            <button type="button" id="close-sidebar-btn" aria-label="Tutup menu sidebar"
+                    class="min-w-[44px] min-h-[44px] text-white hover:bg-[#FFD700] hover:text-[#111111] border border-[#525252] flex items-center justify-center cursor-pointer transition-colors">
                 <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
             </button>
         </div>
@@ -152,7 +152,7 @@
     </aside>
 
     <!-- Main Content Layout -->
-    <div class="flex-grow flex flex-col min-w-0 overflow-x-hidden lg:pl-64 print-reset-pl bg-[#F4F4F4]">
+    <div id="admin-main-wrapper" class="flex-grow flex flex-col min-w-0 overflow-x-hidden lg:pl-64 transition-[padding] duration-300 print-reset-pl bg-[#F4F4F4]">
 
         <!-- Top Navbar Header -->
         @php
@@ -161,9 +161,15 @@
             $recentNotifs = $navUser ? $navUser->notifications()->latest()->take(12)->get() : collect();
         @endphp
         <header class="no-print min-h-16 py-3.5 bg-white border-b-2 border-[#111111] px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sticky top-0 z-[50]">
-            <div>
-                <h1 class="font-bold text-[#111111] text-lg sm:text-xl leading-tight">@yield('page-header', 'Dashboard Sistem')</h1>
-                <p class="text-xs font-mono text-[#525252]">Manajemen SSB Mekar Jaya Subang</p>
+            <div class="flex items-center gap-3">
+                <button type="button" id="desktop-sidebar-toggle" aria-label="Buka atau tutup sidebar" aria-expanded="true" aria-controls="admin-sidebar"
+                        class="hidden lg:inline-flex min-w-[44px] min-h-[44px] bg-white hover:bg-[#FFD700] text-[#111111] border-2 border-[#111111] items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
+                </button>
+                <div>
+                    <h1 class="font-bold text-[#111111] text-lg sm:text-xl leading-tight">@yield('page-header', 'Dashboard Sistem')</h1>
+                    <p class="text-xs font-mono text-[#525252]">Manajemen SSB Mekar Jaya Subang</p>
+                </div>
             </div>
 
             <div class="flex items-center gap-2.5 flex-wrap relative">
@@ -400,25 +406,70 @@
 
         document.addEventListener('DOMContentLoaded', function() {
             const toggleBtn = document.getElementById('admin-sidebar-toggle');
+            const desktopToggleBtn = document.getElementById('desktop-sidebar-toggle');
             const closeBtn = document.getElementById('close-sidebar-btn');
             const sidebar = document.getElementById('admin-sidebar');
             const backdrop = document.getElementById('sidebar-backdrop');
+            const mainWrapper = document.getElementById('admin-main-wrapper');
+            const storageKey = 'mj_admin_sidebar_collapsed';
+
+            const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+
+            function applyDesktopState(collapsed) {
+                if (!sidebar || !mainWrapper) return;
+                if (collapsed) {
+                    sidebar.classList.remove('lg:translate-x-0');
+                    sidebar.classList.add('lg:-translate-x-full');
+                    mainWrapper.classList.remove('lg:pl-64');
+                } else {
+                    sidebar.classList.add('lg:translate-x-0');
+                    sidebar.classList.remove('lg:-translate-x-full');
+                    mainWrapper.classList.add('lg:pl-64');
+                }
+                if (desktopToggleBtn) {
+                    desktopToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                }
+            }
+
+            if (localStorage.getItem(storageKey) === '1') {
+                applyDesktopState(true);
+            }
 
             function openSidebar() {
-                if (!sidebar || !backdrop) return;
+                if (!sidebar) return;
+                if (isDesktop()) {
+                    localStorage.setItem(storageKey, '0');
+                    applyDesktopState(false);
+                    return;
+                }
                 sidebar.classList.remove('-translate-x-full');
-                backdrop.classList.remove('hidden');
+                if (backdrop) backdrop.classList.remove('hidden');
                 if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
             }
 
             function closeSidebar() {
-                if (!sidebar || !backdrop) return;
+                if (!sidebar) return;
+                if (isDesktop()) {
+                    localStorage.setItem(storageKey, '1');
+                    applyDesktopState(true);
+                    return;
+                }
                 sidebar.classList.add('-translate-x-full');
-                backdrop.classList.add('hidden');
+                if (backdrop) backdrop.classList.add('hidden');
                 if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
             }
 
             if (toggleBtn) toggleBtn.addEventListener('click', openSidebar);
+            if (desktopToggleBtn) {
+                desktopToggleBtn.addEventListener('click', function() {
+                    const currentlyCollapsed = localStorage.getItem(storageKey) === '1';
+                    if (currentlyCollapsed) {
+                        openSidebar();
+                    } else {
+                        closeSidebar();
+                    }
+                });
+            }
             if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
             if (backdrop) backdrop.addEventListener('click', closeSidebar);
 
