@@ -30,15 +30,19 @@
             <div class="lg:col-span-7 flex flex-col justify-between space-y-6 text-left destijl-enter">
                 <div class="space-y-5">
                     <div class="inline-flex items-center border-2 border-[#111111] bg-[#FFD700] text-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
-                        Akademi Sepak Bola & Mini Soccer Subang
+                        Mekar Jaya Football Academy &bull; New Era
                     </div>
 
                     <h1 class="text-[clamp(2.35rem,5vw,3.85rem)] font-bold text-[#111111] tracking-tight leading-[1.06]">
-                        Mencetak Pesepakbola <span class="inline-block bg-[#FF4500] text-[#000000] px-2.5 border-2 border-[#111111]">Berkarakter</span> & Berprestasi
+                        Good Character, <span class="inline-block bg-[#FF4500] text-[#000000] px-2.5 border-2 border-[#111111]">Good Footballer</span>
                     </h1>
 
+                    <div class="font-mono text-xs font-bold text-[#111111] uppercase tracking-widest border-l-4 border-[#FF8C00] pl-3">
+                        DISCIPLINE &bull; ACHIEVEMENT &bull; RESPECT &bull; DEVELOPMENT
+                    </div>
+
                     <p class="text-base sm:text-lg text-[#525252] max-w-[65ch] leading-relaxed font-normal">
-                        Portal resmi <strong class="text-[#111111]">Mekar Jaya Sport Subang</strong>. Pembinaan talenta sepak bola usia dini melalui SSB Mekar Jaya Academy dan pengelolaan lapangan rumput sintetis <strong class="text-[#111111]">Mekar Jaya Mini Soccer</strong> di Subang.
+                        <strong class="text-[#111111]">Karakter Baik, Pemain Sepak Bola Yang Baik.</strong> Pembinaan menyeluruh akhlak, teknik, taktik, fisik, dan mental melalui <strong class="text-[#111111]">Mekar Jaya Football Academy (MJFA)</strong> serta pengelolaan <strong class="text-[#111111]">Mekar Jaya Mini Soccer</strong> Subang.
                     </p>
                 </div>
 
@@ -53,7 +57,7 @@
                         <span class="text-xs text-[#525252] font-bold uppercase tracking-wider mt-2 block">Tahun Lahir</span>
                     </div>
                     <div class="col-span-12 sm:col-span-4 bg-[#FF8C00] text-[#111111] p-4 sm:p-5">
-                        <span class="block text-2xl sm:text-3xl font-bold font-mono leading-none">PSSI B/C</span>
+                        <span class="block text-2xl sm:text-3xl font-bold font-mono leading-none">PSSI D / C3</span>
                         <span class="text-xs text-[#FFFFFF] font-bold uppercase tracking-wider mt-2 block">Lisensi Pelatih</span>
                     </div>
                 </div>
@@ -84,15 +88,15 @@
                     <div>
                         <div class="grid grid-cols-12 border-b-2 border-[#111111]">
                             <div class="col-span-8 bg-[#FF8C00] text-[#111111] p-4 sm:p-5 flex items-center gap-3 border-r-2 border-[#111111]">
-                                <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports" class="h-11 w-11 object-cover border-2 border-[#FFFFFF] shrink-0">
+                                <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Football Academy" class="h-11 w-11 object-cover border-2 border-[#FFFFFF] shrink-0">
                                 <div class="min-w-0">
                                     <h3 class="font-bold text-white text-sm sm:text-base leading-tight truncate">MEKARJAYA.SPORTS</h3>
-                                    <p class="text-xs text-white/90 font-mono">Subang Youth Academy</p>
+                                    <p class="text-xs text-white/90 font-mono">MJFA New Era &bull; Subang</p>
                                 </div>
                             </div>
                             <div class="col-span-4 bg-[#FFD700] text-[#111111] p-4 flex flex-col items-center justify-center text-center">
                                 <span class="font-mono font-bold text-xs uppercase tracking-wider">SUBANG</span>
-                                <span class="text-[11px] font-bold mt-0.5">RESMI SSB</span>
+                                <span class="text-[11px] font-bold mt-0.5">MJFA 2027</span>
                             </div>
                         </div>
 
@@ -139,7 +143,121 @@
     </div>
 </section>
 
+<!-- SECTION 1B: THREE FOUNDATIONS MJFA 2027, ROADMAP & KONSEP 2027 -->
+<section id="konsep" class="relative py-14 sm:py-16 lg:py-20 bg-[#F4F4F4] border-b-2 border-[#111111]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-12">
 
+        <!-- Three Foundations MJFA 2027 -->
+        <div>
+            <div class="max-w-3xl mb-8 reveal-on-scroll">
+                <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Three Foundations MJFA 2027</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
+                    Tiga Pilar Pembinaan New Era
+                </h2>
+                <p class="text-[#525252] mt-2 text-sm sm:text-base max-w-[72ch] leading-relaxed">
+                    Mekar Jaya Football Academy meyakini keberhasilan pemain tidak hanya ditentukan oleh kemampuan di lapangan, tetapi juga akhlak, etika, kedisiplinan, dan tanggung jawab.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 border-2 border-[#111111] bg-[#111111] gap-[2px] reveal-on-scroll">
+                <div class="bg-[#FFFFFF] p-6 space-y-2.5 border-t-[6px] border-t-[#FF8C00]">
+                    <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono text-[11px] font-bold uppercase">01 &bull; Fondasi Utama</span>
+                    <h3 class="text-lg font-bold text-[#111111]">Character Development</h3>
+                    <p class="text-xs sm:text-sm text-[#525252] leading-relaxed">
+                        Membentuk anak-anak yang berakhlak, disiplin, percaya diri, bertanggung jawab, memiliki jiwa kepemimpinan, dan menghormati orang lain.
+                    </p>
+                </div>
+                <div class="bg-[#FFFFFF] p-6 space-y-2.5 border-t-[6px] border-t-[#111111]">
+                    <span class="inline-block px-2 py-0.5 bg-[#FF8C00] text-[#111111] border border-[#111111] font-mono text-[11px] font-bold uppercase">02 &bull; Teknik &amp; Taktik</span>
+                    <h3 class="text-lg font-bold text-[#111111]">Football Development</h3>
+                    <p class="text-xs sm:text-sm text-[#525252] leading-relaxed">
+                        Mengembangkan kemampuan teknik, taktik, fisik, mental, dan kecerdasan bermain sepak bola secara bertahap berdasarkan usia.
+                    </p>
+                </div>
+                <div class="bg-[#FFFFFF] p-6 space-y-2.5 border-t-[6px] border-t-[#166534]">
+                    <span class="inline-block px-2 py-0.5 bg-[#166534] text-white border border-[#111111] font-mono text-[11px] font-bold uppercase">03 &bull; Jalur Karier</span>
+                    <h3 class="text-lg font-bold text-[#111111]">Future Development</h3>
+                    <p class="text-xs sm:text-sm text-[#525252] leading-relaxed">
+                        Memberikan kesempatan mengikuti kompetisi dan seleksi klub di tingkat dalam kota, Regional, hingga Nasional.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap Development (4 Fase Usia) -->
+        <div class="bg-[#111111] text-white border-2 border-[#111111] p-6 sm:p-8 space-y-6 reveal-on-scroll">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#333333] pb-4">
+                <div>
+                    <span class="text-xs font-mono font-bold text-[#FFD700] uppercase tracking-wider block">Roadmap Development</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Kurikulum 4 Fase Usia Pemain</h3>
+                </div>
+                <span class="font-mono text-xs text-[#D4D4D4]">Usia 5 – 18 Tahun</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="border-2 border-[#FFFFFF] bg-[#1A1A1A] p-4 space-y-2">
+                    <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] font-mono text-[11px] font-bold uppercase">Usia 5–8 Tahun</span>
+                    <h4 class="font-bold text-base text-white">Foundation Phase</h4>
+                    <p class="text-xs text-[#D4D4D4] leading-relaxed">Pengenalan dan menumbuhkan kecintaan player terhadap sepak bola.</p>
+                </div>
+                <div class="border-2 border-[#FFFFFF] bg-[#1A1A1A] p-4 space-y-2">
+                    <span class="inline-block px-2 py-0.5 bg-[#FF8C00] text-[#111111] font-mono text-[11px] font-bold uppercase">Usia 9–12 Tahun</span>
+                    <h4 class="font-bold text-base text-white">Development Phase</h4>
+                    <p class="text-xs text-[#D4D4D4] leading-relaxed">Pengembangan keterampilan dasar sepak bola, teknik kontrol, dan passing.</p>
+                </div>
+                <div class="border-2 border-[#FFFFFF] bg-[#1A1A1A] p-4 space-y-2">
+                    <span class="inline-block px-2 py-0.5 bg-[#FF4500] text-[#000000] font-mono text-[11px] font-bold uppercase">Usia 13–15 Tahun</span>
+                    <h4 class="font-bold text-base text-white">Performance Phase</h4>
+                    <p class="text-xs text-[#D4D4D4] leading-relaxed">Pengembangan kemampuan kompetitif, taktik tim, dan mental bertanding.</p>
+                </div>
+                <div class="border-2 border-[#FFFFFF] bg-[#1A1A1A] p-4 space-y-2">
+                    <span class="inline-block px-2 py-0.5 bg-[#166534] text-white font-mono text-[11px] font-bold uppercase">Usia 16–18 Tahun</span>
+                    <h4 class="font-bold text-base text-white">Elite Phase</h4>
+                    <p class="text-xs text-[#D4D4D4] leading-relaxed">Ajang persiapan menuju jenjang sepak bola kompetitif yang lebih tinggi.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konsep 2027: Fasilitas, Evaluasi & Liga Top Skor Subang -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-on-scroll">
+            <div class="lg:col-span-4 bg-[#FFFFFF] border-2 border-[#111111] p-6 space-y-3">
+                <span class="inline-block px-2.5 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono text-[11px] font-bold uppercase">Fasilitas Academy</span>
+                <h3 class="font-bold text-lg text-[#111111]">Sarana &amp; Jadwal Latihan</h3>
+                <ul class="space-y-2 text-xs text-[#111111]">
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-[#C83600] mt-0.5" aria-hidden="true"></i><span><strong>Lapangan Latihan:</strong> Mekar Jaya Mini Soccer &amp; Lapang Veteran Dangdeur Subang</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-calendar-week text-[#C83600] mt-0.5" aria-hidden="true"></i><span><strong>Training Season:</strong> Setiap Hari <strong>Selasa, Kamis &amp; Sabtu</strong></span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-video text-[#C83600] mt-0.5" aria-hidden="true"></i><span>Peralatan latihan modern, sistem database pemain, edukasi &amp; video analysis</span></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-[#FFFFFF] border-2 border-[#111111] p-6 space-y-3">
+                <span class="inline-block px-2.5 py-0.5 bg-[#FF8C00] text-[#111111] border border-[#111111] font-mono text-[11px] font-bold uppercase">Sistem Evaluasi</span>
+                <h3 class="font-bold text-lg text-[#111111]">Rapot Pemain &amp; Presensi</h3>
+                <ul class="space-y-2 text-xs text-[#111111]">
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-file-lines text-[#166534] mt-0.5" aria-hidden="true"></i><span><strong>Individual Player Development Report:</strong> Rapot perkembangan pemain setiap <strong>3 bulan</strong></span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-clipboard-check text-[#166534] mt-0.5" aria-hidden="true"></i><span>Absensi kehadiran training tercatat digital di Portal Orang Tua</span></li>
+                </ul>
+                <p class="text-xs text-[#525252] leading-relaxed pt-1 border-t border-[#D4D4D4]">
+                    Bertujuan agar setiap orang tua menerima laporan pembinaan anak secara objektif, bukan sekadar melihat hasil pertandingan.
+                </p>
+            </div>
+
+            <div class="lg:col-span-4 bg-[#FFFACD] border-2 border-[#111111] p-6 space-y-3">
+                <span class="inline-block px-2.5 py-0.5 bg-[#111111] text-[#FFD700] font-mono text-[11px] font-bold uppercase">Kompetisi Resmi</span>
+                <h3 class="font-bold text-lg text-[#111111]">Liga Top Skor Subang &amp; Jalur Karier</h3>
+                <p class="text-xs text-[#111111] leading-relaxed">
+                    Jalur berjenjang dari <strong>Grassroot</strong> &rarr; <strong>Academy</strong> &rarr; <strong>Competitive Development</strong> (Liga Top Skor, MSL Academy, Piala Soeratin).
+                </p>
+                <div class="bg-white border border-[#111111] p-3 text-[11px] space-y-1 font-mono text-[#111111]">
+                    <div><strong>Pendaftaran Tim LTS:</strong> Ditanggung Manajemen MJFA</div>
+                    <div><strong>Biaya Pemain LTS:</strong> Rp 180.000 (BPJS TK &amp; ID Card)</div>
+                    <div><strong>Match Fee:</strong> KU-10 35rb &bull; KU-12 40rb &bull; KU-14 45rb</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
 
 <!-- SECTION 1: PROGRAM KELOMPOK UMUR (Asymmetric Mondrian Span Grid) -->
 <section id="program" class="relative py-14 sm:py-16 lg:py-20 bg-[#FFFFFF] border-b-2 border-[#111111]">
@@ -480,12 +598,12 @@
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
 
         <div class="max-w-3xl mb-10 reveal-on-scroll">
-            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Tim Profesional</span>
+            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Tim Profesional MJFA</span>
             <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
-                Staf Pelatih Berlisensi PSSI & AFC
+                Coaching Staff &amp; Struktur Organisasi
             </h2>
             <p class="text-[#525252] mt-2 text-sm sm:text-base max-w-[72ch] leading-relaxed">
-                Pelatih berlisensi mendampingi perkembangan teknik, kedisiplinan, dan sportivitas setiap siswa di lapangan.
+                Jajaran pelatih berlisensi PSSI, tim analisis performa, serta manajemen Mekar Jaya Football Academy yang mendampingi tumbuh kembang pemain.
             </p>
         </div>
 
@@ -497,7 +615,7 @@
                         <div>
                             <div class="bg-[#FF4500] text-[#000000] border-b-2 border-[#111111] px-5 py-3 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
                                 <span><i class="fa-solid fa-certificate mr-1.5" aria-hidden="true"></i> {{ $coach->license }}</span>
-                                <span>PELATIH UTAMA</span>
+                                <span>HEAD COACH</span>
                             </div>
 
                             <div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
@@ -506,7 +624,7 @@
                                         <img src="{{ asset($coach->photo) }}" alt="{{ $coach->name }}" class="w-full h-full object-cover object-top">
                                     @else
                                         <div class="w-full h-full flex items-center justify-center bg-[#FFD700] text-[#111111] text-4xl font-mono font-bold">
-                                            {{ strtoupper(substr($coach->name, 6, 1)) }}
+                                            {{ strtoupper(substr($coach->name, 0, 1)) }}
                                         </div>
                                     @endif
                                 </div>
@@ -515,7 +633,7 @@
                                     <h3 class="font-bold text-[#111111] text-2xl leading-tight">{{ $coach->name }}</h3>
                                     <p class="text-sm font-bold text-[#C83600]">{{ $coach->role_title }}</p>
                                     <p class="text-xs sm:text-sm text-[#525252] leading-relaxed">
-                                        Memimpin perancangan kurikulum latihan usia dini, pemantauan rapor teknik berkala, serta persiapan kejuaraan regional Askab PSSI Subang.
+                                        Memimpin kurikulum latihan usia dini berdasarkan Roadmap 4 Fase MJFA, evaluasi rapot teknik per 3 bulan, serta persiapan kompetisi regional &amp; nasional.
                                     </p>
                                 </div>
                             </div>
@@ -526,7 +644,7 @@
                                 <i class="fa-solid fa-clock-rotate-left text-[#C83600] mr-1.5" aria-hidden="true"></i> Pengalaman {{ $coach->experience_years }} Tahun
                             </span>
                             @if($coach->phone)
-                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $coach->phone) }}?text=Halo%20{{ urlencode($coach->name) }},%20saya%20ingin%20bertanya%20mengenai%20latihan%20di%20SSB%20Mekar%20Jaya"
+                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $coach->phone) }}?text=Halo%20{{ urlencode($coach->name) }},%20saya%20ingin%20bertanya%20mengenai%20latihan%20di%20Mekar%20Jaya%20Football%20Academy"
                                    target="_blank"
                                    class="btn-blue text-xs py-2 px-4">
                                     <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Konsultasi Coach
@@ -541,7 +659,7 @@
                                 <img src="{{ asset($coach->photo) }}" alt="{{ $coach->name }}" class="w-full h-full object-cover object-top">
                             @else
                                 <div class="w-full h-full flex items-center justify-center bg-[#FF8C00] text-[#111111] text-3xl font-mono font-bold">
-                                    {{ strtoupper(substr($coach->name, 6, 1)) }}
+                                    {{ strtoupper(substr($coach->name, 0, 1)) }}
                                 </div>
                             @endif
                         </div>
@@ -560,7 +678,7 @@
                                     <i class="fa-solid fa-clock-rotate-left text-[#C83600] mr-1" aria-hidden="true"></i> {{ $coach->experience_years }} Th Pengalaman
                                 </span>
                                 @if($coach->phone)
-                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $coach->phone) }}?text=Halo%20{{ urlencode($coach->name) }},%20saya%20ingin%20bertanya%20mengenai%20latihan%20di%20SSB%20Mekar%20Jaya"
+                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $coach->phone) }}?text=Halo%20{{ urlencode($coach->name) }},%20saya%20ingin%20bertanya%20mengenai%20latihan%20di%20Mekar%20Jaya%20Football%20Academy"
                                        target="_blank"
                                        class="min-h-[44px] px-3.5 py-2 border-2 border-[#111111] bg-[#FFFFFF] hover:bg-[#FFD700] text-[#111111] font-bold inline-flex items-center gap-1.5 transition-colors">
                                         <i class="fa-brands fa-whatsapp text-sm text-[#166534]" aria-hidden="true"></i>
@@ -572,6 +690,107 @@
                     </div>
                 @endif
             @endforeach
+        </div>
+
+        <!-- Struktur Organisasi Manajemen Mekar Jaya -->
+        <div class="mt-10 border-2 border-[#111111] bg-[#F4F4F4] p-6 space-y-4 reveal-on-scroll">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#111111] pb-3">
+                <h3 class="font-bold text-[#111111] text-base sm:text-lg">Struktur Organisasi Mekar Jaya</h3>
+                <span class="font-mono text-xs font-bold bg-[#111111] text-[#FFD700] px-2.5 py-0.5 self-start sm:self-center">MANAJEMEN AKADEMI</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                @foreach([
+                    ['name' => 'Lita Triana Novianti, S.A.P.', 'role' => 'Founder Mekar Jaya'],
+                    ['name' => 'M. Virgi Haikal, S.E.', 'role' => 'Manager Mekar Jaya'],
+                    ['name' => 'Khusnul Khansa, S.A.P.', 'role' => 'Bendahara Umum'],
+                    ['name' => 'Noorul Hafiz, S.Ak.', 'role' => 'Sekretaris Umum'],
+                    ['name' => 'H. Subayu Fadilla Akbar', 'role' => 'Media & Marketing'],
+                ] as $org)
+                    <div class="bg-[#FFFFFF] border-2 border-[#111111] p-3.5 space-y-1">
+                        <span class="text-[10px] font-mono font-bold text-[#C83600] uppercase block">{{ $org['role'] }}</span>
+                        <span class="font-bold text-xs sm:text-sm text-[#111111] block leading-snug">{{ $org['name'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECTION 4B: PERAN ORANG TUA, PEMBAGIAN TANGGUNG JAWAB & JANJI PEMAIN -->
+<section class="relative py-14 sm:py-16 lg:py-20 bg-[#F4F4F4] border-b-2 border-[#111111]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
+
+        <!-- Peran Orang Tua (6 Poin) -->
+        <div>
+            <div class="max-w-3xl mb-8 reveal-on-scroll">
+                <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Sinergi Pembinaan</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight mt-1">
+                    Peran Orang Tua Mekar Jaya Football Academy
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal-on-scroll">
+                @foreach([
+                    ['no' => '01', 'title' => 'Memberikan Dukungan & Motivasi', 'desc' => 'Mendukung anak dalam proses latihan, memberi semangat saat kesulitan, dan tidak menjatuhkan mental anak ketika melakukan kesalahan.'],
+                    ['no' => '02', 'title' => 'Menanamkan Kedisiplinan', 'desc' => 'Membiasakan anak datang tepat waktu, mempersiapkan perlengkapan latihan, menjaga kebersihan, dan bertanggung jawab atas kewajibannya.'],
+                    ['no' => '03', 'title' => 'Tidak Memberikan Tekanan Berlebihan', 'desc' => 'Jangan menjadikan sepak bola sebagai beban. Hindari tuntutan harus selalu menang, mencetak gol, atau selalu menjadi pemain inti.'],
+                    ['no' => '04', 'title' => 'Menghormati Keputusan Pelatih', 'desc' => 'Memberikan kepercayaan kepada pelatih dalam menentukan program latihan, posisi bermain, waktu bermain, dan evaluasi perkembangan anak.'],
+                    ['no' => '05', 'title' => 'Menjadi Teladan Etika & Sportivitas', 'desc' => 'Menunjukkan sikap sopan kepada pelatih, wasit, pemain lawan, dan sesama orang tua. Anak akan meniru perilaku yang mereka lihat.'],
+                    ['no' => '06', 'title' => 'Memperhatikan Kesehatan & Kebutuhan', 'desc' => 'Memastikan anak mendapat istirahat cukup, makanan bergizi, hidrasi, serta keseimbangan antara pendidikan, keluarga, dan sepak bola.'],
+                ] as $role)
+                    <div class="bg-[#FFFFFF] border-2 border-[#111111] p-5 space-y-2">
+                        <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono text-xs font-bold">{{ $role['no'] }}</span>
+                        <h3 class="font-bold text-sm sm:text-base text-[#111111]">{{ $role['title'] }}</h3>
+                        <p class="text-xs text-[#525252] leading-relaxed">{{ $role['desc'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Pembagian Tanggung Jawab + Janji Pemain -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-on-scroll">
+            <div class="lg:col-span-5 bg-[#FFFFFF] border-2 border-[#111111] p-6 space-y-4">
+                <span class="inline-block px-2.5 py-0.5 bg-[#FF8C00] text-[#111111] border border-[#111111] font-mono text-[11px] font-bold uppercase">Sinergi 3 Pihak</span>
+                <h3 class="font-bold text-lg text-[#111111]">Pembagian Tanggung Jawab</h3>
+                <div class="space-y-3 text-xs">
+                    <div class="border-l-4 border-[#FFD700] pl-3">
+                        <strong class="font-mono uppercase text-[#111111] block">Orang Tua</strong>
+                        <span class="text-[#525252]">Pendidikan karakter di rumah, dukungan moral, kesehatan, dan kedisiplinan.</span>
+                    </div>
+                    <div class="border-l-4 border-[#FF8C00] pl-3">
+                        <strong class="font-mono uppercase text-[#111111] block">Pelatih</strong>
+                        <span class="text-[#525252]">Pendidikan teknik, taktik, fisik, mental, dan evaluasi kemampuan.</span>
+                    </div>
+                    <div class="border-l-4 border-[#111111] pl-3">
+                        <strong class="font-mono uppercase text-[#111111] block">Akademi</strong>
+                        <span class="text-[#525252]">Sistem pendidikan, kurikulum, kompetisi, fasilitas, dan pengawasan perkembangan.</span>
+                    </div>
+                </div>
+                <p class="text-[11px] font-mono font-bold text-[#111111] bg-[#FFFACD] border border-[#111111] p-2.5">
+                    Ketiganya harus berjalan beriringan demi kepentingan terbaik anak.
+                </p>
+            </div>
+
+            <div class="lg:col-span-7 bg-[#111111] text-white border-2 border-[#111111] p-6 space-y-4 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="inline-block px-2.5 py-0.5 bg-[#FFD700] text-[#111111] font-mono text-[11px] font-bold uppercase">Komitmen Karakter</span>
+                    <h3 class="font-bold text-lg text-white">Janji Pemain Mekar Jaya Football Academy</h3>
+                    <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-[#D4D4D4] list-decimal list-inside">
+                        <li>Menjadi anak yang berbakti kepada orang tua.</li>
+                        <li>Menghormati orang tua, pelatih, teman, dan sesama.</li>
+                        <li>Menjunjung tinggi kejujuran dan sportivitas.</li>
+                        <li>Menjaga disiplin dan bertanggung jawab.</li>
+                        <li>Tidak sombong ketika menang dan tidak menyerah ketika kalah.</li>
+                        <li>Menjaga nama baik keluarga dan Akademi.</li>
+                        <li class="sm:col-span-2">Berusaha menjadi pribadi yang lebih baik setiap hari.</li>
+                    </ol>
+                </div>
+                <div class="border-t border-[#333333] pt-3 text-xs font-mono">
+                    <span class="text-[#D4D4D4]">Kami berlatih untuk menjadi pemain hebat, tetapi</span>
+                    <strong class="text-[#FFD700] block mt-0.5 uppercase">Kami tumbuh untuk menjadi manusia yang bermanfaat.</strong>
+                </div>
+            </div>
         </div>
 
     </div>

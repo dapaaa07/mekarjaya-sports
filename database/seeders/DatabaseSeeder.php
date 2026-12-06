@@ -128,34 +128,51 @@ class DatabaseSeeder extends Seeder
             AgeCategory::updateOrCreate(['code' => $cat['code']], $cat);
         }
 
-        // 3. Coaches
+        // 3. Coaches (Sesuai Struktur Coaching Staff MJFA - New Era)
         $coaches = [
             [
-                'name' => 'Coach Hendra Wijaya',
-                'role_title' => 'Head Coach & Direktur Teknik SSB',
-                'license' => 'Lisensi B AFC / PSSI',
-                'experience_years' => 12,
-                'photo' => 'images/coaches/coach_1.jpg',
-                'phone' => '0812-3456-7890',
-            ],
-            [
-                'name' => 'Coach Asep Sunandar',
-                'role_title' => 'Pelatih Kepala U-12 & U-14',
-                'license' => 'Lisensi C PSSI',
+                'name' => 'Rangga Kusumah, S.Or.',
+                'role_title' => 'Head Coach',
+                'license' => 'Lisensi D Nasional PSSI',
                 'experience_years' => 8,
-                'photo' => 'images/coaches/coach_2.jpg',
-                'phone' => '0813-9876-5432',
+                'photo' => 'images/coaches/coach_1.jpg',
+                'phone' => '0851-3346-3626',
             ],
             [
-                'name' => 'Coach Rizky Permana',
-                'role_title' => 'Pelatih Kiper (Goalkeeper Coach)',
-                'license' => 'Lisensi Kiper Level 1 PSSI',
+                'name' => 'Robby Abdul Korib',
+                'role_title' => 'Asisten Coach',
+                'license' => 'Lisensi D Nasional PSSI',
                 'experience_years' => 6,
+                'photo' => 'images/coaches/coach_2.jpg',
+                'phone' => '0851-3346-3626',
+            ],
+            [
+                'name' => 'Bagas Munggaran Erdian P',
+                'role_title' => 'Staff Coach',
+                'license' => 'Staff Kepelatihan MJFA',
+                'experience_years' => 4,
                 'photo' => 'images/coaches/coach_3.jpg',
-                'phone' => '0857-1122-3344',
+                'phone' => null,
+            ],
+            [
+                'name' => 'Naufal Febian Ariefin',
+                'role_title' => 'Staff Coach',
+                'license' => 'Lisensi Wasit C3 Diploma PSSI',
+                'experience_years' => 4,
+                'photo' => null,
+                'phone' => null,
+            ],
+            [
+                'name' => 'Mohamad Reza N, S.E.',
+                'role_title' => 'Analytical Team',
+                'license' => 'Video & Performance Analysis',
+                'experience_years' => 4,
+                'photo' => null,
+                'phone' => null,
             ],
         ];
 
+        Coach::whereNotIn('name', collect($coaches)->pluck('name'))->delete();
         foreach ($coaches as $c) {
             Coach::updateOrCreate(['name' => $c['name']], $c);
         }

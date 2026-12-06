@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Mekar Jaya Sport Subang - Akademi SSB & Mini Soccer')</title>
-    <meta name="description" content="Website Resmi Mekar Jaya Sport Subang. Akademi Sepak Bola (SSB) Pembinaan Usia Dini & Sewa Lapangan Mini Soccer di Subang.">
+    <title>@yield('title', 'Mekar Jaya Football Academy (MJFA) - New Era & Mini Soccer Subang')</title>
+    <meta name="description" content="Website Resmi Mekar Jaya Football Academy (MJFA) New Era & Mekar Jaya Mini Soccer Subang. Good Character, Good Footballer.">
 
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-mekarjaya.jpg') }}">
@@ -26,11 +26,11 @@
     <div class="bg-[#111111] text-[#FFFFFF] py-2.5 text-xs border-b-2 border-[#111111] dark-surface">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
-                <span class="bg-[#FFD700] text-[#111111] px-2.5 py-0.5 border border-[#FFFFFF] text-xs font-mono font-bold tracking-tight uppercase">INFO SSB</span>
-                <span class="text-[#FFFFFF] text-xs font-normal">Pendaftaran Siswa Baru SSB Mekar Jaya Subang Angkatan {{ date('Y') }} Dibuka</span>
+                <span class="bg-[#FFD700] text-[#111111] px-2.5 py-0.5 border border-[#FFFFFF] text-xs font-mono font-bold tracking-tight uppercase">NEW ERA</span>
+                <span class="text-[#FFFFFF] text-xs font-normal">Mekar Jaya Football Academy — Pendaftaran Siswa Baru Angkatan {{ date('Y') }} Dibuka</span>
             </div>
             <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 text-xs text-[#D4D4D4]">
-                <span class="whitespace-nowrap"><i class="fa-solid fa-location-dot text-[#FFD700] mr-1" aria-hidden="true"></i> Cigadung & Lapangan Veteran Subang</span>
+                <span class="whitespace-nowrap"><i class="fa-solid fa-location-dot text-[#FFD700] mr-1" aria-hidden="true"></i> Mini Soccer MJ &amp; Lapang Veteran Dangdeur Subang</span>
                 <span class="hidden md:inline text-[#525252]" aria-hidden="true">|</span>
                 <a href="https://wa.me/6285133463626" target="_blank" class="whitespace-nowrap hover:text-[#FFD700] font-mono font-medium underline underline-offset-2 transition-colors">
                     <i class="fa-brands fa-whatsapp text-[#FFD700] mr-1" aria-hidden="true"></i> 0851-3346-3626
@@ -124,11 +124,11 @@
                         <img src="{{ asset('images/logo-mekarjaya.jpg') }}" alt="Mekar Jaya Sports Logo" class="h-11 w-11 object-cover border-2 border-[#FFFFFF]">
                         <div>
                             <span class="font-bold text-lg text-white tracking-tight block leading-none">MEKARJAYA<span class="text-[#FFD700]">.SPORTS</span></span>
-                            <span class="text-xs font-mono text-[#D4D4D4] uppercase tracking-wider">SUBANG ACADEMY</span>
+                            <span class="text-xs font-mono text-[#D4D4D4] uppercase tracking-wider">MEKAR JAYA FOOTBALL ACADEMY</span>
                         </div>
                     </div>
                     <p class="text-sm text-[#D4D4D4] leading-relaxed max-w-md">
-                        Sekolah Sepak Bola (SSB) berlisensi PSSI dan pengelola Lapangan Mini Soccer di Subang, Jawa Barat. Fokus pada pembinaan teknik dasar, kedisiplinan, dan keabsahan kelompok umur.
+                        Mekar Jaya Football Academy (MJFA) — Good Character, Good Footballer. Discipline, Achievement, Respect, &amp; Development bersama Mekar Jaya Mini Soccer Subang.
                     </p>
                     <div class="flex items-center gap-2 pt-2">
                         <a href="https://facebook.com" target="_blank" aria-label="Facebook Mekar Jaya Subang"
