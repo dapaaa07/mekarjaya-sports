@@ -21,6 +21,8 @@ use App\Http\Controllers\NotificationController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/portal-ortu', [HomeController::class, 'parentPortal'])->name('parent.portal');
 Route::post('/register-siswa', [HomeController::class, 'storeRegistration'])->name('public.register');
+Route::get('/cek-pendaftaran', [HomeController::class, 'checkRegistrationStatus'])->name('public.registration.status');
+Route::post('/cek-pendaftaran/{registrationCode}/revisi', [HomeController::class, 'submitRegistrationRevision'])->name('public.registration.revision');
 
 /*
 |--------------------------------------------------------------------------
@@ -76,6 +78,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/registrations', [RegistrationController::class, 'index'])->name('registrations.index');
         Route::get('/registrations/{registration}', [RegistrationController::class, 'show'])->name('registrations.show');
         Route::post('/registrations/{registration}/approve', [RegistrationController::class, 'approve'])->name('registrations.approve');
+        Route::post('/registrations/{registration}/revision', [RegistrationController::class, 'requestRevision'])->name('registrations.revision');
         Route::post('/registrations/{registration}/reject', [RegistrationController::class, 'reject'])->name('registrations.reject');
 
         // Inventory & Equipment Management

@@ -538,6 +538,46 @@
                             </div>
                         @endif
 
+                        <!-- Informasi Pembayaran SPP (QRIS & Konfirmasi WA) -->
+                        <div class="border-2 border-[#111111] bg-[#FFFFFF] grid grid-cols-1 md:grid-cols-12">
+                            <div class="md:col-span-4 bg-[#FFFACD] border-b-2 md:border-b-0 md:border-r-2 border-[#111111] p-4 flex flex-col items-center justify-center text-center gap-1.5">
+                                <img src="{{ asset('images/qris-mekarjaya.jpg') }}" alt="QRIS Pembayaran SPP SSB Mekar Jaya Subang" class="w-40 max-w-full border-2 border-[#111111] bg-white">
+                                <span class="text-[11px] font-mono font-bold text-[#111111] mt-1">MINI SOCCER MJ SUBANG</span>
+                                <span class="text-[10px] font-mono text-[#525252]">NMID: ID1024355164350</span>
+                            </div>
+                            <div class="md:col-span-8 p-4 sm:p-5 flex flex-col justify-between gap-4">
+                                <div class="space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="font-mono font-bold text-xs uppercase text-[#C83600]">Informasi Pembayaran SPP</span>
+                                        <span class="px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono font-bold text-[11px]">
+                                            Tarif: Rp {{ number_format($player->default_monthly_fee, 0, ',', '.') }} / bulan
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-[#525252] leading-relaxed">
+                                        Pembayaran iuran SPP bulanan dapat dilakukan langsung melalui scan QRIS di samping atau tunai di sekretariat lapangan saat jadwal latihan.
+                                    </p>
+                                    <ol class="list-decimal list-inside text-xs text-[#111111] space-y-1">
+                                        <li>Scan QRIS <strong>MINI SOCCER MJ SUBANG</strong> dan masukkan nominal <strong>Rp {{ number_format($arrearsCount > 0 ? $totalArrears : $player->default_monthly_fee, 0, ',', '.') }}</strong>.</li>
+                                        <li>Simpan screenshot bukti transfer yang berhasil.</li>
+                                        <li>Kirim bukti transfer ke WhatsApp Pengurus agar status SPP langsung diperbarui.</li>
+                                    </ol>
+                                </div>
+
+                                @php
+                                    $waSppText = $arrearsCount > 0
+                                        ? "Halo Pengurus SSB Mekar Jaya, saya wali murid dari {$player->full_name} (NIS: {$player->nis}) ingin konfirmasi pembayaran SPP sebesar Rp " . number_format($totalArrears, 0, ',', '.') . " untuk periode: " . $unpaidPeriods->pluck('period_label')->join(', ') . "."
+                                        : "Halo Pengurus SSB Mekar Jaya, saya wali murid dari {$player->full_name} (NIS: {$player->nis}) ingin konfirmasi pembayaran SPP.";
+                                @endphp
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#D4D4D4]">
+                                    <span class="text-[11px] font-mono text-[#525252]">Sekretariat / Bendahara: <strong class="text-[#111111]">0851-3346-3626</strong></span>
+                                    <a href="https://wa.me/6285133463626?text={{ rawurlencode($waSppText) }}" target="_blank" rel="noopener noreferrer"
+                                       class="btn-green text-xs py-2 px-4">
+                                        <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Kirim Bukti Transfer via WA
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Recent Billing Periods Table -->
                         @php $billingHistory = $player->getRecentSppBillingSummary(6); @endphp
                         <div class="space-y-3">

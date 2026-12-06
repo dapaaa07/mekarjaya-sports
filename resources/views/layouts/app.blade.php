@@ -183,10 +183,10 @@
                     </div>
 
                     <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                        <span class="px-2 py-1 bg-[#FFFFFF] text-[#111111] font-bold">U-10 (2016-2017)</span>
-                        <span class="px-2 py-1 bg-[#FFD700] text-[#111111] font-bold">U-12 (2014-2015)</span>
-                        <span class="px-2 py-1 bg-[#FF8C00] text-[#111111] font-bold">U-14 (2012-2013)</span>
-                        <span class="px-2 py-1 bg-[#FF4500] text-[#000000] font-bold">U-16 & U-18</span>
+                        <span class="px-2 py-1 bg-[#FFFFFF] text-[#111111] font-bold">KU-4 s/d KU-8</span>
+                        <span class="px-2 py-1 bg-[#FFD700] text-[#111111] font-bold">KU-10 &amp; KU-12</span>
+                        <span class="px-2 py-1 bg-[#FF8C00] text-[#111111] font-bold">KU-14 &amp; KU-16</span>
+                        <span class="px-2 py-1 bg-[#FF4500] text-[#000000] font-bold">KU-17 (2009)</span>
                     </div>
                 </div>
 

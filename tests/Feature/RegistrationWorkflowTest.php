@@ -24,6 +24,7 @@ class RegistrationWorkflowTest extends TestCase
             'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='
         );
         $kkFile = UploadedFile::fake()->createWithContent('kk-siswa.png', $minimalPng);
+        $paymentProofFile = UploadedFile::fake()->createWithContent('bukti-tf.png', $minimalPng);
 
         $response = $this->post('/register-siswa', [
             'full_name' => 'Rizky Pratama Subang',
@@ -39,11 +40,13 @@ class RegistrationWorkflowTest extends TestCase
             'address' => 'Jl. Veteran Subang',
             'health_notes' => 'Sehat',
             'kk_document' => $kkFile,
+            'payment_proof' => $paymentProofFile,
             'terms_agreement' => '1',
         ]);
 
         $response->assertRedirect('/#pendaftaran');
         $response->assertSessionHas('success');
+        $response->assertSessionHas('registration_code');
 
         $registration = Registration::where('full_name', 'Rizky Pratama Subang')->first();
         $this->assertNotNull($registration);
@@ -51,7 +54,9 @@ class RegistrationWorkflowTest extends TestCase
         $this->assertEquals(145, $registration->height_cm);
         $this->assertEquals(38, $registration->weight_kg);
         $this->assertNotNull($registration->kk_document);
+        $this->assertNotNull($registration->payment_proof);
         Storage::disk('public')->assertExists($registration->kk_document);
+        Storage::disk('public')->assertExists($registration->payment_proof);
 
         $notif = $admin->notifications()->where('type', NewRegistrationNotification::class)->first();
         $this->assertNotNull($notif);
@@ -73,6 +78,7 @@ class RegistrationWorkflowTest extends TestCase
             'jersey_size' => 'M',
             'parent_name' => 'Hendra Santoso',
             'parent_phone' => '081299887766',
+            'payment_proof' => 'documents/payment_proofs/sample.jpg',
             'status' => 'pending',
         ]);
 
@@ -88,9 +94,16 @@ class RegistrationWorkflowTest extends TestCase
         $player = Player::where('full_name', 'Faris Ardiansyah')->first();
         $this->assertNotNull($player);
         $this->assertEquals('aktif', $player->status);
+        $this->assertEquals('Lunas', $player->current_spp_status);
         $this->assertEquals(142, $player->height_cm);
         $this->assertEquals(36, $player->weight_kg);
         $this->assertNotNull($player->latestEvaluation);
+        $this->assertDatabaseHas('spp_payments', [
+            'player_id' => $player->id,
+            'periode_tahun' => (int) now()->year,
+            'periode_bulan' => (int) now()->month,
+            'metode' => 'qris',
+        ]);
 
         $notif = $admin->notifications()->where('type', RegistrationStatusUpdatedNotification::class)->first();
         $this->assertNotNull($notif);
@@ -216,6 +229,71 @@ class RegistrationWorkflowTest extends TestCase
         auth()->logout();
         $guestRes = $this->get("/admin/registrations/{$registration->id}");
         $guestRes->assertRedirect('/login');
+    }
+
+    public function test_admin_requesting_revision_and_parent_resubmitting_updates_registration(): void
+    {
+        Storage::fake('public');
+        $admin = $this->createAdmin();
+
+        $registration = Registration::create([
+            'registration_code' => 'REG-MJ-2026555',
+            'full_name' => 'Bima Sakti',
+            'birth_place' => 'Subang',
+            'birth_date' => '2016-08-17',
+            'birth_year' => 2016,
+            'position_preference' => 'Gelandang',
+            'jersey_size' => 'S',
+            'parent_name' => 'Agus Sakti',
+            'parent_phone' => '081234567890',
+            'status' => 'pending',
+        ]);
+
+        // 1. Admin requests revision for non-crucial issue (blurry KK)
+        $revRes = $this->actingAs($admin)->post("/admin/registrations/{$registration->id}/revision", [
+            'revision_notes' => 'Foto KK buram, mohon unggah ulang yang jelas.',
+        ]);
+        $revRes->assertRedirect();
+        $revRes->assertSessionHas('wa_notify');
+
+        $registration->refresh();
+        $this->assertEquals('revision', $registration->status);
+        $this->assertEquals('Foto KK buram, mohon unggah ulang yang jelas.', $registration->revision_notes);
+
+        // 2. Parent opens public check/revision page
+        auth()->logout();
+        $checkRes = $this->get('/cek-pendaftaran?code=REG-MJ-2026555');
+        $checkRes->assertStatus(200);
+        $checkRes->assertSee('PERLU REVISI');
+        $checkRes->assertSee('Foto KK buram, mohon unggah ulang yang jelas.');
+
+        // 3. Parent submits updated data + clear KK photo
+        $minimalPng = base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='
+        );
+        $newKk = UploadedFile::fake()->createWithContent('kk-jelas.png', $minimalPng);
+
+        $submitRes = $this->post('/cek-pendaftaran/REG-MJ-2026555/revisi', [
+            'full_name' => 'Bima Sakti Subang',
+            'birth_place' => 'Subang',
+            'birth_date' => '2016-08-17',
+            'position_preference' => 'Striker',
+            'jersey_size' => 'M',
+            'parent_name' => 'Agus Sakti',
+            'parent_phone' => '081234567890',
+            'school_name' => 'SDN 2 Subang',
+            'kk_document' => $newKk,
+        ]);
+
+        $submitRes->assertRedirect('/cek-pendaftaran?code=REG-MJ-2026555');
+        $submitRes->assertSessionHas('success');
+
+        $registration->refresh();
+        $this->assertEquals('pending', $registration->status);
+        $this->assertNull($registration->revision_notes);
+        $this->assertEquals('Bima Sakti Subang', $registration->full_name);
+        $this->assertNotNull($registration->kk_document);
+        Storage::disk('public')->assertExists($registration->kk_document);
     }
 }
 

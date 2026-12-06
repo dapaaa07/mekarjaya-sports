@@ -39,31 +39,61 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Age Categories
+        // 2. Age Categories (KU-4 s/d KU-17)
         $categories = [
             [
-                'category_name' => 'Kelompok Umur U-10 (Kelahiran 2016 - 2017)',
-                'code' => 'U-10',
+                'category_name' => 'Kelompok Umur KU-4 (Kelahiran 2022 - 2023)',
+                'code' => 'KU-4',
+                'min_birth_year' => 2022,
+                'max_birth_year' => 2023,
+                'monthly_fee' => 150000,
+                'schedule_days' => 'Selasa & Kamis',
+                'schedule_time' => '15:30 - 16:45 WIB',
+                'description' => 'Pengenalan gerak dasar, koordinasi motorik, dan fun football usia dini.'
+            ],
+            [
+                'category_name' => 'Kelompok Umur KU-6 (Kelahiran 2020 - 2021)',
+                'code' => 'KU-6',
+                'min_birth_year' => 2020,
+                'max_birth_year' => 2021,
+                'monthly_fee' => 150000,
+                'schedule_days' => 'Selasa & Kamis',
+                'schedule_time' => '15:30 - 17:00 WIB',
+                'description' => 'Pengembangan kelincahan, penguasaan bola dasar, dan permainan tim kecil.'
+            ],
+            [
+                'category_name' => 'Kelompok Umur KU-8 (Kelahiran 2018 - 2019)',
+                'code' => 'KU-8',
+                'min_birth_year' => 2018,
+                'max_birth_year' => 2019,
+                'monthly_fee' => 150000,
+                'schedule_days' => 'Selasa & Kamis',
+                'schedule_time' => '15:30 - 17:00 WIB',
+                'description' => 'Fondasi teknik dasar passing, dribbling, dan pengenalan aturan permainan.'
+            ],
+            [
+                'category_name' => 'Kelompok Umur KU-10 (Kelahiran 2016 - 2017)',
+                'code' => 'KU-10',
                 'min_birth_year' => 2016,
                 'max_birth_year' => 2017,
                 'monthly_fee' => 150000,
                 'schedule_days' => 'Selasa & Kamis',
                 'schedule_time' => '15:30 - 17:00 WIB',
-                'description' => 'Fokus pada fondasi teknik dasar, ball control, dan fun football.'
+                'description' => 'Pemantapan kontrol bola, passing akurat, dan pemahaman posisi 7v7.'
             ],
             [
-                'category_name' => 'Kelompok Umur U-12 (Kelahiran 2014 - 2015)',
-                'code' => 'U-12',
+                'category_name' => 'Kelompok Umur KU-12 (Kelahiran 2014 - 2015)',
+                'code' => 'KU-12',
                 'min_birth_year' => 2014,
                 'max_birth_year' => 2015,
                 'monthly_fee' => 150000,
                 'schedule_days' => 'Selasa & Kamis',
                 'schedule_time' => '15:30 - 17:30 WIB',
-                'description' => 'Pengembangan passing, dribbling, serta pemahaman taktik 7v7 dan 9v9.'
+                'description' => 'Pengembangan passing, dribbling, serta transisi taktik 7v7 dan 9v9.'
             ],
             [
-                'category_name' => 'Kelompok Umur U-14 (Kelahiran 2012 - 2013)',
-                'code' => 'U-14',
+                'category_name' => 'Kelompok Umur KU-14 (Kelahiran 2012 - 2013)',
+                'code' => 'KU-14',
                 'min_birth_year' => 2012,
                 'max_birth_year' => 2013,
                 'monthly_fee' => 175000,
@@ -72,8 +102,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Persiapan turnamen usia muda, taktik 11v11, serta ketahanan fisik.'
             ],
             [
-                'category_name' => 'Kelompok Umur U-16 (Kelahiran 2010 - 2011)',
-                'code' => 'U-16',
+                'category_name' => 'Kelompok Umur KU-16 (Kelahiran 2010 - 2011)',
+                'code' => 'KU-16',
                 'min_birth_year' => 2010,
                 'max_birth_year' => 2011,
                 'monthly_fee' => 175000,
@@ -82,17 +112,18 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Taktik pertandingan lanjutan, penguatan fisik, dan kejuaraan daerah Subang.'
             ],
             [
-                'category_name' => 'Kelompok Umur U-18 / Senior Muda (Kelahiran 2008 - 2009)',
-                'code' => 'U-18',
-                'min_birth_year' => 2008,
+                'category_name' => 'Kelompok Umur KU-17 (Kelahiran 2009)',
+                'code' => 'KU-17',
+                'min_birth_year' => 2009,
                 'max_birth_year' => 2009,
                 'monthly_fee' => 200000,
                 'schedule_days' => 'Rabu & Sabtu',
                 'schedule_time' => '16:00 - 18:00 WIB',
-                'description' => 'Tahap transisi ke Liga 3 / Akademi Profesional PSSI.'
+                'description' => 'Pembinaan kompetitif menuju Soeratin U-17, Liga 3, dan jenjang senior.'
             ],
         ];
 
+        AgeCategory::whereNotIn('code', collect($categories)->pluck('code'))->delete();
         foreach ($categories as $cat) {
             AgeCategory::updateOrCreate(['code' => $cat['code']], $cat);
         }
@@ -364,39 +395,49 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // 6. Mini Soccer Rates (Mekar Jaya Mini Soccer Subang)
+        // 6. Mini Soccer Rates (Mekar Jaya Mini Soccer Subang - Price List Resmi)
         $rates = [
             [
-                'day_type' => 'Weekday (Senin - Jumat)',
-                'time_slot' => 'Pagi - Siang (06.00 - 15.00 WIB)',
-                'price_per_hour' => 120000,
-                'facilities' => 'Rumput Sintetis Premium, Wifi, Ruang Ganti, Parkir Luas',
+                'day_type' => 'Senin - Kamis',
+                'time_slot' => '06.00 - 16.00 WIB',
+                'price_per_hour' => 350000,
+                'facilities' => 'Rumput Sintetis Standar, Parkir Luas, Ruang Ganti & Toilet Bersih',
             ],
             [
-                'day_type' => 'Weekday (Senin - Jumat)',
-                'time_slot' => 'Sore - Malam (15.00 - 00.00 WIB)',
-                'price_per_hour' => 180000,
-                'facilities' => 'Lampu LED Stadion, Rumput Sintetis Premium, Sound System, Resto & Cafe',
+                'day_type' => 'Senin - Kamis',
+                'time_slot' => '16.00 - 00.00 WIB',
+                'price_per_hour' => 450000,
+                'facilities' => 'Lampu LED Stadion, Rumput Sintetis Standar, Ruang Ganti & Area Santai',
             ],
             [
-                'day_type' => 'Weekend (Sabtu - Minggu)',
-                'time_slot' => 'Pagi - Siang (06.00 - 15.00 WIB)',
-                'price_per_hour' => 180000,
-                'facilities' => 'Rumput Sintetis Premium, Papan Skor Digital, Ruang VIP',
+                'day_type' => 'Jumat',
+                'time_slot' => '06.00 - 16.00 WIB',
+                'price_per_hour' => 350000,
+                'facilities' => 'Rumput Sintetis Standar, Parkir Luas, Ruang Ganti & Toilet Bersih',
             ],
             [
-                'day_type' => 'Weekend (Sabtu - Minggu)',
-                'time_slot' => 'Sore - Malam (15.00 - 00.00 WIB)',
-                'price_per_hour' => 220000,
-                'facilities' => 'Lampu LED Full HD, Fotografer Lapangan (opsional), Sound System & Cafe',
+                'day_type' => 'Jumat',
+                'time_slot' => '16.00 - 00.00 WIB',
+                'price_per_hour' => 500000,
+                'facilities' => 'Lampu LED Stadion, Rumput Sintetis Standar, Ruang Ganti & Area Santai',
+            ],
+            [
+                'day_type' => 'Sabtu - Minggu',
+                'time_slot' => '06.00 - 16.00 WIB',
+                'price_per_hour' => 400000,
+                'facilities' => 'Rumput Sintetis Standar, Parkir Luas, Ruang Ganti & Area Santai',
+            ],
+            [
+                'day_type' => 'Sabtu - Minggu',
+                'time_slot' => '16.00 - 00.00 WIB',
+                'price_per_hour' => 500000,
+                'facilities' => 'Lampu LED Stadion, Rumput Sintetis Standar, Ruang Ganti & Area Santai',
             ],
         ];
 
+        MiniSoccerRate::query()->delete();
         foreach ($rates as $r) {
-            MiniSoccerRate::updateOrCreate(
-                ['day_type' => $r['day_type'], 'time_slot' => $r['time_slot']],
-                $r
-            );
+            MiniSoccerRate::create($r);
         }
 
         // 7. Sample Pending Registrations

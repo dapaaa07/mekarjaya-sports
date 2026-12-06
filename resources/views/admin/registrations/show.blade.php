@@ -20,13 +20,34 @@
                 <form action="{{ route('admin.registrations.approve', $registration->id) }}" method="POST" class="inline">
                     @csrf
                     <button type="submit"
-                            onclick="return confirm('Apakah Anda yakin ingin menyetujui pendaftaran {{ addslashes($registration->full_name) }}? Calon siswa akan resmi masuk ke data pemain aktif.')"
+                            onclick="return confirm('Apakah Anda yakin ingin menyetujui pendaftaran {{ addslashes($registration->full_name) }}? Calon siswa akan resmi masuk ke data pemain aktif dan SPP bulan pertama dicatat Lunas.')"
                             class="min-h-[44px] px-5 py-2 bg-[#166534] hover:bg-[#14532D] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
                         <i class="fa-solid fa-check" aria-hidden="true"></i>
                         <span>Setujui Pendaftaran</span>
                     </button>
                 </form>
 
+                <button type="button"
+                        onclick="openRevisionModal({{ $registration->id }}, '{{ addslashes($registration->full_name) }}', '{{ $registration->registration_code }}')"
+                        class="min-h-[44px] px-4 py-2 bg-[#FF8C00] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                    <span>Minta Revisi</span>
+                </button>
+
+                <button type="button"
+                        onclick="openRejectModal({{ $registration->id }}, '{{ addslashes($registration->full_name) }}', '{{ $registration->registration_code }}')"
+                        class="min-h-[44px] px-4 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <span>Tolak Pendaftaran</span>
+                </button>
+            @elseif($registration->status == 'revision')
+                @if(!empty($waPayload['url']))
+                    <a href="{{ $waPayload['url'] }}" target="_blank" rel="noopener noreferrer"
+                       class="min-h-[44px] px-4 py-2 bg-[#166534] hover:bg-[#14532D] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
+                        <span>Kirim Link Revisi ke WA Ortu</span>
+                    </a>
+                @endif
                 <button type="button"
                         onclick="openRejectModal({{ $registration->id }}, '{{ addslashes($registration->full_name) }}', '{{ $registration->registration_code }}')"
                         class="min-h-[44px] px-4 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
@@ -115,6 +136,10 @@
                     <span class="badge-primary uppercase font-mono text-sm px-3.5 py-1.5">
                         <i class="fa-solid fa-clock-rotate-left mr-1.5" aria-hidden="true"></i> Pending Verifikasi
                     </span>
+                @elseif($registration->status == 'revision')
+                    <span class="badge-blue uppercase font-mono text-sm px-3.5 py-1.5">
+                        <i class="fa-solid fa-pen-to-square mr-1.5" aria-hidden="true"></i> Perlu Revisi
+                    </span>
                 @elseif($registration->status == 'approved')
                     <span class="badge-success uppercase font-mono text-sm px-3.5 py-1.5">
                         <i class="fa-solid fa-circle-check mr-1.5" aria-hidden="true"></i> Disetujui
@@ -129,7 +154,20 @@
     </div>
 
     <!-- Status Callouts -->
-    @if($registration->status == 'rejected' && $registration->rejection_notes)
+    @if($registration->status == 'revision' && $registration->revision_notes)
+        <div class="bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00] p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)] space-y-2">
+            <div class="flex items-center gap-2 text-[#C83600] font-bold text-sm uppercase tracking-wider font-mono">
+                <i class="fa-solid fa-pen-to-square text-base" aria-hidden="true"></i>
+                <span>Menunggu Perbaikan dari Orang Tua / Wali</span>
+            </div>
+            <p class="text-sm text-[#111111] leading-relaxed font-sans bg-white p-3 border border-[#111111]">
+                {{ $registration->revision_notes }}
+            </p>
+            <p class="text-[11px] font-mono text-[#525252]">
+                Tautan revisi: <a href="{{ route('public.registration.status', ['code' => $registration->registration_code]) }}" target="_blank" class="text-[#C83600] underline">{{ route('public.registration.status', ['code' => $registration->registration_code]) }}</a>
+            </p>
+        </div>
+    @elseif($registration->status == 'rejected' && $registration->rejection_notes)
         <div class="bg-[#FEF2F2] border-2 border-[#C83600] p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)] space-y-2">
             <div class="flex items-center gap-2 text-[#991B1B] font-bold text-sm uppercase tracking-wider font-mono">
                 <i class="fa-solid fa-triangle-exclamation text-base" aria-hidden="true"></i>
@@ -439,6 +477,59 @@
                 </div>
             </div>
 
+            <!-- BUKTI TRANSFER PEMBAYARAN SPP BULAN PERTAMA -->
+            <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+                <div class="bg-[#FF8C00] text-[#111111] border-b-2 border-[#111111] px-5 py-3 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider font-mono">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <span>Bukti Transfer SPP Bulan Pertama</span>
+                    </div>
+                    @if($registration->payment_proof)
+                        <span class="px-2 py-0.5 bg-[#DCFCE7] text-[#14532D] border border-[#111111] font-mono font-bold text-[10px] uppercase">Terlampir</span>
+                    @else
+                        <span class="px-2 py-0.5 bg-[#FEE2E2] text-[#991B1B] border border-[#111111] font-mono font-bold text-[10px] uppercase">Belum Ada</span>
+                    @endif
+                </div>
+
+                <div class="p-5 space-y-4">
+                    @php
+                        $expectedSpp = $registration->age_category ? $registration->age_category->monthly_fee : 150000;
+                    @endphp
+                    <div class="bg-[#FFFACD] border border-[#111111] p-3 flex items-center justify-between text-xs">
+                        <span class="font-bold text-[#111111]">Tarif SPP {{ $registration->age_category?->code ?? 'Siswa' }}:</span>
+                        <span class="font-mono font-bold text-[#111111]">Rp {{ number_format($expectedSpp, 0, ',', '.') }}</span>
+                    </div>
+
+                    @if($registration->payment_proof)
+                        <div class="border-2 border-[#111111] overflow-hidden bg-[#F4F4F4] max-h-72 flex items-center justify-center">
+                            <img src="{{ asset('storage/' . $registration->payment_proof) }}"
+                                 alt="Bukti Transfer {{ $registration->full_name }}"
+                                 class="w-full h-auto max-h-72 object-contain hover:scale-105 transition-transform duration-200">
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <a href="{{ asset('storage/' . $registration->payment_proof) }}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 min-h-[44px] px-3 py-2 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-up-right-from-square text-xs" aria-hidden="true"></i>
+                                <span>Buka Bukti Transfer</span>
+                            </a>
+                            <a href="{{ asset('storage/' . $registration->payment_proof) }}" download
+                               class="min-h-[44px] px-4 py-2 bg-white hover:bg-[#F4F4F4] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+                                <span>Unduh</span>
+                            </a>
+                        </div>
+                        <p class="text-[11px] text-[#525252] leading-tight">
+                            Jika bukti transfer valid, klik <strong>Setujui Pendaftaran</strong> untuk otomatis mencatat SPP bulan ini sebagai Lunas. Jika palsu/tidak valid, pilih <strong>Tolak Pendaftaran</strong>.
+                        </p>
+                    @else
+                        <div class="p-4 bg-[#FEF2F2] border-2 border-[#DC2626] text-xs text-[#991B1B] text-center space-y-1">
+                            <p class="font-bold">Bukti transfer belum diunggah.</p>
+                            <p class="text-[#525252]">Gunakan tombol Minta Revisi jika pendaftar belum melampirkan bukti transfer.</p>
+                        </div>
+                    @endif
+                </div>
+            </div>
+
             <!-- METADATA PERMOHONAN -->
             <div class="bg-white border-2 border-[#111111] p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)] space-y-3">
                 <h4 class="font-bold text-xs uppercase tracking-wider font-mono text-[#525252]">Informasi Sistem Pendaftaran</h4>
@@ -502,37 +593,33 @@
 
         <div>
             <label for="reject-notes-input" class="block font-bold text-[#111111] uppercase tracking-wider mb-1.5">
-                Alasan / Catatan Penolakan (Akan Masuk ke Pesan WhatsApp):
+                Alasan Penolakan Krusial (Akan Masuk ke Pesan WhatsApp):
             </label>
             <textarea id="reject-notes-input" name="rejection_notes" rows="3" maxlength="500"
-                      placeholder="Contoh: Berkas foto KK buram/tidak terbaca. Mohon kirimkan ulang foto KK yang jelas."
+                      placeholder="Contoh: Bukti transfer tidak valid/palsu atau manipulasi data kelahiran."
                       class="ds-input text-xs leading-relaxed"></textarea>
         </div>
 
         <div class="space-y-1.5">
-            <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Pilihan Alasan Cepat (Klik untuk memilih):</span>
+            <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Pilihan Alasan Krusial Cepat:</span>
             <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="setRejectPreset('Foto dokumen KK buram atau tidak terbaca dengan jelas. Mohon kirimkan foto ulang yang jelas.')"
+                <button type="button" onclick="setRejectPreset('Bukti transfer pembayaran SPP tidak valid, palsu, atau dana tidak masuk ke rekening resmi SSB.')"
                         class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
-                    Foto KK Buram
+                    Bukti Transfer Palsu / Tidak Valid
                 </button>
-                <button type="button" onclick="setRejectPreset('Tahun lahir calon siswa tidak sesuai dengan kuota Kelompok Umur (KU) yang tersedia.')"
+                <button type="button" onclick="setRejectPreset('Data kelahiran calon siswa tidak sesuai dengan dokumen resmi Kartu Keluarga (indikasi manipulasi usia).')"
                         class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
-                    Usia Tidak Sesuai KU
+                    Manipulasi Data Usia
                 </button>
                 <button type="button" onclick="setRejectPreset('Kuota pendaftaran untuk kelompok umur ini telah penuh untuk musim latihan berjalan.')"
                         class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
                     Kuota KU Penuh
                 </button>
-                <button type="button" onclick="setRejectPreset('Data nomor kontak WhatsApp orang tua tidak dapat dihubungi atau tidak valid.')"
-                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
-                    Kontak Tidak Valid
-                </button>
             </div>
         </div>
 
         <div class="pt-3 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-end gap-2.5">
-            <button type="button" onclick="closeRejectModal()" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
+            <button type="button" onclick="closeModalById('reject-registration-modal')" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
                 Batal
             </button>
             <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white border-2 border-[#111111] font-bold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
@@ -543,17 +630,88 @@
     </form>
 </dialog>
 
-<script>
-    function openRejectModal(id, name, code) {
-        const modal = document.getElementById('reject-registration-modal');
-        const form = document.getElementById('reject-registration-form');
-        const titleName = document.getElementById('reject-modal-player-name');
-        const titleCode = document.getElementById('reject-modal-reg-code');
-        const notesInput = document.getElementById('reject-notes-input');
+<!-- Modal Minta Revisi Pendaftaran -->
+<dialog id="revision-registration-modal" aria-labelledby="revision-modal-title" closedby="any"
+        class="m-auto w-[92%] max-w-lg border-2 border-[#111111] bg-white p-0 shadow-[6px_6px_0px_#111111] rounded-none">
+    <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111]" aria-hidden="true">
+        <div class="col-span-6 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+        <div class="col-span-6 bg-[#FFD700]"></div>
+    </div>
 
+    <div class="p-5 border-b-2 border-[#111111] flex items-center justify-between gap-3 bg-white">
+        <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </span>
+            <div>
+                <h3 id="revision-modal-title" class="font-bold text-base text-[#111111] leading-tight">Minta Revisi Pendaftaran</h3>
+                <p class="text-[11px] font-mono text-[#525252]">Untuk dokumen buram atau data non-krusial yang perlu diperbaiki orang tua</p>
+            </div>
+        </div>
+        <button type="button" onclick="closeModalById('revision-registration-modal')" aria-label="Tutup modal revisi"
+                class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <form id="revision-registration-form" method="POST" action="" class="p-5 space-y-4 text-xs">
+        @csrf
+
+        <div class="p-3 bg-[#FFFACD] border-2 border-[#111111] space-y-1">
+            <span class="text-[10px] font-mono uppercase text-[#525252] block">Calon Siswa:</span>
+            <div class="font-bold text-sm text-[#111111]" id="revision-modal-player-name">-</div>
+            <div class="text-xs font-mono text-[#C83600] font-bold" id="revision-modal-reg-code">-</div>
+        </div>
+
+        <div>
+            <label for="revision-notes-input" class="block font-bold text-[#111111] uppercase tracking-wider mb-1.5">
+                Catatan Revisi * (Dikirim ke Orang Tua via WhatsApp &amp; Halaman Cek Status):
+            </label>
+            <textarea id="revision-notes-input" name="revision_notes" rows="3" maxlength="500" required
+                      placeholder="Contoh: Foto KK buram/terpotong di bagian tanggal lahir. Silakan unggah ulang foto yang jelas."
+                      class="ds-input text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div class="space-y-1.5">
+            <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Pilihan Catatan Cepat:</span>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setRevisionPreset('Foto Kartu Keluarga (KK) buram atau terpotong. Mohon unggah ulang foto KK yang jelas dan terbaca.')"
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                    Foto KK Buram / Terpotong
+                </button>
+                <button type="button" onclick="setRevisionPreset('Bukti transfer kurang jelas atau nominal/tanggal terpotong. Mohon unggah ulang screenshot bukti transfer yang lengkap.')"
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                    Bukti Transfer Kurang Jelas
+                </button>
+                <button type="button" onclick="setRevisionPreset('Terdapat data nama, sekolah, atau alamat yang belum lengkap/salah ketik. Mohon perbaiki pada formulir revisi.')"
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                    Perbaiki Data Isian
+                </button>
+            </div>
+        </div>
+
+        <div class="pt-3 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-end gap-2.5">
+            <button type="button" onclick="closeModalById('revision-registration-modal')" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
+                Batal
+            </button>
+            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#FF8C00] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] font-bold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
+                <span>Kirim Permintaan Revisi</span>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    function openRegistrationActionModal(modalId, formId, nameId, codeId, inputId, actionPath, name, code) {
+        const modal = document.getElementById(modalId);
+        const form = document.getElementById(formId);
+        const titleName = document.getElementById(nameId);
+        const titleCode = document.getElementById(codeId);
+        const notesInput = document.getElementById(inputId);
         if (!modal || !form) return;
 
-        form.action = `/admin/registrations/${id}/reject`;
+        form.action = actionPath;
         if (titleName) titleName.textContent = name;
         if (titleCode) titleCode.textContent = code;
         if (notesInput) notesInput.value = '';
@@ -565,14 +723,44 @@
         }
     }
 
-    function closeRejectModal() {
-        const modal = document.getElementById('reject-registration-modal');
+    function openRejectModal(id, name, code) {
+        openRegistrationActionModal(
+            'reject-registration-modal',
+            'reject-registration-form',
+            'reject-modal-player-name',
+            'reject-modal-reg-code',
+            'reject-notes-input',
+            `/admin/registrations/${id}/reject`,
+            name,
+            code
+        );
+    }
+
+    function openRevisionModal(id, name, code) {
+        openRegistrationActionModal(
+            'revision-registration-modal',
+            'revision-registration-form',
+            'revision-modal-player-name',
+            'revision-modal-reg-code',
+            'revision-notes-input',
+            `/admin/registrations/${id}/revision`,
+            name,
+            code
+        );
+    }
+
+    function closeModalById(modalId) {
+        const modal = document.getElementById(modalId);
         if (!modal) return;
         if (typeof modal.close === 'function') {
             modal.close();
         } else {
             modal.removeAttribute('open');
         }
+    }
+
+    function closeRejectModal() {
+        closeModalById('reject-registration-modal');
     }
 
     function setRejectPreset(text) {
@@ -583,26 +771,13 @@
         }
     }
 
-    (function() {
-        const modal = document.getElementById('reject-registration-modal');
-        if (!modal || ('closedBy' in HTMLDialogElement.prototype)) return;
-
-        const isOutside = (e) => {
-            const r = modal.getBoundingClientRect();
-            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        };
-
-        let pressedOutside = false;
-        modal.addEventListener('pointerdown', (e) => {
-            pressedOutside = isOutside(e);
-        });
-        modal.addEventListener('pointerup', (e) => {
-            if (pressedOutside && isOutside(e)) {
-                modal.close();
-            }
-            pressedOutside = false;
-        });
-    })();
+    function setRevisionPreset(text) {
+        const notesInput = document.getElementById('revision-notes-input');
+        if (notesInput) {
+            notesInput.value = text;
+            notesInput.focus();
+        }
+    }
 </script>
 
 @endsection

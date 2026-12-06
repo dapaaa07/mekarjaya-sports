@@ -39,12 +39,16 @@ class RegistrationStatusUpdatedNotification extends Notification
             $nis = $player?->nis ?? '-';
             $portalUrl = route('parent.portal', ['nis' => $nis]);
             $waMessage = "Halo Bapak/Ibu {$registration->parent_name}, selamat! Pendaftaran {$registration->full_name} (Kode {$registration->registration_code}) di SSB Mekar Jaya Subang telah DISETUJUI. NIS Pemain: {$nis}. Cek Kartu Siswa Digital dan jadwal latihan di Portal Orang Tua: {$portalUrl}";
+        } elseif ($status === 'revision') {
+            $revisionUrl = route('public.registration.status', ['code' => $registration->registration_code]);
+            $notes = trim((string) ($registration->revision_notes ?? ''));
+            $waMessage = "Halo Bapak/Ibu {$registration->parent_name}, pendaftaran {$registration->full_name} (Kode {$registration->registration_code}) di SSB Mekar Jaya Subang memerlukan perbaikan data/dokumen.\n\nCatatan Revisi: \"{$notes}\"\n\nSilakan perbaiki data atau unggah ulang berkas langsung di tautan berikut: {$revisionUrl}";
         } else {
             $reason = trim((string) ($registration->rejection_notes ?? ''));
             if ($reason !== '') {
-                $waMessage = "Halo Bapak/Ibu {$registration->parent_name}, mohon maaf permohonan pendaftaran {$registration->full_name} (Kode {$registration->registration_code}) di SSB Mekar Jaya Subang belum dapat disetujui.\n\nAlasan/Catatan: \"{$reason}\"\n\nSilakan hubungi pengurus SSB jika ingin melengkapi atau memperbaiki data berkas pendaftaran. Terima kasih.";
+                $waMessage = "Halo Bapak/Ibu {$registration->parent_name}, mohon maaf permohonan pendaftaran {$registration->full_name} (Kode {$registration->registration_code}) di SSB Mekar Jaya Subang ditolak.\n\nAlasan: \"{$reason}\"\n\nSilakan hubungi pengurus SSB jika ada kekeliruan. Terima kasih.";
             } else {
-                $waMessage = "Halo Bapak/Ibu {$registration->parent_name}, mohon maaf permohonan pendaftaran {$registration->full_name} (Kode {$registration->registration_code}) di SSB Mekar Jaya Subang belum dapat disetujui saat ini. Silakan hubungi pengurus SSB untuk informasi lebih lanjut. Terima kasih.";
+                $waMessage = "Halo Bapak/Ibu {$registration->parent_name}, mohon maaf permohonan pendaftaran {$registration->full_name} (Kode {$registration->registration_code}) di SSB Mekar Jaya Subang tidak dapat disetujui. Silakan hubungi pengurus SSB untuk informasi lebih lanjut. Terima kasih.";
             }
         }
 
@@ -69,6 +73,11 @@ class RegistrationStatusUpdatedNotification extends Notification
             $title = "Pendaftaran Disetujui: {$this->registration->full_name}";
             $message = "NIS {$nis} telah aktif. Kirim atau salin pesan konfirmasi WA ke {$this->registration->parent_name}.";
             $badge = 'DISETUJUI';
+        } elseif ($this->status === 'revision') {
+            $title = "Perlu Revisi: {$this->registration->full_name}";
+            $notes = $this->registration->revision_notes ? " ({$this->registration->revision_notes})" : '';
+            $message = "Pendaftaran kode {$this->registration->registration_code} dikembalikan untuk revisi{$notes}. Kirim tautan perbaikan ke {$this->registration->parent_name}.";
+            $badge = 'REVISI';
         } else {
             $title = "Pendaftaran Ditolak: {$this->registration->full_name}";
             $reason = $this->registration->rejection_notes ? " (Alasan: {$this->registration->rejection_notes})" : '';
@@ -91,7 +100,7 @@ class RegistrationStatusUpdatedNotification extends Notification
             'wa_url' => $wa['url'],
             'url' => $this->player
                 ? route('admin.players.show', $this->player->id, false)
-                : route('admin.registrations.index', [], false),
+                : route('admin.registrations.show', $this->registration->id, false),
         ];
     }
 }

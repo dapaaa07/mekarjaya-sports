@@ -365,12 +365,19 @@ class Player extends Model
 
     public function getAgeCategoryBadgeAttribute(): string
     {
+        if ($this->age_category) {
+            return $this->age_category->code . ' (' . $this->age_category->min_birth_year . ($this->age_category->min_birth_year === $this->age_category->max_birth_year ? '' : '-' . $this->age_category->max_birth_year) . ')';
+        }
+
         $age = $this->age;
-        if ($age <= 10) return 'U-10 (2016+)';
-        if ($age <= 12) return 'U-12 (2014-2015)';
-        if ($age <= 14) return 'U-14 (2012-2013)';
-        if ($age <= 16) return 'U-16 (2010-2011)';
-        return 'U-18 (2008-2009)';
+        if ($age <= 4) return 'KU-4';
+        if ($age <= 6) return 'KU-6';
+        if ($age <= 8) return 'KU-8';
+        if ($age <= 10) return 'KU-10';
+        if ($age <= 12) return 'KU-12';
+        if ($age <= 14) return 'KU-14';
+        if ($age <= 16) return 'KU-16';
+        return 'KU-17';
     }
 
     public function getPortalQrUrlAttribute(): string

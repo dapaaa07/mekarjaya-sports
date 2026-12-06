@@ -79,18 +79,37 @@
                                 {{ $reg->school_name ?? '-' }}
                             </td>
                             <td class="p-4">
-                                @if($reg->kk_document)
-                                    <a href="{{ asset('storage/' . $reg->kk_document) }}" target="_blank"
-                                       class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold transition-colors">
-                                        <i class="fa-solid fa-file-image" aria-hidden="true"></i> Lihat KK
-                                    </a>
-                                @else
-                                    <span class="text-xs text-[#525252] font-mono">Tidak Ada</span>
-                                @endif
+                                <div class="flex flex-col gap-1.5 items-start">
+                                    @if($reg->kk_document)
+                                        <a href="{{ asset('storage/' . $reg->kk_document) }}" target="_blank"
+                                           class="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-[11px] font-bold transition-colors">
+                                            <i class="fa-solid fa-file-image" aria-hidden="true"></i> Lihat KK
+                                        </a>
+                                    @else
+                                        <span class="text-[11px] text-[#525252] font-mono">KK: -</span>
+                                    @endif
+
+                                    @if($reg->payment_proof)
+                                        <a href="{{ asset('storage/' . $reg->payment_proof) }}" target="_blank"
+                                           class="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FFFACD] hover:bg-[#FFD700] text-[#111111] border-2 border-[#111111] text-[11px] font-bold transition-colors">
+                                            <i class="fa-solid fa-receipt" aria-hidden="true"></i> Bukti TF
+                                        </a>
+                                    @else
+                                        <span class="text-[11px] text-[#525252] font-mono">Bukti TF: -</span>
+                                    @endif
+                                </div>
                             </td>
                             <td class="p-4">
                                 @if($reg->status == 'pending')
                                     <span class="badge-primary uppercase font-mono">Pending</span>
+                                @elseif($reg->status == 'revision')
+                                    <span class="badge-blue uppercase font-mono">Perlu Revisi</span>
+                                    @if($reg->revision_notes)
+                                        <div class="text-[11px] text-[#111111] mt-1.5 font-sans leading-tight bg-[#FFFACD] border border-[#FF8C00] p-2 max-w-xs">
+                                            <strong class="font-mono uppercase text-[9px] block text-[#C83600]">Catatan Revisi:</strong>
+                                            {{ $reg->revision_notes }}
+                                        </div>
+                                    @endif
                                 @elseif($reg->status == 'approved')
                                     <span class="badge-success uppercase font-mono">Approved</span>
                                 @else
@@ -119,6 +138,30 @@
                                                 <i class="fa-solid fa-check text-xs" aria-hidden="true"></i> Setujui
                                             </button>
                                         </form>
+                                        <button type="button"
+                                                onclick="openRevisionModal({{ $reg->id }}, '{{ addslashes($reg->full_name) }}', '{{ $reg->registration_code }}')"
+                                                class="min-h-[38px] px-2.5 py-1.5 bg-[#FF8C00] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                                title="Minta revisi berkas/data">
+                                            <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i> Revisi
+                                        </button>
+                                        <button type="button"
+                                                onclick="openRejectModal({{ $reg->id }}, '{{ addslashes($reg->full_name) }}', '{{ $reg->registration_code }}')"
+                                                class="btn-secondary text-xs py-1.5 px-2.5 min-h-[38px] text-[#991B1B] border-[#991B1B] hover:bg-[#FEE2E2] cursor-pointer"
+                                                title="Tolak pendaftaran (masalah krusial)">
+                                            <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i> Tolak
+                                        </button>
+                                    @elseif($reg->status == 'revision')
+                                        @php
+                                            $waRevision = \App\Notifications\RegistrationStatusUpdatedNotification::buildWaPayload($reg, 'revision');
+                                        @endphp
+                                        @if(!empty($waRevision['url']))
+                                            <a href="{{ $waRevision['url'] }}" target="_blank" rel="noopener noreferrer"
+                                               class="min-h-[38px] px-2.5 py-1.5 bg-[#166534] hover:bg-[#14532D] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-1 transition-colors"
+                                               title="Kirim link revisi ke WA orang tua">
+                                                <i class="fa-brands fa-whatsapp text-xs" aria-hidden="true"></i>
+                                                <span>WA Revisi</span>
+                                            </a>
+                                        @endif
                                         <button type="button"
                                                 onclick="openRejectModal({{ $reg->id }}, '{{ addslashes($reg->full_name) }}', '{{ $reg->registration_code }}')"
                                                 class="btn-secondary text-xs py-1.5 px-2.5 min-h-[38px] text-[#991B1B] border-[#991B1B] hover:bg-[#FEE2E2] cursor-pointer"
@@ -206,37 +249,33 @@
 
         <div>
             <label for="reject-notes-input" class="block font-bold text-[#111111] uppercase tracking-wider mb-1.5">
-                Alasan / Catatan Penolakan (Akan Masuk ke Pesan WhatsApp):
+                Alasan Penolakan Krusial (Akan Masuk ke Pesan WhatsApp):
             </label>
             <textarea id="reject-notes-input" name="rejection_notes" rows="3" maxlength="500"
-                      placeholder="Contoh: Berkas foto KK buram/tidak terbaca. Mohon kirimkan ulang foto KK yang jelas."
+                      placeholder="Contoh: Bukti transfer tidak valid/palsu atau manipulasi data kelahiran."
                       class="ds-input text-xs leading-relaxed"></textarea>
         </div>
 
         <div class="space-y-1.5">
-            <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Pilihan Alasan Cepat (Klik untuk memilih):</span>
+            <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Pilihan Alasan Krusial Cepat:</span>
             <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="setRejectPreset('Foto dokumen KK buram atau tidak terbaca dengan jelas. Mohon kirimkan foto ulang yang jelas.')"
+                <button type="button" onclick="setRejectPreset('Bukti transfer pembayaran SPP tidak valid, palsu, atau dana tidak masuk ke rekening resmi SSB.')"
                         class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
-                    Foto KK Buram
+                    Bukti Transfer Palsu / Tidak Valid
                 </button>
-                <button type="button" onclick="setRejectPreset('Tahun lahir calon siswa tidak sesuai dengan kuota Kelompok Umur (KU) yang tersedia.')"
+                <button type="button" onclick="setRejectPreset('Data kelahiran calon siswa tidak sesuai dengan dokumen resmi Kartu Keluarga (indikasi manipulasi usia).')"
                         class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
-                    Usia Tidak Sesuai KU
+                    Manipulasi Data Usia
                 </button>
                 <button type="button" onclick="setRejectPreset('Kuota pendaftaran untuk kelompok umur ini telah penuh untuk musim latihan berjalan.')"
                         class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
                     Kuota KU Penuh
                 </button>
-                <button type="button" onclick="setRejectPreset('Data nomor kontak WhatsApp orang tua tidak dapat dihubungi atau tidak valid.')"
-                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
-                    Kontak Tidak Valid
-                </button>
             </div>
         </div>
 
         <div class="pt-3 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-end gap-2.5">
-            <button type="button" onclick="closeRejectModal()" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
+            <button type="button" onclick="closeModalById('reject-registration-modal')" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
                 Batal
             </button>
             <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white border-2 border-[#111111] font-bold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
@@ -247,17 +286,88 @@
     </form>
 </dialog>
 
-<script>
-    function openRejectModal(id, name, code) {
-        const modal = document.getElementById('reject-registration-modal');
-        const form = document.getElementById('reject-registration-form');
-        const titleName = document.getElementById('reject-modal-player-name');
-        const titleCode = document.getElementById('reject-modal-reg-code');
-        const notesInput = document.getElementById('reject-notes-input');
+<!-- Modal Minta Revisi Pendaftaran (Untuk Kesalahan Non-Krusial) -->
+<dialog id="revision-registration-modal" aria-labelledby="revision-modal-title" closedby="any"
+        class="m-auto w-[92%] max-w-lg border-2 border-[#111111] bg-white p-0 shadow-[6px_6px_0px_#111111] rounded-none">
+    <div class="grid grid-cols-12 h-2 border-b-2 border-[#111111]" aria-hidden="true">
+        <div class="col-span-6 bg-[#FF8C00] border-r-2 border-[#111111]"></div>
+        <div class="col-span-6 bg-[#FFD700]"></div>
+    </div>
 
+    <div class="p-5 border-b-2 border-[#111111] flex items-center justify-between gap-3 bg-white">
+        <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 bg-[#FF8C00] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </span>
+            <div>
+                <h3 id="revision-modal-title" class="font-bold text-base text-[#111111] leading-tight">Minta Revisi Pendaftaran</h3>
+                <p class="text-[11px] font-mono text-[#525252]">Untuk dokumen buram atau data non-krusial yang perlu diperbaiki orang tua</p>
+            </div>
+        </div>
+        <button type="button" onclick="closeModalById('revision-registration-modal')" aria-label="Tutup modal revisi"
+                class="w-10 h-10 border-2 border-[#111111] bg-white hover:bg-[#FFD700] text-[#111111] flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <form id="revision-registration-form" method="POST" action="" class="p-5 space-y-4 text-xs">
+        @csrf
+
+        <div class="p-3 bg-[#FFFACD] border-2 border-[#111111] space-y-1">
+            <span class="text-[10px] font-mono uppercase text-[#525252] block">Calon Siswa:</span>
+            <div class="font-bold text-sm text-[#111111]" id="revision-modal-player-name">-</div>
+            <div class="text-xs font-mono text-[#C83600] font-bold" id="revision-modal-reg-code">-</div>
+        </div>
+
+        <div>
+            <label for="revision-notes-input" class="block font-bold text-[#111111] uppercase tracking-wider mb-1.5">
+                Catatan Revisi * (Dikirim ke Orang Tua via WhatsApp &amp; Halaman Cek Status):
+            </label>
+            <textarea id="revision-notes-input" name="revision_notes" rows="3" maxlength="500" required
+                      placeholder="Contoh: Foto KK buram/terpotong di bagian tanggal lahir. Silakan unggah ulang foto yang jelas."
+                      class="ds-input text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div class="space-y-1.5">
+            <span class="text-[10px] uppercase font-mono font-bold text-[#525252] block">Pilihan Catatan Cepat:</span>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setRevisionPreset('Foto Kartu Keluarga (KK) buram atau terpotong. Mohon unggah ulang foto KK yang jelas dan terbaca.')"
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                    Foto KK Buram / Terpotong
+                </button>
+                <button type="button" onclick="setRevisionPreset('Bukti transfer kurang jelas atau nominal/tanggal terpotong. Mohon unggah ulang screenshot bukti transfer yang lengkap.')"
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                    Bukti Transfer Kurang Jelas
+                </button>
+                <button type="button" onclick="setRevisionPreset('Terdapat data nama, sekolah, atau alamat yang belum lengkap/salah ketik. Mohon perbaiki pada formulir revisi.')"
+                        class="px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-medium transition-colors cursor-pointer">
+                    Perbaiki Data Isian
+                </button>
+            </div>
+        </div>
+
+        <div class="pt-3 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-end gap-2.5">
+            <button type="button" onclick="closeModalById('revision-registration-modal')" class="w-full sm:w-auto btn-secondary text-xs py-2.5 px-4 cursor-pointer">
+                Batal
+            </button>
+            <button type="submit" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#FF8C00] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] font-bold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
+                <span>Kirim Permintaan Revisi</span>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    function openRegistrationActionModal(modalId, formId, nameId, codeId, inputId, actionPath, name, code) {
+        const modal = document.getElementById(modalId);
+        const form = document.getElementById(formId);
+        const titleName = document.getElementById(nameId);
+        const titleCode = document.getElementById(codeId);
+        const notesInput = document.getElementById(inputId);
         if (!modal || !form) return;
 
-        form.action = `/admin/registrations/${id}/reject`;
+        form.action = actionPath;
         if (titleName) titleName.textContent = name;
         if (titleCode) titleCode.textContent = code;
         if (notesInput) notesInput.value = '';
@@ -269,14 +379,44 @@
         }
     }
 
-    function closeRejectModal() {
-        const modal = document.getElementById('reject-registration-modal');
+    function openRejectModal(id, name, code) {
+        openRegistrationActionModal(
+            'reject-registration-modal',
+            'reject-registration-form',
+            'reject-modal-player-name',
+            'reject-modal-reg-code',
+            'reject-notes-input',
+            `/admin/registrations/${id}/reject`,
+            name,
+            code
+        );
+    }
+
+    function openRevisionModal(id, name, code) {
+        openRegistrationActionModal(
+            'revision-registration-modal',
+            'revision-registration-form',
+            'revision-modal-player-name',
+            'revision-modal-reg-code',
+            'revision-notes-input',
+            `/admin/registrations/${id}/revision`,
+            name,
+            code
+        );
+    }
+
+    function closeModalById(modalId) {
+        const modal = document.getElementById(modalId);
         if (!modal) return;
         if (typeof modal.close === 'function') {
             modal.close();
         } else {
             modal.removeAttribute('open');
         }
+    }
+
+    function closeRejectModal() {
+        closeModalById('reject-registration-modal');
     }
 
     function setRejectPreset(text) {
@@ -287,26 +427,13 @@
         }
     }
 
-    (function() {
-        const modal = document.getElementById('reject-registration-modal');
-        if (!modal || ('closedBy' in HTMLDialogElement.prototype)) return;
-
-        const isOutside = (e) => {
-            const r = modal.getBoundingClientRect();
-            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        };
-
-        let pressedOutside = false;
-        modal.addEventListener('pointerdown', (e) => {
-            pressedOutside = isOutside(e);
-        });
-        modal.addEventListener('pointerup', (e) => {
-            if (pressedOutside && isOutside(e)) {
-                modal.close();
-            }
-            pressedOutside = false;
-        });
-    })();
+    function setRevisionPreset(text) {
+        const notesInput = document.getElementById('revision-notes-input');
+        if (notesInput) {
+            notesInput.value = text;
+            notesInput.focus();
+        }
+    }
 </script>
 
 @endsection

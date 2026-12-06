@@ -10,6 +10,7 @@
         'name' => $c->category_name,
         'min_year' => (int) $c->min_birth_year,
         'max_year' => (int) $c->max_birth_year,
+        'monthly_fee' => (int) $c->monthly_fee,
     ])->values();
 @endphp
 
@@ -381,19 +382,26 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
 
         <div class="mb-8 border-b-2 border-[#111111] pb-6 reveal-on-scroll">
-            <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Formulir Pendaftaran</span>
-            <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
-                Pendaftaran Siswa Baru SSB
-            </h2>
-            <p class="text-[#525252] text-sm sm:text-base mt-2 max-w-[68ch]">
-                Lengkapi 3 bagian formulir di bawah ini untuk mendaftarkan calon siswa baru ke SSB Mekar Jaya Subang.
-            </p>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Formulir Pendaftaran</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
+                        Pendaftaran Siswa Baru SSB
+                    </h2>
+                    <p class="text-[#525252] text-sm sm:text-base mt-2 max-w-[68ch]">
+                        Isi data calon siswa, unggah foto Kartu Keluarga (KK), dan lampirkan bukti transfer SPP bulan pertama.
+                    </p>
+                </div>
+                <a href="{{ route('public.registration.status') }}" class="btn-secondary text-xs py-2.5 px-4 shrink-0 self-start sm:self-end">
+                    <i class="fa-solid fa-magnifying-glass text-xs" aria-hidden="true"></i> Cek Status / Revisi Pendaftaran
+                </a>
+            </div>
 
             <!-- Interactive 3-Part Progress Indicator Strip -->
             <div class="grid grid-cols-3 border-2 border-[#111111] bg-[#111111] gap-[2px] mt-6 text-xs font-mono font-bold" id="reg-step-indicator">
                 <div data-step="1" class="step-pill bg-[#FF4500] text-[#000000] p-3 text-center">1. Data Siswa</div>
                 <div data-step="2" class="step-pill bg-[#FFFFFF] text-[#111111] p-3 text-center">2. Data Orang Tua</div>
-                <div data-step="3" class="step-pill bg-[#FFFFFF] text-[#111111] p-3 text-center">3. Upload KK & Kirim</div>
+                <div data-step="3" class="step-pill bg-[#FFFFFF] text-[#111111] p-3 text-center">3. KK &amp; Bukti Transfer</div>
             </div>
         </div>
 
@@ -401,9 +409,17 @@
         @if(session('success'))
             <x-alert type="success" title="Pendaftaran Berhasil!" class="mb-8">
                 <p class="leading-relaxed">{{ session('success') }}</p>
-                <div class="mt-2.5 pt-2.5 border-t border-[#166534]/30 flex items-center gap-2 text-[#14532D] text-xs font-bold">
-                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                    <span>Pengurus SSB akan segera memverifikasi kelengkapan berkas pendaftaran Anda.</span>
+                <div class="mt-3 pt-3 border-t border-[#166534]/30 flex flex-wrap items-center justify-between gap-3 text-[#14532D] text-xs font-bold">
+                    <span class="inline-flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>Pengurus SSB akan memverifikasi data, KK, dan bukti transfer Anda.</span>
+                    </span>
+                    @if(session('registration_code'))
+                        <a href="{{ route('public.registration.status', ['code' => session('registration_code')]) }}"
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#166534] text-white border border-[#111111] hover:bg-[#14532D] transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Pantau Status ({{ session('registration_code') }})
+                        </a>
+                    @endif
                 </div>
             </x-alert>
         @endif
@@ -551,16 +567,16 @@
                 <fieldset data-reg-step="3" class="space-y-5">
                     <legend class="w-full font-bold text-[#111111] text-base border-b-2 border-[#111111] pb-3 flex items-center gap-3">
                         <span class="w-7 h-7 bg-[#FFD700] text-[#111111] border-2 border-[#111111] flex items-center justify-center text-xs font-mono font-bold">3</span>
-                        Dokumen Persyaratan
+                        Dokumen Persyaratan &amp; Pembayaran SPP Bulan Pertama
                     </legend>
 
-                    <div class="space-y-4">
+                    <div class="space-y-5">
                         <div>
                             <label for="kk_document" class="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1.5">
                                 Upload Dokumen Kartu Keluarga (KK) *
                             </label>
                             <p id="kk-format-hint" class="text-xs text-[#525252] mb-2">
-                                Format wajib: JPG, JPEG, PNG, atau WEBP. Berkas di atas 2 MB otomatis dikompresi oleh sistem.
+                                Pastikan tulisan nama dan tanggal lahir terbaca jelas. Format: JPG, JPEG, PNG, atau WEBP.
                             </p>
                             <input type="file" id="kk_document" name="kk_document" required
                                    accept="image/jpeg,image/png,image/webp,image/jpg"
@@ -583,15 +599,76 @@
                             </div>
                         </div>
 
+                        <!-- QRIS Payment Information Box -->
+                        <div class="border-2 border-[#111111] bg-[#FFFFFF] grid grid-cols-1 sm:grid-cols-12">
+                            <div class="sm:col-span-5 bg-[#FFFACD] border-b-2 sm:border-b-0 sm:border-r-2 border-[#111111] p-4 flex flex-col items-center justify-center text-center gap-2">
+                                <img src="{{ asset('images/qris-mekarjaya.jpg') }}" alt="QRIS Mini Soccer MJ Subang" class="w-44 max-w-full border-2 border-[#111111] bg-white">
+                                <span class="text-[11px] font-mono font-bold text-[#111111]">MINI SOCCER MJ SUBANG</span>
+                                <span class="text-[10px] font-mono text-[#525252]">NMID: ID1024355164350</span>
+                            </div>
+                            <div class="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                                <div class="space-y-2">
+                                    <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono font-bold text-[11px] uppercase">
+                                        Pembayaran SPP Bulan Pertama
+                                    </span>
+                                    <h4 class="font-bold text-sm sm:text-base text-[#111111]">
+                                        Transfer via QRIS Sebelum Kirim Formulir
+                                    </h4>
+                                    <p class="text-xs text-[#525252] leading-relaxed">
+                                        Saat mendaftar, siswa langsung membayar SPP bulan pertama sesuai kelompok umur (tanpa biaya pendaftaran tambahan).
+                                    </p>
+                                </div>
+
+                                <div class="bg-[#F4F4F4] border-2 border-[#111111] p-3 flex items-center justify-between gap-3">
+                                    <span class="text-xs font-bold text-[#111111]">Nominal SPP:</span>
+                                    <span id="reg-spp-fee" class="font-mono font-bold text-base sm:text-lg text-[#111111]">
+                                        Rp 150.000 - Rp 200.000
+                                    </span>
+                                </div>
+
+                                <p class="text-[11px] text-[#525252]">
+                                    Nominal otomatis menyesuaikan saat Anda mengisi tanggal lahir siswa pada Bagian 1.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Upload Bukti Transfer -->
+                        <div>
+                            <label for="payment_proof" class="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1.5">
+                                Upload Bukti Transfer Pembayaran SPP *
+                            </label>
+                            <p id="payment-proof-hint" class="text-xs text-[#525252] mb-2">
+                                Unggah screenshot atau foto bukti transfer QRIS yang menampilkan nominal dan tanggal transaksi.
+                            </p>
+                            <input type="file" id="payment_proof" name="payment_proof" required
+                                   accept="image/jpeg,image/png,image/webp,image/jpg"
+                                   aria-describedby="payment-proof-hint"
+                                   class="w-full p-2.5 border-2 border-[#111111] bg-[#FFFACD] text-[#111111] text-xs file:mr-4 file:py-2.5 file:px-4 file:border-2 file:border-[#111111] file:text-xs file:font-bold file:bg-[#FF8C00] file:text-[#111111] hover:file:bg-[#FFA500] cursor-pointer">
+
+                            <div id="payment-proof-preview-card" class="hidden mt-3 border-2 border-[#111111] bg-[#FFFACD] p-4 space-y-3">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                                    <img id="payment-proof-preview-img" src="" alt="Preview bukti transfer SPP" class="w-32 h-24 object-contain bg-white border-2 border-[#111111] shrink-0">
+                                    <div class="flex-grow min-w-0 space-y-1.5 text-xs">
+                                        <p id="payment-proof-file-name" class="font-bold text-[#111111] truncate"></p>
+                                        <p id="payment-proof-file-meta" class="font-mono text-[#525252]"></p>
+                                        <span id="payment-proof-file-status" class="inline-block px-2.5 py-0.5 text-[11px] font-bold border border-[#111111]"></span>
+                                    </div>
+                                    <button type="button" id="payment-proof-clear-btn" class="btn-secondary text-xs py-2 px-3.5 shrink-0">
+                                        Ganti / Hapus Foto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Checkbox Persetujuan Syarat & Ketentuan -->
                         <div class="p-4 bg-[#FFFACD] border-2 border-[#111111] border-l-[6px] border-l-[#FF8C00]">
                             <label for="terms_agreement" class="flex items-start gap-3 text-xs sm:text-sm text-[#111111] cursor-pointer">
                                 <input type="checkbox" id="terms_agreement" name="terms_agreement" value="1" required {{ old('terms_agreement') ? 'checked' : '' }}
                                        class="mt-1 h-5 w-5 shrink-0 border-2 border-[#111111] accent-[#FF8C00] cursor-pointer">
                                 <span class="leading-relaxed">
-                                    Saya menyatakan bahwa seluruh data yang diisi adalah benar, dan saya menyetujui
+                                    Saya menyatakan bahwa seluruh data yang diisi adalah benar, bukti transfer valid, dan saya menyetujui
                                     <button type="button" onclick="openPrivacyModal()" class="font-bold text-[#C83600] underline underline-offset-2 hover:bg-[#FFD700] hover:text-[#111111] px-0.5 cursor-pointer inline">
-                                        Syarat & Ketentuan serta Kebijakan Privasi Dokumen KK
+                                        Syarat &amp; Ketentuan serta Kebijakan Privasi Dokumen KK
                                     </button>
                                     SSB Mekar Jaya Subang. *
                                 </span>
@@ -645,7 +722,7 @@
                     <i class="fa-solid fa-chevron-down text-xs text-[#111111] faq-icon transition-transform duration-200 shrink-0" aria-hidden="true"></i>
                 </button>
                 <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-[#525252] leading-relaxed border-t-2 border-[#111111] pt-4 bg-[#FFFFFF]">
-                    Dokumen Kartu Keluarga dibutuhkan untuk memverifikasi keabsahan tanggal dan tahun kelahiran anak. Dalam pembinaan sepak bola usia dini, keaslian data kelahiran sangat krusial agar anak ditempatkan pada Kelompok Umur (KU) yang tepat (seperti U-10, U-12, U-14, U-16, atau U-18), serta memenuhi syarat pendaftaran atlet resmi pada turnamen Askab PSSI Subang.
+                    Dokumen Kartu Keluarga dibutuhkan untuk memverifikasi keabsahan tanggal dan tahun kelahiran anak. Dalam pembinaan sepak bola usia dini, keaslian data kelahiran sangat krusial agar anak ditempatkan pada Kelompok Umur (KU) yang tepat (mulai dari KU-4 sampai KU-17), serta memenuhi syarat pendaftaran atlet resmi pada turnamen Askab PSSI Subang.
                 </div>
             </div>
 
@@ -715,7 +792,7 @@
                     <i class="fa-solid fa-chevron-down text-xs text-[#111111] faq-icon transition-transform duration-200 shrink-0" aria-hidden="true"></i>
                 </button>
                 <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-[#525252] leading-relaxed border-t-2 border-[#111111] pt-4 bg-[#FFFFFF]">
-                    Setelah formulir dikirim, sistem menerbitkan Kode Pendaftaran unik. Pengurus SSB memeriksa dan memvalidasi dokumen KK dalam waktu maksimal 1x24 jam kerja. Setelah disetujui, admin menghubungi nomor WhatsApp orang tua untuk menyampaikan Nomor Induk Siswa (NIS) dan jadwal latihan perdana.
+                    Setelah formulir dikirim, sistem menerbitkan Kode Pendaftaran unik. Pengurus SSB memeriksa kelengkapan data, foto KK, dan bukti transfer dalam 1x24 jam kerja. Jika ada foto yang buram atau salah ketik data, Anda dapat memperbaikinya lewat halaman Cek Status / Revisi Pendaftaran. Setelah disetujui, admin mengirimkan Nomor Induk Siswa (NIS) dan jadwal latihan perdana via WhatsApp.
                 </div>
             </div>
 
@@ -769,19 +846,23 @@
 
 <!-- LANDING PAGE UX SCRIPTS (Auto-KU Calculator, Live KK Preview, Step Tracker, Submit State, FAQ) -->
 <script>
-    // 1. Auto-KU Calculator on Birth Date change
+    // 1. Auto-KU Calculator & SPP Nominal on Birth Date change
     (function() {
         const categories = @json($kuJson);
         const birthInput = document.getElementById('birth_date');
         const helperBox = document.getElementById('auto-ku-helper');
         const helperText = document.getElementById('auto-ku-text');
         const helperBadge = document.getElementById('auto-ku-badge');
+        const sppFeeEl = document.getElementById('reg-spp-fee');
 
         if (!birthInput || !helperBox) return;
+
+        const formatRupiah = (amount) => 'Rp ' + Number(amount).toLocaleString('id-ID');
 
         const updateKuHelper = () => {
             if (!birthInput.value) {
                 helperBox.classList.add('hidden');
+                if (sppFeeEl) sppFeeEl.textContent = 'Rp 150.000 - Rp 200.000';
                 return;
             }
             const parts = birthInput.value.split('-');
@@ -791,11 +872,13 @@
             const match = categories.find(c => yr >= c.min_year && yr <= c.max_year);
             helperBox.classList.remove('hidden');
             if (match) {
-                helperText.textContent = 'Perkiraan Kelompok Umur (Kelahiran ' + yr + '): ' + match.name;
+                helperText.textContent = 'Kelompok Umur (Kelahiran ' + yr + '): ' + match.name + ' — SPP ' + formatRupiah(match.monthly_fee) + '/bln';
                 helperBadge.textContent = match.code;
+                if (sppFeeEl) sppFeeEl.textContent = formatRupiah(match.monthly_fee) + ' (' + match.code + ')';
             } else {
                 helperText.textContent = 'Tahun kelahiran ' + yr + ' terdeteksi. Pengurus SSB akan mengonfirmasi kategori usia yang sesuai.';
                 helperBadge.textContent = 'Kelahiran ' + yr;
+                if (sppFeeEl) sppFeeEl.textContent = 'Rp 150.000 - Rp 200.000';
             }
         };
 
@@ -804,71 +887,77 @@
         if (birthInput.value) updateKuHelper();
     })();
 
-    // 3. Live KK Document Preview & Size Check (> 2MB auto-compression note)
+    // 3. Shared Live Image Preview & Size Check (KK & Bukti Transfer)
     (function() {
-        const fileInput = document.getElementById('kk_document');
-        const previewCard = document.getElementById('kk-preview-card');
-        const previewImg = document.getElementById('kk-preview-img');
-        const fileNameEl = document.getElementById('kk-file-name');
-        const fileMetaEl = document.getElementById('kk-file-meta');
-        const fileStatusEl = document.getElementById('kk-file-status');
-        const clearBtn = document.getElementById('kk-clear-btn');
+        const setupImagePreview = (prefix) => {
+            const inputId = prefix === 'kk' ? 'kk_document' : 'payment_proof';
+            const fileInput = document.getElementById(inputId);
+            const previewCard = document.getElementById(prefix + '-preview-card');
+            const previewImg = document.getElementById(prefix + '-preview-img');
+            const fileNameEl = document.getElementById(prefix + '-file-name');
+            const fileMetaEl = document.getElementById(prefix + '-file-meta');
+            const fileStatusEl = document.getElementById(prefix + '-file-status');
+            const clearBtn = document.getElementById(prefix + '-clear-btn');
 
-        if (!fileInput || !previewCard) return;
+            if (!fileInput || !previewCard) return;
 
-        let currentObjUrl = null;
+            let currentObjUrl = null;
 
-        const resetPreview = () => {
-            if (currentObjUrl) {
-                URL.revokeObjectURL(currentObjUrl);
-                currentObjUrl = null;
+            const resetPreview = () => {
+                if (currentObjUrl) {
+                    URL.revokeObjectURL(currentObjUrl);
+                    currentObjUrl = null;
+                }
+                fileInput.value = '';
+                previewImg.src = '';
+                previewCard.classList.add('hidden');
+            };
+
+            fileInput.addEventListener('change', function() {
+                const file = this.files && this.files[0];
+                if (!file) {
+                    resetPreview();
+                    return;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    fileNameEl.textContent = file.name;
+                    fileMetaEl.textContent = 'Tipe tidak didukung';
+                    fileStatusEl.textContent = 'Pilih file gambar JPG, PNG, atau WEBP';
+                    fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#FEE2E2] text-[#991B1B] border border-[#111111]';
+                    previewImg.src = '';
+                    previewCard.classList.remove('hidden');
+                    return;
+                }
+
+                if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
+                currentObjUrl = URL.createObjectURL(file);
+                previewImg.src = currentObjUrl;
+                fileNameEl.textContent = file.name;
+
+                const sizeBytes = file.size;
+                const sizeMb = sizeBytes / (1024 * 1024);
+                const sizeLabel = sizeMb >= 1 ? sizeMb.toFixed(2) + ' MB' : Math.max(1, Math.round(sizeBytes / 1024)) + ' KB';
+                fileMetaEl.textContent = 'Ukuran berkas: ' + sizeLabel;
+
+                if (sizeMb > 2) {
+                    fileStatusEl.textContent = 'Di atas 2 MB: otomatis dikompresi saat dikirim';
+                    fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#FFD700] text-[#111111] border border-[#111111]';
+                } else {
+                    fileStatusEl.textContent = 'Berkas siap diunggah';
+                    fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#DCFCE7] text-[#14532D] border border-[#111111]';
+                }
+
+                previewCard.classList.remove('hidden');
+            });
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', resetPreview);
             }
-            fileInput.value = '';
-            previewImg.src = '';
-            previewCard.classList.add('hidden');
         };
 
-        fileInput.addEventListener('change', function() {
-            const file = this.files && this.files[0];
-            if (!file) {
-                resetPreview();
-                return;
-            }
-
-            if (!file.type.startsWith('image/')) {
-                fileNameEl.textContent = file.name;
-                fileMetaEl.textContent = 'Tipe tidak didukung';
-                fileStatusEl.textContent = 'Pilih file gambar JPG, PNG, atau WEBP';
-                fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#FEE2E2] text-[#991B1B] border border-[#111111]';
-                previewImg.src = '';
-                previewCard.classList.remove('hidden');
-                return;
-            }
-
-            if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
-            currentObjUrl = URL.createObjectURL(file);
-            previewImg.src = currentObjUrl;
-            fileNameEl.textContent = file.name;
-
-            const sizeBytes = file.size;
-            const sizeMb = sizeBytes / (1024 * 1024);
-            const sizeLabel = sizeMb >= 1 ? sizeMb.toFixed(2) + ' MB' : Math.max(1, Math.round(sizeBytes / 1024)) + ' KB';
-            fileMetaEl.textContent = 'Ukuran berkas: ' + sizeLabel;
-
-            if (sizeMb > 2) {
-                fileStatusEl.textContent = 'Di atas 2 MB: otomatis dikompresi saat dikirim';
-                fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#FFD700] text-[#111111] border border-[#111111]';
-            } else {
-                fileStatusEl.textContent = 'Dokumen siap diunggah';
-                fileStatusEl.className = 'inline-block px-2.5 py-0.5 text-[11px] font-bold bg-[#DCFCE7] text-[#14532D] border border-[#111111]';
-            }
-
-            previewCard.classList.remove('hidden');
-        });
-
-        if (clearBtn) {
-            clearBtn.addEventListener('click', resetPreview);
-        }
+        setupImagePreview('kk');
+        setupImagePreview('payment-proof');
     })();
 
     // 4. Interactive 3-Part Step Indicator Highlight + Safe Submit Loading State

@@ -13,6 +13,7 @@ use App\Notifications\NewRegistrationNotification;
 use App\Services\ImageCompressionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 
 class HomeController extends Controller
 {
@@ -59,6 +60,7 @@ class HomeController extends Controller
             'address' => 'nullable|string',
             'health_notes' => 'nullable|string',
             'kk_document' => 'required|file|image|mimes:jpeg,jpg,png,webp|max:10240',
+            'payment_proof' => 'required|file|image|mimes:jpeg,jpg,png,webp|max:10240',
             'terms_agreement' => 'accepted',
         ], [
             'height_cm.integer' => 'Tinggi badan harus berupa angka.',
@@ -71,27 +73,33 @@ class HomeController extends Controller
             'kk_document.image' => 'File dokumen KK harus berupa gambar.',
             'kk_document.mimes' => 'Format file dokumen KK harus JPG, JPEG, PNG, atau WEBP.',
             'kk_document.max' => 'Ukuran file dokumen KK maksimal 10 MB.',
+            'payment_proof.required' => 'Bukti transfer pembayaran SPP bulan pertama wajib diunggah.',
+            'payment_proof.image' => 'File bukti transfer harus berupa gambar.',
+            'payment_proof.mimes' => 'Format bukti transfer harus JPG, JPEG, PNG, atau WEBP.',
+            'payment_proof.max' => 'Ukuran file bukti transfer maksimal 10 MB.',
             'terms_agreement.accepted' => 'Anda wajib menyetujui Syarat & Ketentuan serta Kebijakan Privasi Dokumen KK.',
         ]);
 
-        $kkPath = null;
-        if ($request->hasFile('kk_document')) {
-            $kkPath = $compressionService->processAndStore(
-                $request->file('kk_document'),
-                'documents/kk'
-            );
-        }
+        $kkPath = $compressionService->processAndStore(
+            $request->file('kk_document'),
+            'documents/kk'
+        );
+
+        $paymentProofPath = $compressionService->processAndStore(
+            $request->file('payment_proof'),
+            'documents/payment_proofs'
+        );
 
         $birthYear = date('Y', strtotime($validated['birth_date']));
         $regCode = 'REG-MJ-' . date('Ym') . rand(100, 999);
 
-        unset($validated['terms_agreement']);
-        unset($validated['kk_document']);
+        unset($validated['terms_agreement'], $validated['kk_document'], $validated['payment_proof']);
 
         $registration = Registration::create(array_merge($validated, [
             'registration_code' => $regCode,
             'birth_year' => $birthYear,
             'kk_document' => $kkPath,
+            'payment_proof' => $paymentProofPath,
             'status' => 'pending',
         ]));
 
@@ -100,7 +108,91 @@ class HomeController extends Controller
             Notification::send($admins, new NewRegistrationNotification($registration));
         }
 
-        return redirect()->to(url('/#pendaftaran'))->with('success', "Pendaftaran berhasil dikirim! Kode pendaftaran Anda: {$regCode}. Pengurus SSB akan menghubungi Anda via WhatsApp.");
+        return redirect()->to(url('/#pendaftaran'))
+            ->with('success', "Pendaftaran dikirim! Kode pendaftaran Anda: {$regCode}. Simpan kode ini untuk memantau status atau melakukan revisi berkas.")
+            ->with('registration_code', $regCode);
+    }
+
+    public function checkRegistrationStatus(Request $request)
+    {
+        $code = strtoupper(trim((string) $request->query('code', '')));
+        $registration = null;
+        if ($code !== '') {
+            $registration = Registration::where('registration_code', $code)->first();
+        }
+        $ageCategories = AgeCategory::all();
+
+        return view('public.registration_status', compact('code', 'registration', 'ageCategories'));
+    }
+
+    public function submitRegistrationRevision(Request $request, string $registrationCode, ImageCompressionService $compressionService)
+    {
+        $registration = Registration::where('registration_code', $registrationCode)->firstOrFail();
+
+        if ($registration->status !== 'revision') {
+            return redirect()
+                ->route('public.registration.status', ['code' => $registration->registration_code])
+                ->with('error', 'Pendaftaran ini tidak sedang berada dalam status perlu revisi.');
+        }
+
+        $validated = $request->validate([
+            'full_name' => 'required|string|max:255',
+            'birth_place' => 'required|string|max:255',
+            'birth_date' => 'required|date',
+            'position_preference' => 'required|string',
+            'jersey_size' => 'nullable|string|in:S,M,L,XL,XXL',
+            'height_cm' => 'nullable|integer|min:30|max:250',
+            'weight_kg' => 'nullable|integer|min:10|max:200',
+            'parent_name' => 'required|string|max:255',
+            'parent_phone' => 'required|string|max:20',
+            'school_name' => 'nullable|string|max:255',
+            'address' => 'nullable|string',
+            'health_notes' => 'nullable|string',
+            'kk_document' => 'nullable|file|image|mimes:jpeg,jpg,png,webp|max:10240',
+            'payment_proof' => 'nullable|file|image|mimes:jpeg,jpg,png,webp|max:10240',
+        ]);
+
+        $kkPath = $registration->kk_document;
+        if ($request->hasFile('kk_document')) {
+            if ($kkPath && Storage::disk('public')->exists($kkPath)) {
+                Storage::disk('public')->delete($kkPath);
+            }
+            $kkPath = $compressionService->processAndStore(
+                $request->file('kk_document'),
+                'documents/kk'
+            );
+        }
+
+        $paymentProofPath = $registration->payment_proof;
+        if ($request->hasFile('payment_proof')) {
+            if ($paymentProofPath && Storage::disk('public')->exists($paymentProofPath)) {
+                Storage::disk('public')->delete($paymentProofPath);
+            }
+            $paymentProofPath = $compressionService->processAndStore(
+                $request->file('payment_proof'),
+                'documents/payment_proofs'
+            );
+        }
+
+        $birthYear = date('Y', strtotime($validated['birth_date']));
+        unset($validated['kk_document'], $validated['payment_proof']);
+
+        $registration->update(array_merge($validated, [
+            'birth_year' => $birthYear,
+            'kk_document' => $kkPath,
+            'payment_proof' => $paymentProofPath,
+            'status' => 'pending',
+            'revision_notes' => null,
+        ]));
+
+        $admins = User::where('role', 'admin')->get();
+        if ($admins->isNotEmpty()) {
+            Notification::send($admins, new NewRegistrationNotification($registration));
+        }
+
+        return redirect()
+            ->route('public.registration.status', ['code' => $registration->registration_code])
+            ->with('success', 'Perbaikan data & berkas berhasil dikirim! Pengurus SSB akan meninjau ulang pendaftaran Anda.');
     }
 
     public function parentPortal(Request $request)

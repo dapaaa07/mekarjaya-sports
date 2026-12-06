@@ -17,22 +17,30 @@ class Registration extends Model
         return $this->birth_date ? $this->birth_date->age : (now()->year - $this->birth_year);
     }
 
-    public function getAgeCategoryBadgeAttribute(): string
+    public function getAgeCategoryAttribute(): ?AgeCategory
     {
-        $category = AgeCategory::where('min_birth_year', '<=', $this->birth_year)
+        return AgeCategory::where('min_birth_year', '<=', $this->birth_year)
             ->where('max_birth_year', '>=', $this->birth_year)
             ->first();
+    }
+
+    public function getAgeCategoryBadgeAttribute(): string
+    {
+        $category = $this->age_category;
 
         if ($category) {
             return "{$category->category_name} ({$category->code})";
         }
 
         $age = $this->age;
-        if ($age <= 10) return 'U-10';
-        if ($age <= 12) return 'U-12';
-        if ($age <= 14) return 'U-14';
-        if ($age <= 16) return 'U-16';
-        return 'U-18';
+        if ($age <= 4) return 'KU-4';
+        if ($age <= 6) return 'KU-6';
+        if ($age <= 8) return 'KU-8';
+        if ($age <= 10) return 'KU-10';
+        if ($age <= 12) return 'KU-12';
+        if ($age <= 14) return 'KU-14';
+        if ($age <= 16) return 'KU-16';
+        return 'KU-17';
     }
 
     public function getCleanParentPhoneAttribute(): string

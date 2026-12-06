@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Registration;
 use App\Models\Player;
 use App\Models\Evaluation;
+use App\Models\SppPayment;
 use App\Models\User;
 use App\Notifications\RegistrationStatusUpdatedNotification;
 use Illuminate\Http\Request;
@@ -24,6 +25,8 @@ class RegistrationController extends Controller
         $waPayload = null;
         if ($registration->status === 'approved') {
             $waPayload = RegistrationStatusUpdatedNotification::buildWaPayload($registration, 'approved', $matchedPlayer);
+        } elseif ($registration->status === 'revision') {
+            $waPayload = RegistrationStatusUpdatedNotification::buildWaPayload($registration, 'revision');
         } elseif ($registration->status === 'rejected') {
             $waPayload = RegistrationStatusUpdatedNotification::buildWaPayload($registration, 'rejected');
         }
@@ -70,7 +73,24 @@ class RegistrationController extends Controller
             'coach_notes' => 'Pendaftaran online disetujui. Pemain resmi bergabung.',
         ]);
 
-        $registration->update(['status' => 'approved']);
+        if ($registration->payment_proof) {
+            SppPayment::create([
+                'player_id' => $player->id,
+                'periode_tahun' => (int) now()->year,
+                'periode_bulan' => (int) now()->month,
+                'jumlah' => $player->default_monthly_fee,
+                'tanggal_bayar' => now()->toDateString(),
+                'metode' => 'qris',
+                'keterangan' => 'Pembayaran SPP bulan pertama via pendaftaran online (' . $registration->registration_code . ')',
+            ]);
+            $player->syncCurrentSppStatus();
+        }
+
+        $registration->update([
+            'status' => 'approved',
+            'revision_notes' => null,
+            'rejection_notes' => null,
+        ]);
 
         $admins = User::where('role', 'admin')->get();
         if ($admins->isNotEmpty()) {
@@ -87,6 +107,39 @@ class RegistrationController extends Controller
             ]));
     }
 
+    public function requestRevision(Request $request, Registration $registration)
+    {
+        if ($registration->status === 'approved') {
+            return back()->with('info', 'Pendaftaran yang sudah disetujui tidak dapat direvisi.');
+        }
+
+        $validated = $request->validate([
+            'revision_notes' => 'required|string|max:500',
+        ], [
+            'revision_notes.required' => 'Catatan revisi wajib diisi agar orang tua mengetahui bagian yang perlu diperbaiki.',
+        ]);
+
+        $registration->update([
+            'status' => 'revision',
+            'revision_notes' => $validated['revision_notes'],
+            'rejection_notes' => null,
+        ]);
+
+        $admins = User::where('role', 'admin')->get();
+        if ($admins->isNotEmpty()) {
+            Notification::send($admins, new RegistrationStatusUpdatedNotification($registration, 'revision'));
+        }
+
+        $waPayload = RegistrationStatusUpdatedNotification::buildWaPayload($registration, 'revision');
+
+        return back()
+            ->with('success', "Permintaan revisi untuk {$registration->full_name} telah disimpan.")
+            ->with('wa_notify', array_merge($waPayload, [
+                'title' => "Pesan Permintaan Revisi WhatsApp ({$registration->parent_name})",
+                'status' => 'revision',
+            ]));
+    }
+
     public function reject(Request $request, Registration $registration)
     {
         $validated = $request->validate([
@@ -96,6 +149,7 @@ class RegistrationController extends Controller
         $registration->update([
             'status' => 'rejected',
             'rejection_notes' => $validated['rejection_notes'] ?? null,
+            'revision_notes' => null,
         ]);
 
         $admins = User::where('role', 'admin')->get();
