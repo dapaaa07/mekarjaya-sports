@@ -139,24 +139,41 @@
             </div>
         </div>
 
-        <!-- REKAP PENDAPATAN SPP PER BULAN (6 BULAN TERAKHIR) -->
+        <!-- REKAP PENDAPATAN SPP PER BULAN -->
         <div class="editorial-card p-6 border-t-[6px] border-t-[#166534] space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#111111] pb-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-[#111111] pb-3">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2">
                         <i class="fa-solid fa-money-bill-trend-up text-[#166534]" aria-hidden="true"></i>
-                        Rekap Pendapatan SPP Per Bulan
+                        Rekap Pendapatan SPP
                     </h3>
-                    <p class="text-xs text-[#525252]">Akumulasi pemasukan iuran SPP siswa dalam 6 bulan terakhir.</p>
+                    <p class="text-xs text-[#525252]">{{ $sppPeriodDescription }}</p>
                 </div>
-                <span class="font-mono text-xs font-bold bg-[#111111] text-[#FFD700] px-3 py-1 border border-[#111111] self-start sm:self-center">
-                    Total 6 Bulan: Rp {{ number_format($monthlySppIncomeHistory->sum('total_income'), 0, ',', '.') }}
-                </span>
+                <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
+                    <form method="GET" action="{{ route('admin.dashboard') }}" class="flex items-center">
+                        <select name="spp_period" aria-label="Filter periode rekap SPP" onchange="this.form.submit()"
+                                class="border-2 border-[#111111] bg-white px-3 py-1 text-xs font-mono font-bold text-[#111111] focus:outline-none focus:bg-[#FFFACD] cursor-pointer">
+                            <option value="6m" @selected($sppPeriod === '6m')>6 Bulan Terakhir</option>
+                            <option value="12m" @selected($sppPeriod === '12m')>12 Bulan Terakhir</option>
+                            @foreach($sppAvailableYears as $yr)
+                                <option value="year_{{ $yr }}" @selected($sppPeriod === 'year_' . $yr)>Tahun {{ $yr }} (Jan–Des)</option>
+                            @endforeach
+                            <option value="all_years" @selected($sppPeriod === 'all_years')>Semua Tahun</option>
+                        </select>
+                    </form>
+                    <span class="font-mono text-xs font-bold bg-[#111111] text-[#FFD700] px-3 py-1 border-2 border-[#111111]">
+                        Total {{ $sppPeriodLabel }}: Rp {{ number_format($monthlySppIncomeHistory->sum('total_income'), 0, ',', '.') }}
+                    </span>
+                </div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 @foreach($monthlySppIncomeHistory as $item)
-                    @php $isCurrent = $item->month === (int) now()->month && $item->year === (int) now()->year; @endphp
+                    @php
+                        $isCurrent = $item->month !== null
+                            ? ($item->month === (int) now()->month && $item->year === (int) now()->year)
+                            : ($item->year === (int) now()->year);
+                    @endphp
                     <div class="border-2 border-[#111111] p-3.5 {{ $isCurrent ? 'bg-[#FFFACD]' : 'bg-[#F4F4F4]' }} flex flex-col justify-between gap-2">
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[11px] font-mono font-bold text-[#111111] uppercase">{{ $item->label }}</span>

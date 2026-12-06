@@ -46,7 +46,7 @@ class AdminController extends Controller
         return redirect()->route('login');
     }
 
-    public function dashboard()
+    public function dashboard(Request $request)
     {
         $totalPlayers = Player::where('status', 'aktif')->count();
         $pendingRegistrations = Registration::where('status', 'pending')->count();
@@ -94,19 +94,63 @@ class AdminController extends Controller
             ->get()
             ->keyBy(fn ($row) => $row->periode_tahun . '-' . $row->periode_bulan);
 
+        $sppAvailableYears = $monthlyTotals->pluck('periode_tahun')
+            ->map(fn ($y) => (int) $y)
+            ->push($currentYear)
+            ->unique()
+            ->sortDesc()
+            ->values();
+
+        $sppPeriod = (string) $request->query('spp_period', '6m');
         $monthlySppIncomeHistory = collect();
-        for ($i = 5; $i >= 0; $i--) {
-            $dt = now()->startOfMonth()->subMonths($i);
-            $key = $dt->year . '-' . $dt->month;
-            $row = $monthlyTotals->get($key);
-            $monthName = SppPayment::MONTHS_ID[$dt->month] ?? (string) $dt->month;
-            $monthlySppIncomeHistory->push((object) [
-                'month' => $dt->month,
-                'year' => $dt->year,
-                'label' => "{$monthName} {$dt->year}",
-                'total_income' => $row ? (int) $row->total_income : 0,
-                'tx_count' => $row ? (int) $row->tx_count : 0,
-            ]);
+
+        if ($sppPeriod === 'all_years') {
+            $sppPeriodLabel = 'Semua Tahun';
+            $sppPeriodDescription = 'Rekap total pemasukan iuran SPP siswa per tahun sepanjang riwayat.';
+            $yearlyGroups = $monthlyTotals->groupBy(fn ($row) => (int) $row->periode_tahun);
+            foreach ($sppAvailableYears->sort()->values() as $yr) {
+                $rows = $yearlyGroups->get($yr, collect());
+                $monthlySppIncomeHistory->push((object) [
+                    'month' => null,
+                    'year' => $yr,
+                    'label' => "Tahun {$yr}",
+                    'total_income' => (int) $rows->sum('total_income'),
+                    'tx_count' => (int) $rows->sum('tx_count'),
+                ]);
+            }
+        } elseif (preg_match('/^year_(\d{4})$/', $sppPeriod, $matches)) {
+            $selectedYear = (int) $matches[1];
+            $sppPeriodLabel = "Tahun {$selectedYear}";
+            $sppPeriodDescription = "Rekap pemasukan iuran SPP siswa sepanjang tahun {$selectedYear} (Januari–Desember).";
+            for ($m = 1; $m <= 12; $m++) {
+                $row = $monthlyTotals->get("{$selectedYear}-{$m}");
+                $monthName = SppPayment::MONTHS_ID[$m] ?? (string) $m;
+                $monthlySppIncomeHistory->push((object) [
+                    'month' => $m,
+                    'year' => $selectedYear,
+                    'label' => "{$monthName} {$selectedYear}",
+                    'total_income' => $row ? (int) $row->total_income : 0,
+                    'tx_count' => $row ? (int) $row->tx_count : 0,
+                ]);
+            }
+        } else {
+            $monthsBack = $sppPeriod === '12m' ? 12 : 6;
+            $sppPeriod = $monthsBack === 12 ? '12m' : '6m';
+            $sppPeriodLabel = "{$monthsBack} Bulan Terakhir";
+            $sppPeriodDescription = "Akumulasi pemasukan iuran SPP siswa dalam {$monthsBack} bulan terakhir.";
+            for ($i = $monthsBack - 1; $i >= 0; $i--) {
+                $dt = now()->startOfMonth()->subMonths($i);
+                $key = $dt->year . '-' . $dt->month;
+                $row = $monthlyTotals->get($key);
+                $monthName = SppPayment::MONTHS_ID[$dt->month] ?? (string) $dt->month;
+                $monthlySppIncomeHistory->push((object) [
+                    'month' => $dt->month,
+                    'year' => $dt->year,
+                    'label' => "{$monthName} {$dt->year}",
+                    'total_income' => $row ? (int) $row->total_income : 0,
+                    'tx_count' => $row ? (int) $row->tx_count : 0,
+                ]);
+            }
         }
 
         // Distribution by Birth Year (Core Pain Point Visualizer!)
@@ -128,6 +172,10 @@ class AdminController extends Controller
             'sppMenunggak',
             'sppIncomeThisMonth',
             'monthlySppIncomeHistory',
+            'sppAvailableYears',
+            'sppPeriod',
+            'sppPeriodLabel',
+            'sppPeriodDescription',
             'playersByYear',
             'recentRegs'
         ));
