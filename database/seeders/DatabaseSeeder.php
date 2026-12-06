@@ -159,7 +159,7 @@ class DatabaseSeeder extends Seeder
                 'role_title' => 'Staff Coach',
                 'license' => 'Lisensi Wasit C3 Diploma PSSI',
                 'experience_years' => 4,
-                'photo' => null,
+                'photo' => 'images/coaches/coach_4.jpg',
                 'phone' => null,
             ],
             [
@@ -167,7 +167,7 @@ class DatabaseSeeder extends Seeder
                 'role_title' => 'Analytical Team',
                 'license' => 'Video & Performance Analysis',
                 'experience_years' => 4,
-                'photo' => null,
+                'photo' => 'images/coaches/coach_5.jpg',
                 'phone' => null,
             ],
         ];
