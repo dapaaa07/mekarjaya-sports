@@ -52,13 +52,21 @@
                 </div>
 
                 <!-- Primary & Secondary CTAs -->
-                <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                    <a href="{{ route('parent.portal') }}" class="btn-primary text-sm">
-                        <i class="fa-solid fa-id-card text-xs" aria-hidden="true"></i> Cek Data Siswa di Portal Ortu
-                    </a>
-                    <a href="#pendaftaran" class="btn-secondary text-sm">
-                        Form Pendaftaran Siswa
-                    </a>
+                <div class="pt-1 space-y-3">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="{{ route('parent.portal') }}" class="btn-primary text-sm">
+                            <i class="fa-solid fa-id-card text-xs" aria-hidden="true"></i> Cek Data Siswa di Portal Ortu
+                        </a>
+                        <a href="#pendaftaran" class="btn-secondary text-sm">
+                            Form Pendaftaran Siswa
+                        </a>
+                    </div>
+                    <div>
+                        <a href="#mini-soccer" class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#111111] hover:text-[#C83600] underline underline-offset-4 transition-colors">
+                            <i class="fa-solid fa-futbol text-[#C83600]" aria-hidden="true"></i>
+                            <span>Ingin sewa lapangan? Cek jadwal kosong &amp; tarif Mini Soccer &rarr;</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -211,27 +219,33 @@
 
 <!-- SECTION 3: MEKAR JAYA MINI SOCCER (Charcoal Dark Canvas with Primary Mondrian Headers) -->
 <section id="mini-soccer" class="relative py-14 sm:py-16 lg:py-20 bg-[#111111] text-[#FFFFFF] border-b-2 border-[#111111] dark-surface">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b-2 border-[#333333] mb-10 reveal-on-scroll">
-            <div class="lg:col-span-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b-2 border-[#333333] reveal-on-scroll">
+            <div class="lg:col-span-7">
                 <span class="text-xs font-mono font-bold text-[#FFD700] uppercase tracking-wider block">Fasilitas Mini Soccer</span>
                 <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mt-1">
                     Sewa Lapangan Mekar Jaya Mini Soccer
                 </h2>
                 <p class="text-[#D4D4D4] mt-2 text-sm sm:text-base max-w-[72ch] leading-relaxed">
-                    Lapangan rumput sintetis berstandar di Jl. Arief Rahman Hakim No.18, Cigadung, Subang. Operasional setiap hari pukul 06.00 - 00.00 WIB.
+                    Lapangan rumput sintetis seluas <strong class="text-white">2.100 m&sup2;</strong> berstandar <strong class="text-white">Dtex 10.000</strong> di Jl. Arief Rahman Hakim No.18, Cigadung, Subang. Buka setiap hari pukul 06.00 - 00.00 WIB.
                 </p>
             </div>
-            <div class="lg:col-span-4 bg-[#FFD700] text-[#111111] border-2 border-[#FFFFFF] p-4 font-mono text-xs space-y-1">
-                <span class="font-bold uppercase tracking-wider block">Reservasi Resmi (WA)</span>
-                <span class="text-base font-bold block">0851-3346-3626</span>
-                <span class="block text-[#111111]">Konfirmasi slot jadwal langsung dengan pengelola lapangan.</span>
+            <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+                <a href="https://docs.google.com/spreadsheets/d/1p2xO22A9bMoliMenX5JK3Vyh8ujR-D0sg2WB0KfyXV8/htmlview#gid=0"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-yellow text-xs sm:text-sm py-3 px-5 border-2 border-[#FFFFFF]">
+                    <i class="fa-solid fa-table-list text-sm" aria-hidden="true"></i> Cek Jadwal Kosong (Google Sheet)
+                </a>
+                <a href="#mini-soccer-booking"
+                   class="btn-primary text-xs sm:text-sm py-3 px-5 border-2 border-[#FFFFFF]">
+                    <i class="fa-solid fa-calculator text-sm" aria-hidden="true"></i> Hitung &amp; Booking Cepat
+                </a>
             </div>
         </div>
 
-        <!-- Mini Soccer Field Documentation Showcase -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 reveal-on-scroll">
+        <!-- Mini Soccer Field Documentation Showcase + Real Specs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-on-scroll">
             <div class="lg:col-span-8 border-2 border-[#FFFFFF] bg-[#1A1A1A] overflow-hidden destijl-hover-card-dark">
                 <img src="{{ asset('images/mini-soccer-field.jpg') }}"
                      alt="Dokumentasi Lapangan Mekar Jaya Mini Soccer Subang"
@@ -240,67 +254,214 @@
             <div class="lg:col-span-4 border-2 border-[#FFFFFF] bg-[#1A1A1A] flex flex-col justify-between destijl-hover-card-dark">
                 <div>
                     <div class="bg-[#FF4500] text-[#000000] border-b-2 border-[#FFFFFF] px-5 py-2.5 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
-                        <span>DOKUMENTASI LAPANGAN</span>
-                        <span>SUBANG</span>
+                        <span>SPESIFIKASI LAPANGAN</span>
+                        <span>2.100 M&sup2;</span>
                     </div>
                     <div class="p-5 sm:p-6 space-y-3 text-xs sm:text-sm text-[#D4D4D4]">
                         <h3 class="font-bold text-white text-lg leading-snug">Mekar Jaya Mini Soccer</h3>
                         <p class="leading-relaxed">
-                            Lapangan rumput sintetis berpagar jaring pengaman penuh dengan lampu sorot LED untuk sesi main pagi hingga malam hari.
+                            Lapangan berpagar jaring pengaman penuh dengan rumput sintetis padat untuk kenyamanan dan keamanan bermain pagi hingga malam.
                         </p>
-                        <ul class="space-y-2 pt-2 border-t border-[#333333] text-xs">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Penerangan Lampu LED Malam</li>
+                        <ul class="space-y-2.5 pt-2 border-t border-[#333333] text-xs">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-ruler-combined text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Total Area <strong class="text-white">2.100 Meter Persegi</strong></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Rumput Sintetis <strong class="text-white">Tipe Dtex 10.000</strong></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Penerangan Lampu Sorot LED Malam</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Buka Setiap Hari 06.00 - 00.00 WIB</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-[#FFD700] w-4 text-center" aria-hidden="true"></i> Jl. Arief Rahman Hakim No.18, Cigadung</li>
                         </ul>
                     </div>
                 </div>
-                <div class="px-5 py-3.5 bg-[#111111] border-t-2 border-[#FFFFFF] text-[11px] font-mono font-bold text-[#FFD700] uppercase tracking-wider">
-                    #MINSOCITUKEREN
+                <div class="px-5 py-3.5 bg-[#111111] border-t-2 border-[#FFFFFF] flex items-center justify-between text-[11px] font-mono font-bold text-[#FFD700] uppercase tracking-wider">
+                    <span>#MINSOCITUKEREN</span>
+                    <span>WA: 0851-3346-3626</span>
                 </div>
             </div>
         </div>
 
-        <!-- 2-Column Ledger Grid (Avoids cramped 4-narrow/3-col repetition) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            @foreach($miniSoccerRates as $rate)
-                @php
-                    $barBg = match($loop->index % 3) {
-                        0 => 'bg-[#FF4500] text-[#000000]',
-                        1 => 'bg-[#FF8C00] text-[#111111]',
-                        default => 'bg-[#FFD700] text-[#111111]',
-                    };
-                @endphp
-                <div class="bg-[#1A1A1A] border-2 border-[#FFFFFF] flex flex-col justify-between destijl-hover-card-dark reveal-on-scroll stagger-{{ ($loop->index % 3) + 1 }}">
-                    <div>
-                        <div class="{{ $barBg }} border-b-2 border-[#FFFFFF] px-5 py-2.5 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
-                            <span>{{ $rate->day_type }}</span>
-                            <span>SLOT {{ $loop->iteration }}</span>
-                        </div>
-
-                        <div class="p-6 space-y-4">
-                            <h3 class="font-bold text-white text-lg">{{ $rate->time_slot }}</h3>
-                            <div>
-                                <span class="text-3xl sm:text-4xl font-bold text-[#FFD700] font-mono">
-                                    Rp {{ number_format($rate->price_per_hour, 0, ',', '.') }}
-                                </span>
-                                <span class="text-sm text-[#D4D4D4] ml-1">/ Jam</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-[#D4D4D4] leading-relaxed border-t border-[#333333] pt-4">
-                                <i class="fa-solid fa-check text-[#FFD700] mr-1.5" aria-hidden="true"></i> {{ $rate->facilities }}
-                            </p>
-                        </div>
+        <!-- Price Matrix + Membership Promo Card (7 / 5 Asymmetric Split) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Price Matrix (7 cols) -->
+            <div class="lg:col-span-7 border-2 border-[#FFFFFF] bg-[#1A1A1A] flex flex-col justify-between reveal-on-scroll">
+                <div>
+                    <div class="bg-[#FFD700] text-[#111111] border-b-2 border-[#FFFFFF] px-5 py-3 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
+                        <span>PRICE LIST SEWA LAPANGAN</span>
+                        <span>*HARGA PER JAM</span>
                     </div>
 
-                    <div class="p-6 pt-0">
-                        <a href="https://wa.me/6285133463626?text=Halo%20Mekar%20Jaya%20Mini%20Soccer,%20saya%20ingin%20booking%20lapangan%20slot%20{{ urlencode($rate->time_slot) }}"
-                           target="_blank"
-                           class="w-full btn-yellow text-sm">
-                            <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Booking Lapangan
-                        </a>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b-2 border-[#333333] bg-[#111111] font-mono text-[11px] uppercase text-[#FFD700]">
+                                    <th class="p-4">Hari</th>
+                                    <th class="p-4">06.00 - 16.00 WIB</th>
+                                    <th class="p-4">16.00 - 00.00 WIB</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#333333]">
+                                @php
+                                    $groupedRates = $miniSoccerRates->groupBy('day_type');
+                                @endphp
+                                @foreach($groupedRates as $dayType => $slots)
+                                    @php
+                                        $daySlot = $slots->first(fn($s) => str_contains($s->time_slot, '06.00'));
+                                        $nightSlot = $slots->first(fn($s) => str_contains($s->time_slot, '16.00'));
+                                    @endphp
+                                    <tr class="hover:bg-[#242424] transition-colors">
+                                        <td class="p-4 font-bold text-white uppercase">{{ $dayType }}</td>
+                                        <td class="p-4 font-mono font-bold text-[#FFD700] text-base">
+                                            {{ $daySlot ? 'Rp ' . number_format($daySlot->price_per_hour, 0, ',', '.') : '-' }}
+                                        </td>
+                                        <td class="p-4 font-mono font-bold text-[#FF8C00] text-base">
+                                            {{ $nightSlot ? 'Rp ' . number_format($nightSlot->price_per_hour, 0, ',', '.') : '-' }}
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            @endforeach
+
+                <div class="p-5 bg-[#111111] border-t-2 border-[#FFFFFF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="text-xs text-[#D4D4D4]">
+                        Cek slot jam yang masih kosong secara langsung sebelum mengirim booking.
+                    </span>
+                    <a href="https://docs.google.com/spreadsheets/d/1p2xO22A9bMoliMenX5JK3Vyh8ujR-D0sg2WB0KfyXV8/htmlview#gid=0"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-secondary text-xs py-2 px-4 shrink-0">
+                        <i class="fa-solid fa-up-right-from-square text-xs" aria-hidden="true"></i> Buka Jadwal Google Sheet
+                    </a>
+                </div>
+            </div>
+
+            <!-- Membership Promo Card (5 cols) -->
+            <div class="lg:col-span-5 border-2 border-[#FFFFFF] bg-[#1A1A1A] flex flex-col justify-between destijl-hover-card-dark reveal-on-scroll stagger-1">
+                <div>
+                    <div class="bg-[#FF4500] text-[#000000] border-b-2 border-[#FFFFFF] px-5 py-3 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
+                        <span>PAKET MEMBERSHIP</span>
+                        <span class="bg-[#FFD700] text-[#111111] px-2 py-0.5 border border-[#111111]">DISKON 200K</span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <div>
+                            <span class="text-3xl sm:text-4xl font-bold font-mono text-[#FFD700] block">Hemat Rp 200.000</span>
+                            <p class="text-xs sm:text-sm text-[#D4D4D4] mt-1">
+                                Khusus tim atau komunitas yang ingin main rutin setiap minggu dengan jadwal tetap.
+                            </p>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-white border-t border-[#333333] pt-4">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
+                                <span><strong>Pilih Jadwal (Tetap)</strong> sesuai slot mingguan pilihan tim</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
+                                <span><strong>Bermain 4 Kali</strong> dalam sebulan (seminggu sekali)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
+                                <span><strong>Pembayaran di awal 100%</strong> untuk mengunci slot tetap</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
+                                <span><strong>FREE Air Mineral 200ml (2 dus)</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-5 pt-0">
+                    <a href="https://wa.me/6285133463626?text={{ rawurlencode('Halo Pengelola Mekar Jaya Mini Soccer, saya tertarik daftar paket MEMBERSHIP (Diskon 200K, 4x main/bulan, Free 2 dus air mineral). Mohon info slot jadwal tetap yang tersedia.') }}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full btn-yellow text-sm">
+                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Daftar Membership via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Quick Booking Calculator + DP 50% QRIS Info -->
+        <div id="mini-soccer-booking" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal-on-scroll">
+            <!-- Quick Calculator (7 cols) -->
+            <div class="lg:col-span-7 border-2 border-[#FFFFFF] bg-[#1A1A1A] p-5 sm:p-6 space-y-5">
+                <div class="border-b border-[#333333] pb-4">
+                    <span class="text-xs font-mono font-bold text-[#FFD700] uppercase tracking-wider block">Booking Cepat via WhatsApp</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Hitung Tarif &amp; Pesan Slot Main</h3>
+                    <p class="text-xs text-[#D4D4D4] mt-1">
+                        Pilih tanggal, jam mulai, dan durasi main untuk melihat estimasi tarif dan minimal DP 50%.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="ms-date" class="block text-[11px] font-mono font-bold text-[#FFD700] uppercase tracking-wider mb-1.5">Tanggal Main</label>
+                        <input type="date" id="ms-date" value="{{ date('Y-m-d') }}" min="{{ date('Y-m-d') }}"
+                               class="w-full p-2.5 border-2 border-[#FFFFFF] bg-[#111111] text-white font-mono text-xs font-bold">
+                    </div>
+                    <div>
+                        <label for="ms-start-hour" class="block text-[11px] font-mono font-bold text-[#FFD700] uppercase tracking-wider mb-1.5">Jam Mulai</label>
+                        <select id="ms-start-hour" class="w-full p-2.5 border-2 border-[#FFFFFF] bg-[#111111] text-white font-mono text-xs font-bold">
+                            @for($h = 6; $h <= 23; $h++)
+                                <option value="{{ $h }}" {{ $h === 19 ? 'selected' : '' }}>{{ str_pad($h, 2, '0', STR_PAD_LEFT) }}.00 WIB</option>
+                            @endfor
+                        </select>
+                    </div>
+                    <div>
+                        <label for="ms-duration" class="block text-[11px] font-mono font-bold text-[#FFD700] uppercase tracking-wider mb-1.5">Durasi Main</label>
+                        <select id="ms-duration" class="w-full p-2.5 border-2 border-[#FFFFFF] bg-[#111111] text-white font-mono text-xs font-bold">
+                            <option value="1">1 Jam</option>
+                            <option value="2" selected>2 Jam</option>
+                            <option value="3">3 Jam</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#111111] border-2 border-[#FFFFFF] p-4 font-mono">
+                    <div>
+                        <span class="text-[10px] text-[#D4D4D4] uppercase block">Kategori Hari</span>
+                        <span id="ms-calc-day" class="text-sm font-bold text-white mt-0.5 block">-</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-[#D4D4D4] uppercase block">Estimasi Total</span>
+                        <span id="ms-calc-total" class="text-lg font-bold text-[#FFD700] mt-0.5 block">-</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-[#D4D4D4] uppercase block">Minimal DP (50%)</span>
+                        <span id="ms-calc-dp" class="text-lg font-bold text-[#FF8C00] mt-0.5 block">-</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a id="ms-wa-booking-btn" href="https://wa.me/6285133463626" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 btn-primary text-sm py-3.5 px-5 border-2 border-[#FFFFFF]">
+                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                        <span>Booking Slot Ini via WhatsApp</span>
+                    </a>
+                    <a href="https://docs.google.com/spreadsheets/d/1p2xO22A9bMoliMenX5JK3Vyh8ujR-D0sg2WB0KfyXV8/htmlview#gid=0"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-secondary text-xs py-3.5 px-4 shrink-0">
+                        <i class="fa-solid fa-calendar-check text-xs" aria-hidden="true"></i> Cek Sheet Jadwal
+                    </a>
+                </div>
+            </div>
+
+            <!-- QRIS & DP 50% Info (5 cols) -->
+            <div class="lg:col-span-5 border-2 border-[#FFFFFF] bg-[#1A1A1A] p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <div class="flex flex-col sm:flex-row lg:flex-row items-center gap-4">
+                    <img src="{{ asset('images/qris-mekarjaya.jpg') }}" alt="QRIS Mini Soccer MJ Subang" class="w-32 shrink-0 border-2 border-[#FFFFFF] bg-white">
+                    <div class="space-y-2 text-xs">
+                        <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] font-mono font-bold uppercase">Pembayaran QRIS</span>
+                        <h4 class="font-bold text-white text-sm">DP Minimal 50% untuk Kunci Jadwal</h4>
+                        <p class="text-[#D4D4D4] leading-relaxed">
+                            Setelah memastikan slot kosong di Google Sheet &amp; mengonfirmasi via WhatsApp, lakukan transfer <strong class="text-white">DP minimal 50%</strong> ke QRIS <strong class="text-[#FFD700]">MINI SOCCER MJ SUBANG</strong> (NMID: ID1024355164350).
+                        </p>
+                    </div>
+                </div>
+                <div class="border-t border-[#333333] pt-3 text-[11px] font-mono text-[#D4D4D4] flex items-center justify-between gap-2">
+                    <span>Sisa pelunasan dapat dibayar sebelum main.</span>
+                    <span class="text-[#FFD700] font-bold">0851-3346-3626</span>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -1123,6 +1284,66 @@
         });
 
         elements.forEach(el => observer.observe(el));
+    })();
+
+    // 8. Mini Soccer Quick Booking Calculator & Dynamic WhatsApp Link
+    (function() {
+        const dateEl = document.getElementById('ms-date');
+        const startEl = document.getElementById('ms-start-hour');
+        const durEl = document.getElementById('ms-duration');
+        const dayOut = document.getElementById('ms-calc-day');
+        const totalOut = document.getElementById('ms-calc-total');
+        const dpOut = document.getElementById('ms-calc-dp');
+        const waBtn = document.getElementById('ms-wa-booking-btn');
+
+        if (!dateEl || !startEl || !durEl || !waBtn) return;
+
+        const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const formatRp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+
+        const getHourlyRate = (dow, hour) => {
+            const isNight = hour >= 16;
+            if (dow === 5) return isNight ? 500000 : 350000;
+            if (dow === 0 || dow === 6) return isNight ? 500000 : 400000;
+            return isNight ? 450000 : 350000;
+        };
+
+        const getDayCategory = (dow) => {
+            if (dow === 5) return 'Jumat';
+            if (dow === 0 || dow === 6) return 'Sabtu - Minggu';
+            return 'Senin - Kamis';
+        };
+
+        const updateCalc = () => {
+            const val = dateEl.value;
+            if (!val) return;
+            const [y, m, d] = val.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const dow = dt.getDay();
+            const startHour = parseInt(startEl.value, 10);
+            const duration = parseInt(durEl.value, 10);
+
+            let total = 0;
+            for (let i = 0; i < duration; i++) {
+                total += getHourlyRate(dow, (startHour + i) % 24);
+            }
+            const dp = Math.round(total * 0.5);
+            const endHour = startHour + duration;
+            const pad = (h) => String(h % 24).padStart(2, '0') + '.00';
+            const dateLabel = `${dayNames[dow]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+
+            if (dayOut) dayOut.textContent = getDayCategory(dow);
+            if (totalOut) totalOut.textContent = formatRp(total);
+            if (dpOut) dpOut.textContent = formatRp(dp);
+
+            const msg = `Halo Pengelola Mekar Jaya Mini Soccer, saya ingin booking lapangan:\n- Tanggal: ${dateLabel}\n- Jam: ${pad(startHour)} - ${pad(endHour)} WIB (${duration} Jam)\n- Estimasi Total: ${formatRp(total)}\n- Minimal DP 50%: ${formatRp(dp)}\n\nApakah slot ini tersedia?`;
+            waBtn.href = 'https://wa.me/6285133463626?text=' + encodeURIComponent(msg);
+        };
+
+        dateEl.addEventListener('change', updateCalc);
+        startEl.addEventListener('change', updateCalc);
+        durEl.addEventListener('change', updateCalc);
+        updateCalc();
     })();
 </script>
 
