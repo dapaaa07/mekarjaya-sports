@@ -26,48 +26,52 @@ Antarmuka aplikasi menerapkan gaya desain **De Stijl Abstrato** dengan struktur 
 ## Tampilan Antarmuka (Terbaru)
 
 ### 1. Landing Page Publik & Portal Akademi
-![Public Landing Page](docs/screenshots/public-landing.png)
-*Halaman utama publik dengan navigasi, informasi pendaftaran siswa baru, jadwal latihan terdekat, statistik akademi, dan tautan Portal Orang Tua.*
+![Public Landing Page](docs/images/public-landing.png)
+*Halaman utama publik dengan navigasi, informasi pendaftaran siswa baru (auto-deteksi KU & nominal SPP), jadwal latihan terdekat, statistik akademi, dan tautan Portal Orang Tua.*
 
-### 2. Kartu Siswa Digital & QR Code (Portal Orang Tua)
-![Kartu Siswa Digital](docs/screenshots/digital-student-card.png)
+### 2. Mini Soccer Showcase, Kalkulator Tarif & QRIS DP
+![Mini Soccer Booking dan QRIS](docs/images/mini-soccer-booking.png)
+*Kalkulator estimasi tarif sewa lapangan Mini Soccer per tanggal, jam, dan durasi bermain, lengkap dengan tautan cek jadwal Google Sheet, info QRIS DP minimal Rp 50.000, serta tombol booking WhatsApp.*
+
+### 3. Kartu Siswa Digital & QR Code (Portal Orang Tua)
+![Kartu Siswa Digital](docs/images/digital-student-card.png)
 *Kartu identitas siswa digital dilengkapi QR Code SVG siap cetak menuju Portal Orang Tua beserta status SPP bulan berjalan.*
 
-### 3. Admin Dashboard & Lonceng Notifikasi
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
-*Ringkasan total siswa aktif, verifikasi pendaftar baru, presensi harian, status SPP bulanan dinamis, grafik sebaran tahun lahir, dan tombol notifikasi sistem.*
+### 4. Admin Dashboard, Rekap Pendapatan SPP & Lonceng Notifikasi
+![Admin Dashboard](docs/images/admin-dashboard.png)
+*Ringkasan total siswa aktif, verifikasi pendaftar baru, presensi harian, pendapatan & status SPP bulan berjalan, rekap pendapatan SPP dengan filter periode fleksibel (6 bulan, 12 bulan, per tahun, semua tahun), grafik sebaran tahun lahir, serta sidebar yang dapat dilipat.*
 
-### 4. Kelola Jadwal Latihan & 1-Click Presensi
-![Kelola Jadwal Latihan](docs/screenshots/schedule-management.png)
+### 5. Kelola Jadwal Latihan & 1-Click Presensi
+![Kelola Jadwal Latihan](docs/images/schedule-management.png)
 *Daftar jadwal latihan per Kelompok Umur dengan tombol cepat Presensi yang memperbarui status sesi menjadi selesai setelah disimpan.*
 
-### 5. Grafik Progres Evaluasi & Riwayat SPP Bulanan
-![Evaluasi dan SPP Pemain](docs/screenshots/player-spp-evaluation.png)
+### 6. Grafik Progres Evaluasi & Riwayat SPP Bulanan
+![Evaluasi dan SPP Pemain](docs/images/player-spp-evaluation.png)
 *Line Chart perkembangan 6 aspek performa antar periode, riwayat catatan pelatih, serta pencatatan & buku besar SPP bulanan per siswa.*
 
-### 6. Match Center & Skuad Pertandingan (Inti + Cadangan)
-![Match Center dan Lineup](docs/screenshots/match-center-lineup.png)
+### 7. Match Center & Skuad Pertandingan (Inti + Cadangan)
+![Match Center dan Lineup](docs/images/match-center-lineup.png)
 *Catatan hasil pertandingan beserta formasi taktik (`4-3-3`, `4-4-2`, `3-5-2`, `4-2-3-1`, `5-3-2`), 11 pemain inti (Starting XI), dan daftar pemain cadangan.*
 
 ---
 
 ## Fitur Utama (Sesuai Implementasi Kode)
 
-### 1. Portal Publik & Orang Tua (`/`, `/portal-ortu`)
-* **Landing Page Akademi & Roster Publik**: Pencarian dan filter pemain aktif berdasarkan Kelompok Umur (`U-10`, `U-12`, `U-14`, `U-16`, `U-18`), tahun lahir, dan nama/NIS.
-* **Pendaftaran Siswa Baru Online (`POST /register-siswa`)**: Formulir mandiri dengan unggah dokumen Kartu Keluarga (KK) terkompresi otomatis (`ImageCompressionService`), persetujuan Syarat & Ketentuan, FAQ privasi berkas KK, serta notifikasi otomatis ke admin.
+### 1. Portal Publik & Orang Tua (`/`, `/portal-ortu`, `/cek-pendaftaran`)
+* **Landing Page Akademi & Roster Publik**: Pencarian dan filter pemain aktif berdasarkan Kelompok Umur (`KU-8` s.d. `KU-17`), tahun lahir, dan nama/NIS.
+* **Pendaftaran Siswa Baru Online (`POST /register-siswa`) & Cek Status (`/cek-pendaftaran`)**: Formulir mandiri dengan deteksi otomatis Kelompok Umur & perhitungan nominal SPP bulan pertama sesuai KU, unggah foto Kartu Keluarga (KK) dan bukti transfer QRIS terkompresi otomatis (`ImageCompressionService`), persetujuan Syarat & Ketentuan, serta halaman cek status/revisi berkas mandiri.
 * **Portal Orang Tua (`/portal-ortu`)**: Pencarian kartu siswa digital dan status perkembangan anak menggunakan NIS atau nomor WhatsApp wali, lengkap dengan QR Code SVG siap cetak.
-* **Informasi Tarif Mini Soccer**: Penayangan daftar tarif lapangan weekday/weekend (`MiniSoccerRate`) dan tombol pesan langsung via WhatsApp (tanpa sistem booking kalender online maupun payment gateway).
+* **Mini Soccer Showcase, Kalkulator Tarif & QRIS DP**: Galeri dokumentasi lapangan, daftar tarif weekday/weekend (`MiniSoccerRate`), paket membership, kalkulator estimasi tarif bermain, tautan cek slot kosong via Google Sheet, info pembayaran QRIS dengan DP minimal Rp 50.000, serta tombol booking langsung via WhatsApp.
 * **Akses Login Terpadu (`/login`)**: Halaman login terpisah tanpa tombol admin yang menonjol di navigasi pengunjung publik.
 
 ### 2. Portal Pengurus & Pelatih (`/admin`)
 * **Kontrol Akses Berbasis Role (`admin` & `coach`)**:
-  * **Admin (`admin`)**: Akses penuh ke Dashboard, Data Pemain Per Tahun & Rapor, Verifikasi Pendaftaran Online, Riwayat Pembayaran SPP Bulanan, Inventaris Peralatan, Jadwal Latihan, Presensi, Evaluasi Pemain, Match Center, dan Notifikasi.
+  * **Admin (`admin`)**: Akses penuh ke Dashboard (termasuk rekap pendapatan SPP per bulan/tahun dengan filter fleksibel), Data Pemain & Rapor, Verifikasi Pendaftaran Online (termasuk alur revisi), Riwayat Pembayaran SPP Bulanan, Inventaris Peralatan, Jadwal Latihan, Presensi, Evaluasi Pemain, Match Center, dan Notifikasi.
   * **Pelatih (`coach`)**: Fokus pembinaan lapangan dengan akses ke Dashboard, Jadwal Latihan, Presensi Latihan, Evaluasi Pemain, Match Center, dan Notifikasi (rute sensitif seperti Data Pemain/SPP/Pendaftaran/Inventaris dibatasi `403 Forbidden`).
 * **Kartu Siswa Digital & Rapor Cetak dengan QR Code (`simple-qrcode`)**:
   * QR Code SVG terintegrasi langsung pada kartu detail pemain (`/admin/players/{id}`), Portal Orang Tua (`/portal-ortu`), dan Rapor Periodik (`/admin/players/{id}/print-rapor`) yang ikut tercetak pada tampilan `@media print`.
 * **Riwayat Pembayaran SPP Bulanan (`spp_payments`)**:
-  * Pencatatan pembayaran berperiode bulan dan tahun dengan nominal default berdasarkan tarif Kelompok Umur, metode (`tunai`/`transfer`), pencegahan duplikasi periode, penghapusan catatan, serta sinkronisasi otomatis status SPP bulan berjalan.
+  * Pencatatan pembayaran berperiode bulan dan tahun dengan nominal default berdasarkan tarif Kelompok Umur, metode (`tunai`/`transfer`), pencegahan duplikasi periode, penghapusan catatan, ringkasan pendapatan bulan berjalan, serta rekap lintas periode (`6m`, `12m`, per tahun `Jan–Des`, dan `Semua Tahun`).
 * **Riwayat Evaluasi Performa & Grafik Progres**:
   * Penyimpanan riwayat evaluasi bertanggal tanpa menimpa penilaian terdahulu, disertai **Radar Chart** profil kemampuan terkini dan **Line Chart** perkembangan 6 aspek teknik/taktik/disiplin dari waktu ke waktu (`Chart.js`).
 * **Match Center, Formasi & Skuad Lengkap (Inti + Cadangan)**:
