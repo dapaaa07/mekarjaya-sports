@@ -608,10 +608,10 @@
         <div class="max-w-3xl mb-10 reveal-on-scroll">
             <span class="text-xs font-mono font-bold text-[#C83600] uppercase tracking-wider block">Tim Profesional MJFA</span>
             <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mt-1">
-                Coaching Staff &amp; Struktur Organisasi
+                Coaching Staff Mekar Jaya Football Academy
             </h2>
             <p class="text-[#525252] mt-2 text-sm sm:text-base max-w-[72ch] leading-relaxed">
-                Jajaran pelatih berlisensi PSSI, tim analisis performa, serta manajemen Mekar Jaya Football Academy yang mendampingi tumbuh kembang pemain.
+                Jajaran pelatih berlisensi PSSI dan tim analisis performa yang mendampingi perkembangan teknik, kedisiplinan, dan sportivitas pemain di lapangan.
             </p>
         </div>
 
@@ -698,28 +698,6 @@
                     </div>
                 @endif
             @endforeach
-        </div>
-
-        <!-- Struktur Organisasi Manajemen Mekar Jaya -->
-        <div class="mt-10 border-2 border-[#111111] bg-[#F4F4F4] p-6 space-y-4 reveal-on-scroll">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#111111] pb-3">
-                <h3 class="font-bold text-[#111111] text-base sm:text-lg">Struktur Organisasi Mekar Jaya</h3>
-                <span class="font-mono text-xs font-bold bg-[#111111] text-[#FFD700] px-2.5 py-0.5 self-start sm:self-center">MANAJEMEN AKADEMI</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                @foreach([
-                    ['name' => 'Lita Triana Novianti, S.A.P.', 'role' => 'Founder Mekar Jaya'],
-                    ['name' => 'M. Virgi Haikal, S.E.', 'role' => 'Manager Mekar Jaya'],
-                    ['name' => 'Khusnul Khansa, S.A.P.', 'role' => 'Bendahara Umum'],
-                    ['name' => 'Noorul Hafiz, S.Ak.', 'role' => 'Sekretaris Umum'],
-                    ['name' => 'H. Subayu Fadilla Akbar', 'role' => 'Media & Marketing'],
-                ] as $org)
-                    <div class="bg-[#FFFFFF] border-2 border-[#111111] p-3.5 space-y-1">
-                        <span class="text-[10px] font-mono font-bold text-[#C83600] uppercase block">{{ $org['role'] }}</span>
-                        <span class="font-bold text-xs sm:text-sm text-[#111111] block leading-snug">{{ $org['name'] }}</span>
-                    </div>
-                @endforeach
-            </div>
         </div>
 
     </div>
