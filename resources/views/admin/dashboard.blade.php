@@ -95,33 +95,83 @@
         @php
             $sppTotal = max(1, $sppLunas + $sppMenunggak);
             $lunasPct = round(($sppLunas / $sppTotal) * 100);
+            $currentMonthLabel = \App\Models\SppPayment::MONTHS_ID[(int) now()->month] ?? now()->format('F');
         @endphp
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-            <div class="lg:col-span-7 p-5 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="lg:col-span-4 p-5 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#111111] bg-[#DCFCE7] flex flex-col justify-between gap-2">
+                <div>
+                    <span class="text-xs font-mono font-bold text-[#14532D] uppercase tracking-wider block">
+                        Pendapatan SPP ({{ $currentMonthLabel }} {{ now()->year }})
+                    </span>
+                    <span class="text-2xl sm:text-3xl font-bold font-mono text-[#111111] mt-1.5 block">
+                        Rp {{ number_format($sppIncomeThisMonth, 0, ',', '.') }}
+                    </span>
+                </div>
+                <span class="text-[11px] font-mono text-[#14532D] font-bold">
+                    Total pemasukan tercatat periode bulan berjalan
+                </span>
+            </div>
+            <div class="lg:col-span-5 p-5 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <span class="text-xs font-mono font-bold text-[#525252] uppercase tracking-wider block">Status SPP Bulanan</span>
-                    <div class="flex flex-wrap items-center gap-3 mt-1.5">
-                        <span class="badge-success text-sm font-mono">{{ $sppLunas }} Lunas</span>
-                        <span class="badge-danger text-sm font-mono">{{ $sppMenunggak }} Tunggak</span>
-                        <span class="text-xs text-[#525252]">Bulan Berjalan ({{ $lunasPct }}% Terbayar)</span>
+                    <div class="flex flex-wrap items-center gap-2.5 mt-1.5">
+                        <span class="badge-success text-xs font-mono">{{ $sppLunas }} Lunas</span>
+                        <span class="badge-danger text-xs font-mono">{{ $sppMenunggak }} Tunggak</span>
+                        <span class="text-xs text-[#525252]">({{ $lunasPct }}% Terbayar)</span>
                     </div>
                 </div>
-                <div class="w-full sm:w-44 shrink-0">
+                <div class="w-full sm:w-32 shrink-0">
                     <div class="w-full h-4 border-2 border-[#111111] bg-[#FEE2E2]">
                         <div class="h-full bg-[#166534] border-r border-[#111111]" style="width: {{ $lunasPct }}%"></div>
                     </div>
                 </div>
             </div>
-            <div class="lg:col-span-5 p-5 sm:p-6 bg-[#F4F4F4] flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs font-mono font-bold text-[#111111] uppercase">Aksi Cepat Hari Ini</span>
+            <div class="lg:col-span-3 p-5 sm:p-6 bg-[#F4F4F4] flex flex-col justify-center gap-2">
+                <span class="text-[11px] font-mono font-bold text-[#111111] uppercase">Aksi Cepat</span>
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('admin.schedules.index') }}" class="btn-blue text-xs py-2 px-3.5">
-                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Kelola Jadwal
+                    <a href="{{ route('admin.players.index', ['spp_status' => 'Belum Bayar']) }}" class="btn-primary text-xs py-2 px-3">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i> Cek Tunggakan
                     </a>
-                    <a href="{{ route('admin.schedules.create') }}" class="btn-secondary text-xs py-2 px-3.5">
-                        <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Jadwal Baru
+                    <a href="{{ route('admin.schedules.index') }}" class="btn-blue text-xs py-2 px-3">
+                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Jadwal
                     </a>
                 </div>
+            </div>
+        </div>
+
+        <!-- REKAP PENDAPATAN SPP PER BULAN (6 BULAN TERAKHIR) -->
+        <div class="editorial-card p-6 border-t-[6px] border-t-[#166534] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#111111] pb-3">
+                <div>
+                    <h3 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-money-bill-trend-up text-[#166534]" aria-hidden="true"></i>
+                        Rekap Pendapatan SPP Per Bulan
+                    </h3>
+                    <p class="text-xs text-[#525252]">Akumulasi pemasukan iuran SPP siswa dalam 6 bulan terakhir.</p>
+                </div>
+                <span class="font-mono text-xs font-bold bg-[#111111] text-[#FFD700] px-3 py-1 border border-[#111111] self-start sm:self-center">
+                    Total 6 Bulan: Rp {{ number_format($monthlySppIncomeHistory->sum('total_income'), 0, ',', '.') }}
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                @foreach($monthlySppIncomeHistory as $item)
+                    @php $isCurrent = $item->month === (int) now()->month && $item->year === (int) now()->year; @endphp
+                    <div class="border-2 border-[#111111] p-3.5 {{ $isCurrent ? 'bg-[#FFFACD]' : 'bg-[#F4F4F4]' }} flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-mono font-bold text-[#111111] uppercase">{{ $item->label }}</span>
+                            @if($isCurrent)
+                                <span class="px-1.5 py-0.5 bg-[#166534] text-white font-mono text-[9px] font-bold uppercase">Kini</span>
+                            @endif
+                        </div>
+                        <span class="text-sm sm:text-base font-bold font-mono text-[#111111]">
+                            Rp {{ number_format($item->total_income, 0, ',', '.') }}
+                        </span>
+                        <span class="text-[11px] font-mono text-[#525252]">
+                            {{ $item->tx_count }} transaksi
+                        </span>
+                    </div>
+                @endforeach
             </div>
         </div>
     @endif

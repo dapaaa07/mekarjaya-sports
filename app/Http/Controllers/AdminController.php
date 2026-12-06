@@ -6,6 +6,7 @@ use App\Models\Player;
 use App\Models\Registration;
 use App\Models\Attendance;
 use App\Models\AgeCategory;
+use App\Models\SppPayment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -79,6 +80,35 @@ class AdminController extends Controller
             ->whereRaw("{$sppSubquery} < {$feeSubquery}")
             ->count();
 
+        $sppIncomeThisMonth = (int) SppPayment::where('periode_bulan', $currentMonth)
+            ->where('periode_tahun', $currentYear)
+            ->sum('jumlah');
+
+        $monthlyTotals = SppPayment::select(
+            'periode_tahun',
+            'periode_bulan',
+            DB::raw('SUM(jumlah) as total_income'),
+            DB::raw('COUNT(*) as tx_count')
+        )
+            ->groupBy('periode_tahun', 'periode_bulan')
+            ->get()
+            ->keyBy(fn ($row) => $row->periode_tahun . '-' . $row->periode_bulan);
+
+        $monthlySppIncomeHistory = collect();
+        for ($i = 5; $i >= 0; $i--) {
+            $dt = now()->startOfMonth()->subMonths($i);
+            $key = $dt->year . '-' . $dt->month;
+            $row = $monthlyTotals->get($key);
+            $monthName = SppPayment::MONTHS_ID[$dt->month] ?? (string) $dt->month;
+            $monthlySppIncomeHistory->push((object) [
+                'month' => $dt->month,
+                'year' => $dt->year,
+                'label' => "{$monthName} {$dt->year}",
+                'total_income' => $row ? (int) $row->total_income : 0,
+                'tx_count' => $row ? (int) $row->tx_count : 0,
+            ]);
+        }
+
         // Distribution by Birth Year (Core Pain Point Visualizer!)
         $playersByYear = Player::select('birth_year', DB::raw('count(*) as total'))
             ->where('status', 'aktif')
@@ -96,6 +126,8 @@ class AdminController extends Controller
             'todayHadir',
             'sppLunas',
             'sppMenunggak',
+            'sppIncomeThisMonth',
+            'monthlySppIncomeHistory',
             'playersByYear',
             'recentRegs'
         ));
