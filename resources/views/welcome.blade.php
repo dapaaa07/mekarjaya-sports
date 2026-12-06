@@ -387,7 +387,7 @@
             </div>
         </div>
 
-        <!-- Interactive Quick Booking Calculator + DP 50% QRIS Info -->
+        <!-- Interactive Quick Booking Calculator + DP Minimal Rp 50.000 QRIS Info -->
         <div id="mini-soccer-booking" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal-on-scroll">
             <!-- Quick Calculator (7 cols) -->
             <div class="lg:col-span-7 border-2 border-[#FFFFFF] bg-[#1A1A1A] p-5 sm:p-6 space-y-5">
@@ -395,7 +395,7 @@
                     <span class="text-xs font-mono font-bold text-[#FFD700] uppercase tracking-wider block">Booking Cepat via WhatsApp</span>
                     <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Hitung Tarif &amp; Pesan Slot Main</h3>
                     <p class="text-xs text-[#D4D4D4] mt-1">
-                        Pilih tanggal, jam mulai, dan durasi main untuk melihat estimasi tarif dan minimal DP 50%.
+                        Pilih tanggal, jam mulai, dan durasi main untuk melihat estimasi tarif (DP minimal Rp 50.000).
                     </p>
                 </div>
 
@@ -433,8 +433,8 @@
                         <span id="ms-calc-total" class="text-lg font-bold text-[#FFD700] mt-0.5 block">-</span>
                     </div>
                     <div>
-                        <span class="text-[10px] text-[#D4D4D4] uppercase block">Minimal DP (50%)</span>
-                        <span id="ms-calc-dp" class="text-lg font-bold text-[#FF8C00] mt-0.5 block">-</span>
+                        <span class="text-[10px] text-[#D4D4D4] uppercase block">Minimal DP</span>
+                        <span id="ms-calc-dp" class="text-lg font-bold text-[#FF8C00] mt-0.5 block">Rp 50.000</span>
                     </div>
                 </div>
 
@@ -452,15 +452,15 @@
                 </div>
             </div>
 
-            <!-- QRIS & DP 50% Info (5 cols) -->
+            <!-- QRIS & DP Minimal Rp 50.000 Info (5 cols) -->
             <div class="lg:col-span-5 border-2 border-[#FFFFFF] bg-[#1A1A1A] p-5 sm:p-6 flex flex-col justify-between gap-4">
                 <div class="flex flex-col sm:flex-row lg:flex-row items-center gap-4">
                     <img src="{{ asset('images/qris-mekarjaya.jpg') }}" alt="QRIS Mini Soccer MJ Subang" class="w-32 shrink-0 border-2 border-[#FFFFFF] bg-white">
                     <div class="space-y-2 text-xs">
                         <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] font-mono font-bold uppercase">Pembayaran QRIS</span>
-                        <h4 class="font-bold text-white text-sm">DP Minimal 50% untuk Kunci Jadwal</h4>
+                        <h4 class="font-bold text-white text-sm">DP Minimal Rp 50.000 untuk Kunci Jadwal</h4>
                         <p class="text-[#D4D4D4] leading-relaxed">
-                            Setelah memastikan slot kosong di Google Sheet &amp; mengonfirmasi via WhatsApp, lakukan transfer <strong class="text-white">DP minimal 50%</strong> ke QRIS <strong class="text-[#FFD700]">MINI SOCCER MJ SUBANG</strong> (NMID: ID1024355164350).
+                            Setelah memastikan slot kosong di Google Sheet &amp; mengonfirmasi via WhatsApp, lakukan transfer <strong class="text-white">DP minimal Rp 50.000</strong> ke QRIS <strong class="text-[#FFD700]">MINI SOCCER MJ SUBANG</strong> (NMID: ID1024355164350).
                         </p>
                     </div>
                 </div>
@@ -1348,7 +1348,7 @@
             for (let i = 0; i < duration; i++) {
                 total += getHourlyRate(dow, (startHour + i) % 24);
             }
-            const dp = Math.round(total * 0.5);
+            const dp = 50000;
             const endHour = startHour + duration;
             const pad = (h) => String(h % 24).padStart(2, '0') + '.00';
             const dateLabel = `${dayNames[dow]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
@@ -1357,7 +1357,7 @@
             if (totalOut) totalOut.textContent = formatRp(total);
             if (dpOut) dpOut.textContent = formatRp(dp);
 
-            const msg = `Halo Pengelola Mekar Jaya Mini Soccer, saya ingin booking lapangan:\n- Tanggal: ${dateLabel}\n- Jam: ${pad(startHour)} - ${pad(endHour)} WIB (${duration} Jam)\n- Estimasi Total: ${formatRp(total)}\n- Minimal DP 50%: ${formatRp(dp)}\n\nApakah slot ini tersedia?`;
+            const msg = `Halo Pengelola Mekar Jaya Mini Soccer, saya ingin booking lapangan:\n- Tanggal: ${dateLabel}\n- Jam: ${pad(startHour)} - ${pad(endHour)} WIB (${duration} Jam)\n- Estimasi Total: ${formatRp(total)}\n- Minimal DP: ${formatRp(dp)}\n\nApakah slot ini tersedia?`;
             waBtn.href = 'https://wa.me/6285133463626?text=' + encodeURIComponent(msg);
         };
 
