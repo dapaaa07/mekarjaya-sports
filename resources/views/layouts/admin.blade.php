@@ -66,7 +66,7 @@
                 </div>
             </a>
             <button type="button" id="close-sidebar-btn" aria-label="Tutup menu sidebar"
-                    class="min-w-[44px] min-h-[44px] text-white hover:bg-[#FFD700] hover:text-[#111111] border border-[#525252] flex items-center justify-center cursor-pointer transition-colors">
+                    class="lg:hidden min-w-[44px] min-h-[44px] text-white hover:bg-[#FFD700] hover:text-[#111111] border border-[#525252] flex items-center justify-center cursor-pointer transition-colors">
                 <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
             </button>
         </div>
