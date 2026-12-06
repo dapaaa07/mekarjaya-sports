@@ -462,50 +462,50 @@
             <div class="lg:col-span-5 border-2 border-[#FFFFFF] bg-[#1A1A1A] flex flex-col justify-between destijl-hover-card-dark reveal-on-scroll stagger-1">
                 <div>
                     <div class="bg-[#FF4500] text-[#000000] border-b-2 border-[#FFFFFF] px-5 py-3 flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider">
-                        <span>PAKET MEMBERSHIP</span>
-                        <span class="bg-[#FFD700] text-[#111111] px-2 py-0.5 border border-[#111111]">DISKON 200K</span>
+                        <span>MEMBER MINI SOCCER</span>
+                        <span class="bg-[#FFD700] text-[#111111] px-2 py-0.5 border border-[#111111]">CASHBACK 200K</span>
                     </div>
 
                     <div class="p-5 sm:p-6 space-y-4">
                         <div>
-                            <span class="text-3xl sm:text-4xl font-bold font-mono text-[#FFD700] block">Hemat Rp 200.000</span>
+                            <span class="text-3xl sm:text-4xl font-bold font-mono text-[#FFD700] block">Cashback Rp 200.000</span>
                             <p class="text-xs sm:text-sm text-[#D4D4D4] mt-1">
-                                Khusus tim atau komunitas yang ingin main rutin setiap minggu dengan jadwal tetap.
+                                Pembayaran full di awal untuk <strong class="text-white">4 jam main</strong> &mdash; langsung resmi jadi Member Mekar Jaya Mini Soccer.
                             </p>
                         </div>
 
                         <ul class="space-y-2.5 text-xs sm:text-sm text-white border-t border-[#333333] pt-4">
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
-                                <span><strong>Pilih Jadwal (Tetap)</strong> sesuai slot mingguan pilihan tim</span>
+                                <span><strong>Setiap main dapat 1 dus air mineral (200ml)</strong></span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
-                                <span><strong>Bermain 4 Kali</strong> dalam sebulan (seminggu sekali)</span>
+                                <span><strong>Cashback Rp 200.000</strong> &amp; harga lebih hemat</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
-                                <span><strong>Pembayaran di awal 100%</strong> untuk mengunci slot tetap</span>
+                                <span><strong>Prioritas booking jadwal</strong> untuk tim Anda</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-square-check text-[#FFD700] mt-0.5 shrink-0" aria-hidden="true"></i>
-                                <span><strong>FREE Air Mineral 200ml (2 dus)</strong></span>
+                                <span><strong>Dapat slot turnamen antar member</strong></span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="p-5 pt-0">
-                    <a href="https://wa.me/6285133463626?text={{ rawurlencode('Halo Pengelola Mekar Jaya Mini Soccer, saya tertarik daftar paket MEMBERSHIP (Diskon 200K, 4x main/bulan, Free 2 dus air mineral). Mohon info slot jadwal tetap yang tersedia.') }}"
+                    <a href="https://wa.me/6285133463626?text={{ rawurlencode('Halo Pengelola Mekar Jaya Mini Soccer, saya tertarik daftar MEMBER (bayar full 4 jam main di awal, cashback Rp 200.000, free 1 dus air mineral setiap main & prioritas booking). Mohon info jadwal yang tersedia.') }}"
                        target="_blank" rel="noopener noreferrer"
                        class="w-full btn-yellow text-sm">
-                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Daftar Membership via WhatsApp
+                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Daftar Member via WhatsApp
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- Interactive Quick Booking Calculator + DP Minimal Rp 50.000 QRIS Info -->
+        <!-- Interactive Quick Booking Calculator + Tata Cara Booking & DP Rp 50.000/jam -->
         <div id="mini-soccer-booking" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal-on-scroll">
             <!-- Quick Calculator (7 cols) -->
             <div class="lg:col-span-7 border-2 border-[#FFFFFF] bg-[#1A1A1A] p-5 sm:p-6 space-y-5">
@@ -513,7 +513,7 @@
                     <span class="text-xs font-mono font-bold text-[#FFD700] uppercase tracking-wider block">Booking Cepat via WhatsApp</span>
                     <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Hitung Tarif &amp; Pesan Slot Main</h3>
                     <p class="text-xs text-[#D4D4D4] mt-1">
-                        Pilih tanggal, jam mulai, dan durasi main untuk melihat estimasi tarif (DP minimal Rp 50.000).
+                        Pilih tanggal, jam mulai, dan durasi main. DP minimal <strong class="text-white">Rp 50.000/jam</strong> (siapa cepat dia dapat).
                     </p>
                 </div>
 
@@ -551,8 +551,8 @@
                         <span id="ms-calc-total" class="text-lg font-bold text-[#FFD700] mt-0.5 block">-</span>
                     </div>
                     <div>
-                        <span class="text-[10px] text-[#D4D4D4] uppercase block">Minimal DP</span>
-                        <span id="ms-calc-dp" class="text-lg font-bold text-[#FF8C00] mt-0.5 block">Rp 50.000</span>
+                        <span class="text-[10px] text-[#D4D4D4] uppercase block">Minimal DP (50rb/jam)</span>
+                        <span id="ms-calc-dp" class="text-lg font-bold text-[#FF8C00] mt-0.5 block">Rp 100.000</span>
                     </div>
                 </div>
 
@@ -570,21 +570,29 @@
                 </div>
             </div>
 
-            <!-- QRIS & DP Minimal Rp 50.000 Info (5 cols) -->
+            <!-- QRIS & Tata Cara Booking Lapang (5 cols) -->
             <div class="lg:col-span-5 border-2 border-[#FFFFFF] bg-[#1A1A1A] p-5 sm:p-6 flex flex-col justify-between gap-4">
-                <div class="flex flex-col sm:flex-row lg:flex-row items-center gap-4">
-                    <img src="{{ asset('images/qris-mekarjaya.jpg') }}" alt="QRIS Mini Soccer MJ Subang" class="w-32 shrink-0 border-2 border-[#FFFFFF] bg-white">
+                <div class="flex flex-col sm:flex-row lg:flex-row items-start gap-4">
+                    <img src="{{ asset('images/qris-mekarjaya.jpg') }}" alt="QRIS Mini Soccer MJ Subang" class="w-28 shrink-0 border-2 border-[#FFFFFF] bg-white">
                     <div class="space-y-2 text-xs">
-                        <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] font-mono font-bold uppercase">Pembayaran QRIS</span>
-                        <h4 class="font-bold text-white text-sm">DP Minimal Rp 50.000 untuk Kunci Jadwal</h4>
-                        <p class="text-[#D4D4D4] leading-relaxed">
-                            Setelah memastikan slot kosong di Google Sheet &amp; mengonfirmasi via WhatsApp, lakukan transfer <strong class="text-white">DP minimal Rp 50.000</strong> ke QRIS <strong class="text-[#FFD700]">MINI SOCCER MJ SUBANG</strong> (NMID: ID1024355164350).
-                        </p>
+                        <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] font-mono font-bold uppercase">Tata Cara Booking</span>
+                        <h4 class="font-bold text-white text-sm">DP Minimal Rp 50.000/Jam via QRIS</h4>
+                        <ol class="space-y-1 text-[#D4D4D4] list-decimal list-inside leading-relaxed">
+                            <li>Cek jadwal kosong di link Google Sheet.</li>
+                            <li>Pilih jadwal &rarr; infokan ke admin via WhatsApp.</li>
+                            <li>Transfer <strong class="text-white">DP min. Rp 50.000/jam</strong> ke QRIS <strong class="text-[#FFD700]">MINI SOCCER MJ SUBANG</strong> (siapa cepat dia dapat).</li>
+                            <li>Jadwal fix setelah DP terkonfirmasi.</li>
+                        </ol>
                     </div>
                 </div>
-                <div class="border-t border-[#333333] pt-3 text-[11px] font-mono text-[#D4D4D4] flex items-center justify-between gap-2">
-                    <span>Sisa pelunasan dapat dibayar sebelum main.</span>
-                    <span class="text-[#FFD700] font-bold">0851-3346-3626</span>
+                <div class="border-t border-[#333333] pt-3 space-y-1.5 text-[11px] font-mono">
+                    <p class="text-[#FFD700] font-bold">
+                        <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i> Reschedule maksimal H-2. Lewat dari itu = cancel &amp; DP hangus.
+                    </p>
+                    <div class="text-[#D4D4D4] flex items-center justify-between gap-2">
+                        <span>NMID: ID1024355164350</span>
+                        <span class="text-white font-bold">0851-3346-3626</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1567,7 +1575,7 @@
             for (let i = 0; i < duration; i++) {
                 total += getHourlyRate(dow, (startHour + i) % 24);
             }
-            const dp = 50000;
+            const dp = 50000 * duration;
             const endHour = startHour + duration;
             const pad = (h) => String(h % 24).padStart(2, '0') + '.00';
             const dateLabel = `${dayNames[dow]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
@@ -1576,7 +1584,7 @@
             if (totalOut) totalOut.textContent = formatRp(total);
             if (dpOut) dpOut.textContent = formatRp(dp);
 
-            const msg = `Halo Pengelola Mekar Jaya Mini Soccer, saya ingin booking lapangan:\n- Tanggal: ${dateLabel}\n- Jam: ${pad(startHour)} - ${pad(endHour)} WIB (${duration} Jam)\n- Estimasi Total: ${formatRp(total)}\n- Minimal DP: ${formatRp(dp)}\n\nApakah slot ini tersedia?`;
+            const msg = `Halo Pengelola Mekar Jaya Mini Soccer, saya ingin booking lapangan:\n- Tanggal: ${dateLabel}\n- Jam: ${pad(startHour)} - ${pad(endHour)} WIB (${duration} Jam)\n- Estimasi Total: ${formatRp(total)}\n- Minimal DP (Rp 50.000/jam): ${formatRp(dp)}\n\nApakah slot ini tersedia?`;
             waBtn.href = 'https://wa.me/6285133463626?text=' + encodeURIComponent(msg);
         };
 
