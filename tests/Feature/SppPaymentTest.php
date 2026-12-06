@@ -44,22 +44,24 @@ class SppPaymentTest extends TestCase
         $this->assertEquals('Lunas', $player->fresh()->current_spp_status);
         $this->assertEquals('Lunas', $player->fresh()->spp_status);
 
-        // Duplicate same period when already fully paid should fail validation
-        $duplicate = $this->actingAs($admin)
+        // Recording a second session payment in the same month succeeds under pay-per-session
+        $second = $this->actingAs($admin)
             ->from("/admin/players/{$player->id}")
             ->post("/admin/players/{$player->id}/spp-payments", [
-                'periode_bulan' => $month,
-                'periode_tahun' => $year,
-                'jumlah' => 150000,
+                'session_date' => $now->toDateString(),
+                'jumlah' => 15000,
                 'tanggal_bayar' => $now->toDateString(),
                 'metode' => 'tunai',
             ]);
 
-        $duplicate->assertRedirect("/admin/players/{$player->id}");
-        $duplicate->assertSessionHasErrors('periode_bulan');
-        $this->assertEquals(1, SppPayment::where('player_id', $player->id)->count());
+        $second->assertRedirect(route('admin.players.show', $player->id) . '#spp-section');
+        $second->assertSessionHas('success');
+        $this->assertEquals(2, SppPayment::where('player_id', $player->id)->count());
 
-        // Deleting payment reverts status to Belum Bayar
+        // Deleting both payments reverts status to Belum Bayar
+        $secondPayment = SppPayment::where('player_id', $player->id)->where('id', '!=', $payment->id)->first();
+        $this->actingAs($admin)->delete("/admin/players/{$player->id}/spp-payments/{$secondPayment->id}")
+            ->assertRedirect(route('admin.players.show', $player->id) . '#spp-section');
         $this->actingAs($admin)->delete("/admin/players/{$player->id}/spp-payments/{$payment->id}")
             ->assertRedirect(route('admin.players.show', $player->id) . '#spp-section');
 
@@ -132,19 +134,19 @@ class SppPaymentTest extends TestCase
         $this->assertEquals('Lunas', $fresh2->spp_status);
         $this->assertEquals(2, SppPayment::where('player_id', $player->id)->count());
 
-        // 3. Attempting another payment for already lunas period should fail
+        // 3. Multiple per-session payments in the same month are allowed
         $resp3 = $this->actingAs($admin)
             ->from("/admin/players/{$player->id}")
             ->post("/admin/players/{$player->id}/spp-payments", [
-                'periode_bulan' => $month,
-                'periode_tahun' => $year,
-                'jumlah' => 50000,
+                'session_date' => $now->toDateString(),
+                'jumlah' => 15000,
                 'tanggal_bayar' => $now->toDateString(),
                 'metode' => 'tunai',
             ]);
 
-        $resp3->assertRedirect("/admin/players/{$player->id}");
-        $resp3->assertSessionHasErrors('periode_bulan');
+        $resp3->assertRedirect(route('admin.players.show', $player->id) . '#spp-section');
+        $resp3->assertSessionHas('success');
+        $this->assertEquals(3, SppPayment::where('player_id', $player->id)->count());
     }
 
     public function test_dashboard_and_index_filters_correctly_identify_lunas_and_belum_bayar(): void
@@ -256,23 +258,24 @@ class SppPaymentTest extends TestCase
         $this->assertEquals(3, $player->fresh()->spp_arrears_count);
         $this->assertEquals(400000, $player->fresh()->total_spp_arrears);
 
-        // Check Parent Portal response
+        // Check Parent Portal response shows per-session payment summary & history
         $portal = $this->get(route('parent.portal', ['nis' => $player->nis]));
         $portal->assertOk();
-        $portal->assertSee('Menunggak 3 Bulan');
-        $portal->assertSee('Rp 400.000');
+        $portal->assertSee('Bayar Per Pertemuan');
+        $portal->assertSee('2x Pertemuan');
+        $portal->assertSee('Rp 200.000');
         $portal->assertSee('parent-spp-section');
-        $portal->assertSee('Rekening Pembayaran Resmi SSB');
 
-        // Check Admin Players Index displays multi-month badge
+        // Check Admin Players Index displays per-session summary
         $adminIndex = $this->actingAs($admin)->get(route('admin.players.index'));
         $adminIndex->assertOk();
-        $adminIndex->assertSee('Menunggak 3 Bln');
+        $adminIndex->assertSee('2x Pertemuan');
+        $adminIndex->assertSee('Rp 200.000');
 
-        // Check Admin Player Show displays multi-month alert
+        // Check Admin Player Show displays per-session history
         $adminShow = $this->actingAs($admin)->get(route('admin.players.show', $player->id));
         $adminShow->assertOk();
-        $adminShow->assertSee('Pemain Menunggak 3 Bulan');
-        $adminShow->assertSee('Rp 400.000');
+        $adminShow->assertSee('Riwayat Pembayaran Pertemuan');
+        $adminShow->assertSee('Rp 200.000');
     }
 }

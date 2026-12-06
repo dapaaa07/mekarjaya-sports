@@ -160,7 +160,8 @@ class PlayerController extends Controller
             ->get();
         $evaluationTrend = $evaluations->reverse()->values();
         $attendances = $player->attendances()->orderBy('date', 'desc')->take(10)->get();
-        $sppPayments = $player->sppPayments()->get();
+        $sppPayments = $player->sppPayments()->with('trainingSchedule')->get();
+        $trainingSchedules = \App\Models\TrainingSchedule::orderBy('schedule_date', 'desc')->take(20)->get();
 
         return view('admin.players.show', compact(
             'player',
@@ -168,7 +169,8 @@ class PlayerController extends Controller
             'evaluations',
             'evaluationTrend',
             'attendances',
-            'sppPayments'
+            'sppPayments',
+            'trainingSchedules'
         ));
     }
 
@@ -261,35 +263,37 @@ class PlayerController extends Controller
     public function storeSppPayment(Request $request, Player $player)
     {
         $validated = $request->validate([
-            'periode_bulan' => 'required|integer|min:1|max:12',
-            'periode_tahun' => 'required|integer|min:2020|max:2099',
+            'training_schedule_id' => 'nullable|exists:training_schedules,id',
+            'session_date' => 'nullable|date',
+            'periode_bulan' => 'nullable|integer|min:1|max:12',
+            'periode_tahun' => 'nullable|integer|min:2020|max:2099',
             'jumlah' => 'required|integer|min:1000|max:10000000',
             'tanggal_bayar' => 'required|date',
-            'metode' => 'required|in:tunai,transfer',
+            'metode' => 'required|in:tunai,transfer,qris',
             'keterangan' => 'nullable|string|max:255',
         ], [
-            'periode_bulan.required' => 'Bulan periode SPP wajib dipilih.',
-            'periode_tahun.required' => 'Tahun periode SPP wajib diisi.',
-            'jumlah.required' => 'Nominal pembayaran SPP wajib diisi.',
+            'jumlah.required' => 'Nominal pembayaran iuran wajib diisi.',
             'jumlah.min' => 'Nominal pembayaran minimal Rp 1.000.',
             'tanggal_bayar.required' => 'Tanggal pembayaran wajib diisi.',
-            'metode.in' => 'Metode pembayaran harus Tunai atau Transfer.',
+            'metode.in' => 'Metode pembayaran harus Tunai, QRIS, atau Transfer.',
         ]);
 
-        $month = (int) $validated['periode_bulan'];
-        $year = (int) $validated['periode_tahun'];
-        $currentPaid = $player->getTotalSppPaidForMonth($month, $year);
-        $requiredFee = $player->default_monthly_fee;
-
-        if ($currentPaid >= $requiredFee) {
-            $monthName = SppPayment::MONTHS_ID[$month] ?? $month;
-            return back()->withInput()->withErrors([
-                'periode_bulan' => "Pembayaran SPP untuk periode {$monthName} {$year} sudah lunas (Total terbayar: Rp " . number_format($currentPaid, 0, ',', '.') . " dari kewajiban Rp " . number_format($requiredFee, 0, ',', '.') . ").",
-            ]);
+        $sessionDate = $validated['session_date'] ?? $validated['tanggal_bayar'];
+        if (!empty($validated['training_schedule_id']) && empty($validated['session_date'])) {
+            $sched = \App\Models\TrainingSchedule::find($validated['training_schedule_id']);
+            if ($sched) {
+                $sessionDate = $sched->schedule_date->toDateString();
+            }
         }
+
+        $parsedDate = \Carbon\Carbon::parse($sessionDate);
+        $month = (int) ($validated['periode_bulan'] ?? $parsedDate->month);
+        $year = (int) ($validated['periode_tahun'] ?? $parsedDate->year);
 
         $payment = SppPayment::create([
             'player_id' => $player->id,
+            'training_schedule_id' => $validated['training_schedule_id'] ?? null,
+            'session_date' => $sessionDate,
             'periode_bulan' => $month,
             'periode_tahun' => $year,
             'jumlah' => $validated['jumlah'],
@@ -300,18 +304,8 @@ class PlayerController extends Controller
 
         $player->syncCurrentSppStatus();
 
-        $newTotalPaid = $currentPaid + (int) $validated['jumlah'];
-        $monthName = SppPayment::MONTHS_ID[$month] ?? $month;
-
-        if ($newTotalPaid >= $requiredFee) {
-            $msg = "Pembayaran SPP {$player->full_name} periode {$monthName} {$year} ({$payment->formatted_jumlah}) berhasil dicatat. Status periode ini: LUNAS (Total terbayar Rp " . number_format($newTotalPaid, 0, ',', '.') . " dari kewajiban Rp " . number_format($requiredFee, 0, ',', '.') . ").";
-        } else {
-            $shortage = $requiredFee - $newTotalPaid;
-            $msg = "Pembayaran SPP {$player->full_name} periode {$monthName} {$year} ({$payment->formatted_jumlah}) berhasil dicatat. Status periode ini: BELUM LUNAS (Total terbayar Rp " . number_format($newTotalPaid, 0, ',', '.') . " dari kewajiban Rp " . number_format($requiredFee, 0, ',', '.') . " - Masih kurang Rp " . number_format($shortage, 0, ',', '.') . ").";
-        }
-
         return redirect()->to(route('admin.players.show', $player->id) . '#spp-section')
-            ->with('success', $msg);
+            ->with('success', "Pembayaran pertemuan {$player->full_name} tanggal " . $parsedDate->format('d M Y') . " ({$payment->formatted_jumlah}) berhasil dicatat.");
     }
 
     public function destroySppPayment(Player $player, SppPayment $sppPayment)
@@ -325,6 +319,6 @@ class PlayerController extends Controller
         $player->syncCurrentSppStatus();
 
         return redirect()->to(route('admin.players.show', $player->id) . '#spp-section')
-            ->with('success', "Catatan pembayaran SPP periode {$periodLabel} berhasil dihapus.");
+            ->with('success', "Catatan pembayaran pertemuan ({$periodLabel}) berhasil dihapus.");
     }
 }

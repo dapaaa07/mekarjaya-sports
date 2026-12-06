@@ -112,6 +112,9 @@
                             <th class="p-4">Tahun Lahir &amp; KU</th>
                             <th class="p-4">Posisi</th>
                             <th class="p-4 text-center">Status Kehadiran (Hadir / Izin / Sakit / Alpa)</th>
+                            @if(Auth::user()?->isAdmin())
+                                <th class="p-4">Bayar Pertemuan</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody class="divide-y-2 divide-[#111111] bg-white">
@@ -119,6 +122,7 @@
                             @php
                                 $att = $attendances->get($player->id);
                                 $currentStatus = $att ? $att->status : 'hadir';
+                                $sessionPayment = $sessionPayments->get($player->id);
                             @endphp
                             <tr class="hover:bg-[#F4F4F4] transition-colors">
                                 <td class="p-4 text-[#525252] font-mono font-bold text-center">{{ $index + 1 }}</td>
@@ -155,10 +159,36 @@
                                         </label>
                                     </div>
                                 </td>
+                                @if(Auth::user()?->isAdmin())
+                                    <td class="p-4">
+                                        @if($sessionPayment)
+                                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[#DCFCE7] text-[#14532D] border-2 border-[#166534] font-mono font-bold text-[11px]">
+                                                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                                <span>Sudah Bayar ({{ $sessionPayment->formatted_jumlah }})</span>
+                                            </div>
+                                        @else
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                <label class="inline-flex items-center gap-1.5 px-2 py-1.5 bg-[#FFFACD] border-2 border-[#111111] cursor-pointer">
+                                                    <input type="checkbox" name="paid_players[{{ $player->id }}]" value="1" class="w-4 h-4 accent-[#166534]">
+                                                    <span class="font-bold text-[#111111] text-[11px]">Bayar</span>
+                                                </label>
+                                                <input type="number" name="payment_amounts[{{ $player->id }}]" value="{{ $defaultSessionFee }}" min="1000" step="1000"
+                                                       aria-label="Nominal bayar {{ $player->full_name }}"
+                                                       class="w-24 px-2 py-1.5 border-2 border-[#111111] bg-white font-mono font-bold text-xs">
+                                                <select name="payment_methods[{{ $player->id }}]" aria-label="Metode bayar {{ $player->full_name }}"
+                                                        class="px-2 py-1.5 border-2 border-[#111111] bg-white font-mono text-[11px] font-bold">
+                                                    <option value="tunai">Tunai</option>
+                                                    <option value="qris">QRIS</option>
+                                                    <option value="transfer">Transfer</option>
+                                                </select>
+                                            </div>
+                                        @endif
+                                    </td>
+                                @endif
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="p-12 text-center text-[#525252]">
+                                <td colspan="{{ Auth::user()?->isAdmin() ? 6 : 5 }}" class="p-12 text-center text-[#525252]">
                                     Tidak ada pemain aktif untuk kriteria ini.
                                 </td>
                             </tr>

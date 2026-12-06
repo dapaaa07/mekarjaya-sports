@@ -94,12 +94,12 @@ class RegistrationWorkflowTest extends TestCase
         $player = Player::where('full_name', 'Faris Ardiansyah')->first();
         $this->assertNotNull($player);
         $this->assertEquals('aktif', $player->status);
-        $this->assertEquals('Lunas', $player->current_spp_status);
         $this->assertEquals(142, $player->height_cm);
         $this->assertEquals(36, $player->weight_kg);
         $this->assertNotNull($player->latestEvaluation);
         $this->assertDatabaseHas('spp_payments', [
             'player_id' => $player->id,
+            'jumlah' => \App\Models\SppPayment::DEFAULT_SESSION_FEE,
             'periode_tahun' => (int) now()->year,
             'periode_bulan' => (int) now()->month,
             'metode' => 'qris',

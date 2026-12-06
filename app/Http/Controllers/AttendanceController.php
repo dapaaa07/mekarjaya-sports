@@ -6,7 +6,10 @@ use App\Models\Player;
 use App\Models\Attendance;
 use App\Models\AgeCategory;
 use App\Models\TrainingSchedule;
+use App\Models\SppPayment;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AttendanceController extends Controller
 {
@@ -55,6 +58,12 @@ class AttendanceController extends Controller
 
         $attendances = $attQuery->get()->keyBy('player_id');
 
+        $sessionPayments = SppPayment::where(function ($q) use ($selectedSchedule, $date) {
+            $q->where('training_schedule_id', $selectedSchedule->id)
+              ->orWhereDate('session_date', $date);
+        })->get()->keyBy('player_id');
+        $defaultSessionFee = SppPayment::DEFAULT_SESSION_FEE;
+
         // Fetch schedules for selector / dropdown
         $todaySchedules = TrainingSchedule::whereDate('schedule_date', $date)->get();
 
@@ -69,6 +78,8 @@ class AttendanceController extends Controller
             'players', 
             'date', 
             'attendances', 
+            'sessionPayments',
+            'defaultSessionFee',
             'availableYears', 
             'ageCategories', 
             'selectedSchedule', 
@@ -96,6 +107,48 @@ class AttendanceController extends Controller
             );
         }
 
+        $paymentRecordedCount = 0;
+        if (Auth::user()?->isAdmin() && $request->has('paid_players')) {
+            $parsedDate = Carbon::parse($date);
+            $paidPlayers = (array) $request->input('paid_players', []);
+            foreach ($paidPlayers as $playerId => $checked) {
+                if (!$checked) {
+                    continue;
+                }
+                $alreadyPaid = SppPayment::where('player_id', $playerId)
+                    ->where(function ($q) use ($scheduleId, $date) {
+                        if ($scheduleId) {
+                            $q->where('training_schedule_id', $scheduleId)
+                              ->orWhereDate('session_date', $date);
+                        } else {
+                            $q->whereDate('session_date', $date);
+                        }
+                    })
+                    ->exists();
+                if ($alreadyPaid) {
+                    continue;
+                }
+                $amount = max(1000, (int) $request->input("payment_amounts.{$playerId}", SppPayment::DEFAULT_SESSION_FEE));
+                $method = $request->input("payment_methods.{$playerId}", 'tunai');
+                if (!in_array($method, ['tunai', 'qris', 'transfer'], true)) {
+                    $method = 'tunai';
+                }
+
+                SppPayment::create([
+                    'player_id' => $playerId,
+                    'training_schedule_id' => $scheduleId ?: null,
+                    'session_date' => $date,
+                    'periode_tahun' => (int) $parsedDate->year,
+                    'periode_bulan' => (int) $parsedDate->month,
+                    'jumlah' => $amount,
+                    'tanggal_bayar' => $date,
+                    'metode' => $method,
+                    'keterangan' => 'Iuran pertemuan via Presensi (' . $parsedDate->format('d M Y') . ')',
+                ]);
+                $paymentRecordedCount++;
+            }
+        }
+
         if ($scheduleId) {
             $sched = TrainingSchedule::find($scheduleId);
             if ($sched && $sched->status === 'scheduled') {
@@ -103,9 +156,11 @@ class AttendanceController extends Controller
             }
         }
 
+        $payInfo = $paymentRecordedCount > 0 ? " & {$paymentRecordedCount} pembayaran pertemuan dicatat" : '';
+
         return redirect()->route('admin.attendances.index', [
             'date' => $date,
             'schedule_id' => $scheduleId
-        ])->with('success', "Presensi sesi latihan tanggal " . date('d M Y', strtotime($date)) . " berhasil disimpan!");
+        ])->with('success', "Presensi sesi latihan tanggal " . date('d M Y', strtotime($date)) . "{$payInfo} berhasil disimpan!");
     }
 }

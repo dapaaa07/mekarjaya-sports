@@ -76,12 +76,13 @@ class RegistrationController extends Controller
         if ($registration->payment_proof) {
             SppPayment::create([
                 'player_id' => $player->id,
+                'session_date' => now()->toDateString(),
                 'periode_tahun' => (int) now()->year,
                 'periode_bulan' => (int) now()->month,
-                'jumlah' => $player->default_monthly_fee,
+                'jumlah' => SppPayment::DEFAULT_SESSION_FEE,
                 'tanggal_bayar' => now()->toDateString(),
                 'metode' => 'qris',
-                'keterangan' => 'Pembayaran SPP bulan pertama via pendaftaran online (' . $registration->registration_code . ')',
+                'keterangan' => 'Iuran pertemuan perdana via pendaftaran online (' . $registration->registration_code . ')',
             ]);
             $player->syncCurrentSppStatus();
         }

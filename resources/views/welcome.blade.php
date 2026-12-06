@@ -325,9 +325,9 @@
 
                     <div class="px-6 py-4 bg-[#FFFACD] border-t-2 border-[#111111] flex flex-wrap items-center justify-between gap-4">
                         <div>
-                            <span class="text-[11px] font-mono text-[#525252] block uppercase tracking-wider font-bold">SPP Bulanan</span>
-                            <span class="text-2xl font-bold text-[#111111] font-mono">
-                                Rp {{ number_format($cat->monthly_fee, 0, ',', '.') }}
+                            <span class="text-[11px] font-mono text-[#525252] block uppercase tracking-wider font-bold">Sistem Iuran</span>
+                            <span class="text-lg sm:text-xl font-bold text-[#111111] font-mono">
+                                Bayar Per Pertemuan
                             </span>
                         </div>
                         <a href="#pendaftaran" class="btn-primary text-xs py-2.5 px-5">
@@ -936,38 +936,38 @@
                             <div class="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-3">
                                 <div class="space-y-2">
                                     <span class="inline-block px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono font-bold text-[11px] uppercase">
-                                        Pembayaran SPP Bulan Pertama
+                                        Iuran Per Pertemuan (Fleksibel)
                                     </span>
                                     <h4 class="font-bold text-sm sm:text-base text-[#111111]">
-                                        Transfer via QRIS Sebelum Kirim Formulir
+                                        Bebas Mulai Kapan Saja &bull; Bayar Tiap Hadir
                                     </h4>
                                     <p class="text-xs text-[#525252] leading-relaxed">
-                                        Saat mendaftar, siswa langsung membayar SPP bulan pertama sesuai kelompok umur (tanpa biaya pendaftaran tambahan).
+                                        Tidak ada biaya SPP bulanan. Siswa membayar tiap kali mengikuti pertemuan latihan (bahkan ikut 1x pertemuan saja pun bisa). Anda boleh transfer via QRIS saat mendaftar atau bayar langsung saat hadir latihan.
                                     </p>
                                 </div>
 
                                 <div id="reg-spp-fee-box" class="bg-[#F4F4F4] border-2 border-[#111111] p-3 flex items-center justify-between gap-3 transition-colors">
-                                    <span class="text-xs font-bold text-[#111111]">Nominal SPP:</span>
-                                    <span id="reg-spp-fee" class="font-mono font-bold text-base sm:text-lg text-[#111111]">
-                                        {{ $sppFallbackText }}
+                                    <span class="text-xs font-bold text-[#111111]">Sistem Biaya:</span>
+                                    <span id="reg-spp-fee" class="font-mono font-bold text-sm sm:text-base text-[#111111]">
+                                        Per Pertemuan (Opsional saat daftar)
                                     </span>
                                 </div>
 
                                 <p class="text-[11px] text-[#525252]">
-                                    Nominal otomatis menyesuaikan saat Anda mengisi tanggal lahir siswa pada Bagian 1.
+                                    Semua pembayaran pertemuan akan tercatat otomatis di data siswa dan dapat dipantau lewat Portal Orang Tua.
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Upload Bukti Transfer -->
+                        <!-- Upload Bukti Transfer (Opsional) -->
                         <div>
                             <label for="payment_proof" class="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1.5">
-                                Upload Bukti Transfer Pembayaran SPP *
+                                Upload Bukti Transfer Pertemuan Pertama (Opsional)
                             </label>
                             <p id="payment-proof-hint" class="text-xs text-[#525252] mb-2">
-                                Unggah screenshot atau foto bukti transfer QRIS yang menampilkan nominal dan tanggal transaksi.
+                                Jika sudah transfer iuran pertemuan pertama via QRIS, silakan unggah buktinya di sini. Jika ingin bayar di lapangan saat datang latihan, kolom ini boleh dikosongkan.
                             </p>
-                            <input type="file" id="payment_proof" name="payment_proof" required
+                            <input type="file" id="payment_proof" name="payment_proof"
                                    accept="image/jpeg,image/png,image/webp,image/jpg"
                                    aria-describedby="payment-proof-hint"
                                    class="w-full p-2.5 border-2 border-[#111111] bg-[#FFFACD] text-[#111111] text-xs file:mr-4 file:py-2.5 file:px-4 file:border-2 file:border-[#111111] file:text-xs file:font-bold file:bg-[#FF8C00] file:text-[#111111] hover:file:bg-[#FFA500] cursor-pointer">
@@ -1186,10 +1186,8 @@
 
         if (!birthInput || !helperBox) return;
 
-        const formatRupiah = (amount) => 'Rp ' + Number(amount).toLocaleString('id-ID');
-
         const setFallbackSpp = () => {
-            if (sppFeeEl) sppFeeEl.textContent = sppFallbackText;
+            if (sppFeeEl) sppFeeEl.textContent = 'Per Pertemuan (Opsional saat daftar)';
             if (sppFeeBox) {
                 sppFeeBox.classList.remove('bg-[#FFFACD]');
                 sppFeeBox.classList.add('bg-[#F4F4F4]');
@@ -1209,15 +1207,15 @@
             const match = categories.find(c => yr >= c.min_year && yr <= c.max_year);
             helperBox.classList.remove('hidden');
             if (match) {
-                helperText.textContent = 'Kelompok Umur (Kelahiran ' + yr + '): ' + match.name + ' — SPP ' + formatRupiah(match.monthly_fee) + '/bln';
+                helperText.textContent = 'Kelompok Umur (Kelahiran ' + yr + '): ' + match.name + ' — Sistem Iuran Per Pertemuan';
                 helperBadge.textContent = match.code;
-                if (sppFeeEl) sppFeeEl.textContent = formatRupiah(match.monthly_fee) + ' (' + match.code + ')';
+                if (sppFeeEl) sppFeeEl.textContent = 'Per Pertemuan (' + match.code + ')';
                 if (sppFeeBox) {
                     sppFeeBox.classList.remove('bg-[#F4F4F4]');
                     sppFeeBox.classList.add('bg-[#FFFACD]');
                 }
             } else {
-                helperText.textContent = 'Tahun kelahiran ' + yr + ' terdeteksi. Pengurus SSB akan mengonfirmasi kategori usia yang sesuai.';
+                helperText.textContent = 'Tahun kelahiran ' + yr + ' terdeteksi. Pengurus MJFA akan mengonfirmasi kategori usia yang sesuai.';
                 helperBadge.textContent = 'Kelahiran ' + yr;
                 setFallbackSpp();
             }

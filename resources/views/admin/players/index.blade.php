@@ -129,7 +129,7 @@
                         <th class="p-4 whitespace-nowrap">Kelompok Umur</th>
                         <th class="p-4 whitespace-nowrap">Posisi</th>
                         <th class="p-4 whitespace-nowrap">Orang Tua / WA</th>
-                        <th class="p-4 whitespace-nowrap">Status SPP</th>
+                        <th class="p-4 whitespace-nowrap">Iuran Pertemuan</th>
                         <th class="p-4 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
@@ -179,78 +179,37 @@
                                 <span class="text-xs font-mono text-[#525252] block whitespace-nowrap"><i class="fa-brands fa-whatsapp text-[#166534] mr-1" aria-hidden="true"></i> {{ $player->parent_phone }}</span>
                             </td>
 
-                            <!-- SPP Status (Derived from Current Month SppPayment Ledger) -->
+                            <!-- Per-Session Payment Summary -->
                             <td class="p-4 whitespace-nowrap">
                                 <div class="flex flex-wrap items-center gap-2">
                                     @php
-                                        $curPaid = $player->getTotalSppPaidForMonth();
-                                        $curShortage = $player->getSppShortageForMonth();
-                                        $arrearsCount = $player->spp_arrears_count;
-                                        $totalArrears = $player->total_spp_arrears;
+                                        $sessionsPaid = $player->total_sessions_paid;
+                                        $amountPaid = $player->total_session_amount_paid;
                                     @endphp
-                                    @if($arrearsCount > 1)
+                                    @if($sessionsPaid > 0)
                                         <div>
-                                            <span class="badge-danger text-xs font-mono inline-block bg-[#DC2626] text-white border border-[#111111]">
-                                                <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i> Menunggak {{ $arrearsCount }} Bln
+                                            <span class="badge-success text-xs font-mono inline-block">
+                                                {{ $sessionsPaid }}x Pertemuan
                                             </span>
-                                            <span class="block text-[10px] font-mono text-[#B91C1C] font-bold mt-0.5">Total: Rp {{ number_format($totalArrears, 0, ',', '.') }}</span>
+                                            <span class="block text-[10px] font-mono text-[#14532D] font-bold mt-0.5">Rp {{ number_format($amountPaid, 0, ',', '.') }}</span>
                                         </div>
-                                        @if(Auth::user()?->isAdmin())
-                                            <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
-                                               class="min-h-[40px] px-2.5 py-1 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
-                                                <i class="fa-solid fa-receipt text-[10px]" aria-hidden="true"></i> Lunasi SPP
-                                            </a>
-                                        @else
-                                            <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
-                                               title="Lihat Riwayat SPP {{ $player->full_name }}"
-                                               class="min-h-[40px] px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-mono font-bold inline-flex items-center transition-colors">
-                                                Riwayat
-                                            </a>
-                                        @endif
-                                    @elseif($player->hasPaidSppForMonth())
-                                        <span class="badge-success text-xs font-mono">
-                                            <i class="fa-solid fa-check mr-1" aria-hidden="true"></i> Lunas
+                                    @else
+                                        <span class="px-2 py-0.5 bg-[#F4F4F4] text-[#525252] border border-[#111111] text-xs font-mono">
+                                            0x Pertemuan
                                         </span>
+                                    @endif
+
+                                    @if(Auth::user()?->isAdmin())
                                         <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
-                                           title="Lihat &amp; Catat Riwayat SPP {{ $player->full_name }}"
+                                           class="min-h-[40px] px-2.5 py-1 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
+                                            <i class="fa-solid fa-receipt text-[10px]" aria-hidden="true"></i> Catat Bayar
+                                        </a>
+                                    @else
+                                        <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
+                                           title="Lihat Riwayat Bayar {{ $player->full_name }}"
                                            class="min-h-[40px] px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-mono font-bold inline-flex items-center transition-colors">
                                             Riwayat
                                         </a>
-                                    @elseif($curPaid > 0)
-                                        <div>
-                                            <span class="badge-secondary text-xs font-mono inline-block">
-                                                <i class="fa-solid fa-clock mr-1" aria-hidden="true"></i> Belum Lunas
-                                            </span>
-                                            <span class="block text-[10px] font-mono text-[#B91C1C] font-bold mt-0.5">Kurang Rp {{ number_format($curShortage, 0, ',', '.') }}</span>
-                                        </div>
-                                        @if(Auth::user()?->isAdmin())
-                                            <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
-                                               class="min-h-[40px] px-2.5 py-1 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
-                                                <i class="fa-solid fa-receipt text-[10px]" aria-hidden="true"></i> Lunasi SPP
-                                            </a>
-                                        @else
-                                            <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
-                                               title="Lihat Riwayat SPP {{ $player->full_name }}"
-                                               class="min-h-[40px] px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-mono font-bold inline-flex items-center transition-colors">
-                                                Riwayat
-                                            </a>
-                                        @endif
-                                    @else
-                                        <span class="badge-danger text-xs font-mono">
-                                            <i class="fa-solid fa-circle-exclamation mr-1" aria-hidden="true"></i> Belum Bayar
-                                        </span>
-                                        @if(Auth::user()?->isAdmin())
-                                            <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
-                                               class="min-h-[40px] px-2.5 py-1 bg-[#FFD700] hover:bg-[#FFA500] text-[#111111] border-2 border-[#111111] text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
-                                                <i class="fa-solid fa-receipt text-[10px]" aria-hidden="true"></i> Bayar SPP
-                                            </a>
-                                        @else
-                                            <a href="{{ route('admin.players.show', $player->id) }}#spp-section"
-                                               title="Lihat Riwayat SPP {{ $player->full_name }}"
-                                               class="min-h-[40px] px-2.5 py-1 bg-white hover:bg-[#FFD700] text-[#111111] border border-[#111111] text-[11px] font-mono font-bold inline-flex items-center transition-colors">
-                                                Riwayat
-                                            </a>
-                                        @endif
                                     @endif
                                 </div>
                             </td>

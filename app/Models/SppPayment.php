@@ -8,7 +8,11 @@ class SppPayment extends Model
 {
     protected $guarded = [];
 
+    public const DEFAULT_SESSION_FEE = 15000;
+
     protected $casts = [
+        'training_schedule_id' => 'integer',
+        'session_date' => 'date',
         'tanggal_bayar' => 'date',
         'periode_bulan' => 'integer',
         'periode_tahun' => 'integer',
@@ -35,8 +39,19 @@ class SppPayment extends Model
         return $this->belongsTo(Player::class);
     }
 
+    public function trainingSchedule()
+    {
+        return $this->belongsTo(TrainingSchedule::class);
+    }
+
     public function getPeriodLabelAttribute(): string
     {
+        if ($this->session_date) {
+            return $this->session_date->format('d M Y');
+        }
+        if ($this->tanggal_bayar) {
+            return $this->tanggal_bayar->format('d M Y');
+        }
         $monthName = self::MONTHS_ID[$this->periode_bulan] ?? (string) $this->periode_bulan;
         return "{$monthName} {$this->periode_tahun}";
     }

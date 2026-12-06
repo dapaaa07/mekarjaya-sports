@@ -60,7 +60,7 @@ class HomeController extends Controller
             'address' => 'nullable|string',
             'health_notes' => 'nullable|string',
             'kk_document' => 'required|file|image|mimes:jpeg,jpg,png,webp|max:10240',
-            'payment_proof' => 'required|file|image|mimes:jpeg,jpg,png,webp|max:10240',
+            'payment_proof' => 'nullable|file|image|mimes:jpeg,jpg,png,webp|max:10240',
             'terms_agreement' => 'accepted',
         ], [
             'height_cm.integer' => 'Tinggi badan harus berupa angka.',
@@ -73,7 +73,6 @@ class HomeController extends Controller
             'kk_document.image' => 'File dokumen KK harus berupa gambar.',
             'kk_document.mimes' => 'Format file dokumen KK harus JPG, JPEG, PNG, atau WEBP.',
             'kk_document.max' => 'Ukuran file dokumen KK maksimal 10 MB.',
-            'payment_proof.required' => 'Bukti transfer pembayaran SPP bulan pertama wajib diunggah.',
             'payment_proof.image' => 'File bukti transfer harus berupa gambar.',
             'payment_proof.mimes' => 'Format bukti transfer harus JPG, JPEG, PNG, atau WEBP.',
             'payment_proof.max' => 'Ukuran file bukti transfer maksimal 10 MB.',
@@ -85,10 +84,12 @@ class HomeController extends Controller
             'documents/kk'
         );
 
-        $paymentProofPath = $compressionService->processAndStore(
-            $request->file('payment_proof'),
-            'documents/payment_proofs'
-        );
+        $paymentProofPath = $request->hasFile('payment_proof')
+            ? $compressionService->processAndStore(
+                $request->file('payment_proof'),
+                'documents/payment_proofs'
+            )
+            : null;
 
         $birthYear = date('Y', strtotime($validated['birth_date']));
         $regCode = 'REG-MJ-' . date('Ym') . rand(100, 999);
@@ -111,12 +112,10 @@ class HomeController extends Controller
         $matchedCategory = AgeCategory::where('min_birth_year', '<=', $birthYear)
             ->where('max_birth_year', '>=', $birthYear)
             ->first();
-        $sppInfoText = $matchedCategory
-            ? " Kelompok Umur: {$matchedCategory->code} (SPP Rp " . number_format($matchedCategory->monthly_fee, 0, ',', '.') . "/bln)."
-            : '';
+        $kuInfoText = $matchedCategory ? " Kelompok Umur: {$matchedCategory->code}." : '';
 
         return redirect()->to(url('/#pendaftaran'))
-            ->with('success', "Pendaftaran dikirim! Kode pendaftaran Anda: {$regCode}.{$sppInfoText} Simpan kode ini untuk memantau status atau melakukan revisi berkas.")
+            ->with('success', "Pendaftaran dikirim! Kode pendaftaran Anda: {$regCode}.{$kuInfoText} Sistem biaya menggunakan iuran per pertemuan (bebas mulai kapan saja). Simpan kode ini untuk memantau status atau melakukan revisi berkas.")
             ->with('registration_code', $regCode);
     }
 

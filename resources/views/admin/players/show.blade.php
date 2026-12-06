@@ -38,15 +38,9 @@
                         <span class="px-3 py-1 bg-[#181818] text-white font-mono border border-[#525252]">
                             KU {{ $player->age_category_badge }}
                         </span>
-                        @if($player->current_spp_status == 'Lunas')
-                            <span class="badge-success text-xs">
-                                <i class="fa-solid fa-check mr-1" aria-hidden="true"></i> SPP Bulan Ini Lunas
-                            </span>
-                        @else
-                            <span class="badge-danger text-xs">
-                                <i class="fa-solid fa-circle-exclamation mr-1" aria-hidden="true"></i> Belum Bayar Bulan Ini
-                            </span>
-                        @endif
+                        <span class="px-3 py-1 bg-[#166534] text-white font-mono font-bold border border-[#FFFFFF]">
+                            <i class="fa-solid fa-receipt mr-1" aria-hidden="true"></i> {{ $sppPayments->count() }}x Pertemuan (Rp {{ number_format($sppPayments->sum('jumlah'), 0, ',', '.') }})
+                        </span>
                     </div>
                 </div>
             </div>
@@ -62,11 +56,11 @@
                     if (str_starts_with($cleanPhone, '0')) {
                         $cleanPhone = '62' . substr($cleanPhone, 1);
                     }
-                    $waText = rawurlencode("Halo Bapak/Ibu {$player->parent_name}, kami dari Pengurus SSB Mekar Jaya Subang mengingatkan perihal tagihan SPP bulanan untuk siswa ananda {$player->full_name} (NIS: {$player->nis}). Mohon konfirmasi jika pembayaran telah dilakukan. Terima kasih.");
+                    $waText = rawurlencode("Halo Bapak/Ibu {$player->parent_name}, kami dari Pengurus Mekar Jaya Football Academy menginformasikan perkembangan latihan ananda {$player->full_name} (NIS: {$player->nis}).");
                 @endphp
                 <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waText }}" target="_blank"
                    class="min-h-[44px] px-4 py-2 bg-[#FFD700] hover:bg-[#FFA500] border-2 border-[#FFFFFF] text-[#111111] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
-                    <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Pengingat SPP WA
+                    <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Hubungi Wali WA
                 </a>
 
                 <a href="{{ route('admin.evaluations.edit', $player->id) }}" class="btn-primary text-xs py-2 px-4 border-[#FFFFFF]">
@@ -294,90 +288,47 @@
         'chartId' => 'progressEvaluationChart',
     ])
 
-    <!-- SPP Payment Recording & Ledger Section -->
+    <!-- Per-Session Payment Recording & Ledger Section -->
     <div id="spp-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         @if(Auth::user()?->isAdmin())
-        <!-- Left Form: Record SPP Payment (5 Cols) -->
+        <!-- Left Form: Record Session Payment (5 Cols) -->
         <div class="lg:col-span-5 no-print editorial-card p-6 border-t-[6px] border-t-[#FF4500] space-y-5">
-            @php
-                $curPaid = $player->getTotalSppPaidForMonth();
-                $curShortage = $player->getSppShortageForMonth();
-                $arrearsCount = $player->spp_arrears_count;
-                $totalArrears = $player->total_spp_arrears;
-                $unpaidPeriods = $player->unpaid_spp_periods;
-            @endphp
             <div class="flex items-start justify-between gap-3 border-b-2 border-[#111111] pb-3.5">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base flex items-center gap-2">
-                        <i class="fa-solid fa-receipt text-[#C83600]" aria-hidden="true"></i> Catat Pembayaran SPP
+                        <i class="fa-solid fa-receipt text-[#C83600]" aria-hidden="true"></i> Catat Bayar Pertemuan
                     </h3>
                     <p class="text-xs text-[#525252] mt-0.5">
-                        Tarif standar kelompok umur {{ $player->age_category?->code ?? $player->age_category_badge }}: <strong class="font-mono text-[#111111]">Rp {{ number_format($player->default_monthly_fee, 0, ',', '.') }}</strong>/bulan
+                        Sistem bayar tiap pertemuan latihan (bebas mulai kapan saja).
                     </p>
                 </div>
-                @if($arrearsCount > 1)
-                    <div class="text-right shrink-0">
-                        <span class="badge-danger font-mono text-[11px] block bg-[#DC2626] text-white">Menunggak {{ $arrearsCount }} Bln</span>
-                        <span class="text-[10px] font-mono text-[#B91C1C] font-bold block mt-0.5">Total: Rp {{ number_format($totalArrears, 0, ',', '.') }}</span>
-                    </div>
-                @elseif($player->hasPaidSppForMonth())
-                    <span class="badge-success font-mono shrink-0">Lunas</span>
-                @elseif($curPaid > 0)
-                    <div class="text-right shrink-0">
-                        <span class="badge-secondary font-mono text-[11px] block">Belum Lunas</span>
-                        <span class="text-[10px] font-mono text-[#B91C1C] font-bold block mt-0.5">Kurang Rp {{ number_format($curShortage, 0, ',', '.') }}</span>
-                    </div>
-                @else
-                    <span class="badge-danger font-mono shrink-0">Belum Bayar</span>
-                @endif
+                <span class="px-2.5 py-1 bg-[#166534] text-white font-mono text-[11px] font-bold shrink-0">
+                    {{ $sppPayments->count() }}x Bayar
+                </span>
             </div>
-
-            @if($arrearsCount > 1)
-                <div class="p-3.5 bg-[#FEF2F2] border-2 border-[#DC2626] text-xs text-[#991B1B] font-mono space-y-1">
-                    <div class="flex items-center gap-2 font-bold text-xs text-[#991B1B]">
-                        <i class="fa-solid fa-triangle-exclamation text-sm" aria-hidden="true"></i>
-                        <span>Pemain Menunggak {{ $arrearsCount }} Bulan (Total: Rp {{ number_format($totalArrears, 0, ',', '.') }})</span>
-                    </div>
-                    <p class="text-[11px] text-[#7F1D1D] leading-tight">
-                        Periode yang belum lunas: <strong>{{ $unpaidPeriods->pluck('period_label')->join(', ') }}</strong>.
-                    </p>
-                </div>
-            @endif
 
             <form action="{{ route('admin.players.spp-payments.store', $player->id) }}" method="POST" class="space-y-4 text-xs">
                 @csrf
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label for="periode_bulan" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Periode Bulan *</label>
-                        <select id="periode_bulan" name="periode_bulan" required class="ds-input text-sm font-semibold">
-                            @foreach(\App\Models\SppPayment::MONTHS_ID as $mNum => $mName)
-                                <option value="{{ $mNum }}" {{ (int) old('periode_bulan', now()->month) === $mNum ? 'selected' : '' }}>
-                                    {{ $mName }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label for="periode_tahun" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Tahun *</label>
-                        <input type="number" id="periode_tahun" name="periode_tahun" min="2020" max="2099" required
-                               value="{{ old('periode_tahun', now()->year) }}"
-                               class="ds-input text-sm font-mono font-bold">
-                    </div>
+                <div>
+                    <label for="training_schedule_id" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Sesi Latihan (Opsional)</label>
+                    <select id="training_schedule_id" name="training_schedule_id" class="ds-input text-sm font-semibold">
+                        <option value="">-- Pilih Jadwal Sesi (atau isi tanggal manual) --</option>
+                        @foreach($trainingSchedules as $sched)
+                            <option value="{{ $sched->id }}" {{ old('training_schedule_id') == $sched->id ? 'selected' : '' }}>
+                                {{ $sched->schedule_date->format('d M Y') }} &mdash; {{ $sched->title }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="jumlah" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Nominal (Rp) *</label>
-                        <input type="number" id="jumlah" name="jumlah" min="1000" step="1000" required
-                               value="{{ old('jumlah', $curShortage > 0 ? $curShortage : $player->default_monthly_fee) }}"
-                               class="ds-input text-sm font-mono font-bold">
-                        @if($curPaid > 0 && $curShortage > 0)
-                            <p class="text-[11px] font-mono text-[#525252] mt-1">
-                                Terbayar bulan ini: <strong class="text-[#14532D]">Rp {{ number_format($curPaid, 0, ',', '.') }}</strong> | Sisa: <strong class="text-[#B91C1C]">Rp {{ number_format($curShortage, 0, ',', '.') }}</strong>
-                            </p>
-                        @endif
+                        <label for="session_date" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Tanggal Pertemuan *</label>
+                        <input type="date" id="session_date" name="session_date" required
+                               value="{{ old('session_date', now()->toDateString()) }}"
+                               class="ds-input text-sm font-mono">
                     </div>
                     <div>
                         <label for="tanggal_bayar" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Tanggal Bayar *</label>
@@ -387,40 +338,49 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="metode" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Metode Pembayaran *</label>
-                    <select id="metode" name="metode" required class="ds-input text-sm font-semibold">
-                        <option value="tunai" {{ old('metode', 'tunai') == 'tunai' ? 'selected' : '' }}>Tunai (Sekretariat / Lapangan)</option>
-                        <option value="transfer" {{ old('metode') == 'transfer' ? 'selected' : '' }}>Transfer Bank / QRIS</option>
-                    </select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="jumlah" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Nominal (Rp) *</label>
+                        <input type="number" id="jumlah" name="jumlah" min="1000" step="1000" required
+                               value="{{ old('jumlah', \App\Models\SppPayment::DEFAULT_SESSION_FEE) }}"
+                               class="ds-input text-sm font-mono font-bold">
+                    </div>
+                    <div>
+                        <label for="metode" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Metode Bayar *</label>
+                        <select id="metode" name="metode" required class="ds-input text-sm font-semibold">
+                            <option value="tunai" {{ old('metode', 'tunai') == 'tunai' ? 'selected' : '' }}>Tunai (Lapangan)</option>
+                            <option value="qris" {{ old('metode') == 'qris' ? 'selected' : '' }}>QRIS</option>
+                            <option value="transfer" {{ old('metode') == 'transfer' ? 'selected' : '' }}>Transfer Bank</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div>
-                    <label for="keterangan" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Keterangan (Opsional)</label>
+                    <label for="keterangan" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Catatan (Opsional)</label>
                     <input type="text" id="keterangan" name="keterangan" maxlength="255"
                            value="{{ old('keterangan') }}"
-                           placeholder="Contoh: Diterima via transfer a.n. Orang Tua (Cicilan 1 / Pelunasan)"
+                           placeholder="Contoh: Latihan Selasa Sore Lapang Veteran"
                            class="ds-input text-sm">
                 </div>
 
                 <button type="submit" class="w-full btn-primary text-xs py-3 font-bold">
-                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Simpan Pembayaran SPP
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Simpan Pembayaran Pertemuan
                 </button>
             </form>
         </div>
         @endif
 
-        <!-- Right Table: SPP Payment History Ledger (7 or 12 Cols) -->
+        <!-- Right Table: Session Payment History Ledger (7 or 12 Cols) -->
         <div class="{{ Auth::user()?->isAdmin() ? 'lg:col-span-7' : 'lg:col-span-12' }} editorial-card p-6 border-t-[6px] border-t-[#FF8C00] space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-3.5">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base flex items-center gap-2">
-                        <i class="fa-solid fa-clock-rotate-left text-[#C83600]" aria-hidden="true"></i> Riwayat Pembayaran SPP
+                        <i class="fa-solid fa-clock-rotate-left text-[#C83600]" aria-hidden="true"></i> Riwayat Pembayaran Pertemuan
                     </h3>
-                    <p class="text-xs text-[#525252] mt-0.5">Catatan historis iuran bulanan siswa per periode.</p>
+                    <p class="text-xs text-[#525252] mt-0.5">Catatan iuran per pertemuan latihan yang telah dibayarkan siswa.</p>
                 </div>
                 <div class="px-3 py-1.5 bg-[#111111] text-[#FFD700] font-mono text-xs font-bold border border-[#111111]">
-                    Total: Rp {{ number_format($sppPayments->sum('jumlah'), 0, ',', '.') }}
+                    Total ({{ $sppPayments->count() }}x): Rp {{ number_format($sppPayments->sum('jumlah'), 0, ',', '.') }}
                 </div>
             </div>
 
@@ -429,7 +389,7 @@
                     <table class="w-full text-left border-collapse text-xs text-[#111111]">
                         <thead>
                             <tr class="bg-[#111111] text-white font-mono font-bold uppercase text-[11px]">
-                                <th class="p-3.5">Periode</th>
+                                <th class="p-3.5">Pertemuan</th>
                                 <th class="p-3.5">Tanggal Bayar</th>
                                 <th class="p-3.5">Nominal</th>
                                 <th class="p-3.5">Metode</th>
@@ -441,23 +401,14 @@
                         </thead>
                         <tbody class="divide-y-2 divide-[#111111] bg-white">
                             @foreach($sppPayments as $payment)
-                                @php
-                                    $periodTotal = $sppPayments->where('periode_bulan', $payment->periode_bulan)->where('periode_tahun', $payment->periode_tahun)->sum('jumlah');
-                                    $isPeriodLunas = $periodTotal >= $player->default_monthly_fee;
-                                @endphp
                                 <tr class="hover:bg-[#F4F4F4] transition-colors">
                                     <td class="p-3.5 font-bold font-mono">
                                         {{ $payment->period_label }}
-                                        <div class="mt-1 flex flex-wrap items-center gap-1">
-                                            @if($isPeriodLunas)
-                                                <span class="inline-block px-1.5 py-0.5 text-[10px] bg-[#DCFCE7] text-[#166534] border border-[#166534] font-bold uppercase">Lunas</span>
-                                            @else
-                                                <span class="inline-block px-1.5 py-0.5 text-[10px] bg-[#FEF3C7] text-[#92400E] border border-[#92400E] font-bold uppercase">Belum Lunas (-Rp {{ number_format($player->default_monthly_fee - $periodTotal, 0, ',', '.') }})</span>
-                                            @endif
-                                            @if($payment->periode_bulan === (int) now()->month && $payment->periode_tahun === (int) now()->year)
-                                                <span class="inline-block px-1.5 py-0.5 text-[10px] bg-[#111111] text-[#FFD700] font-mono font-bold uppercase">Bulan Berjalan</span>
-                                            @endif
-                                        </div>
+                                        @if($payment->trainingSchedule)
+                                            <span class="block text-[10px] font-sans font-normal text-[#525252] mt-0.5">
+                                                {{ $payment->trainingSchedule->title }}
+                                            </span>
+                                        @endif
                                     </td>
                                     <td class="p-3.5 font-mono text-[#525252]">
                                         {{ $payment->tanggal_bayar->format('d M Y') }}
@@ -468,6 +419,8 @@
                                     <td class="p-3.5">
                                         @if($payment->metode === 'transfer')
                                             <span class="badge-blue font-mono uppercase text-[10px]">Transfer</span>
+                                        @elseif($payment->metode === 'qris')
+                                            <span class="px-2 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono font-bold uppercase text-[10px]">QRIS</span>
                                         @else
                                             <span class="badge-secondary font-mono uppercase text-[10px]">Tunai</span>
                                         @endif
@@ -478,10 +431,10 @@
                                     @if(Auth::user()?->isAdmin())
                                     <td class="no-print p-3.5 text-right">
                                         <form action="{{ route('admin.players.spp-payments.destroy', [$player->id, $payment->id]) }}" method="POST"
-                                              onsubmit="return confirm('Hapus catatan pembayaran SPP periode {{ $payment->period_label }}?')">
+                                              onsubmit="return confirm('Hapus catatan pembayaran pertemuan {{ $payment->period_label }}?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" aria-label="Hapus pembayaran periode {{ $payment->period_label }}"
+                                            <button type="submit" aria-label="Hapus pembayaran {{ $payment->period_label }}"
                                                     class="w-11 h-11 bg-white text-[#991B1B] hover:bg-[#DC2626] hover:text-white border-2 border-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer">
                                                 <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                             </button>
@@ -496,8 +449,8 @@
             @else
                 <div class="p-8 text-center border-2 border-dashed border-[#111111] bg-[#F4F4F4] space-y-2">
                     <i class="fa-solid fa-file-invoice text-2xl text-[#525252]" aria-hidden="true"></i>
-                    <p class="text-xs font-bold text-[#111111]">Belum Ada Riwayat Pembayaran SPP</p>
-                    <p class="text-xs text-[#525252]">{{ Auth::user()?->isAdmin() ? 'Gunakan formulir di sebelah kiri untuk mencatat pembayaran SPP siswa ini.' : 'Belum ada data pembayaran yang tercatat oleh administrasi.' }}</p>
+                    <p class="text-xs font-bold text-[#111111]">Belum Ada Riwayat Pembayaran Pertemuan</p>
+                    <p class="text-xs text-[#525252]">{{ Auth::user()?->isAdmin() ? 'Gunakan formulir di sebelah kiri atau halaman Presensi Latihan untuk mencatat pembayaran pertemuan siswa ini.' : 'Belum ada data pembayaran yang tercatat oleh administrasi.' }}</p>
                 </div>
             @endif
         </div>

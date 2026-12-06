@@ -101,51 +101,45 @@
             <div class="lg:col-span-4 p-5 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#111111] bg-[#DCFCE7] flex flex-col justify-between gap-2">
                 <div>
                     <span class="text-xs font-mono font-bold text-[#14532D] uppercase tracking-wider block">
-                        Pendapatan SPP ({{ $currentMonthLabel }} {{ now()->year }})
+                        Pendapatan Iuran ({{ $currentMonthLabel }} {{ now()->year }})
                     </span>
                     <span class="text-2xl sm:text-3xl font-bold font-mono text-[#111111] mt-1.5 block">
                         Rp {{ number_format($sppIncomeThisMonth, 0, ',', '.') }}
                     </span>
                 </div>
                 <span class="text-[11px] font-mono text-[#14532D] font-bold">
-                    Total pemasukan tercatat periode bulan berjalan
+                    Total pemasukan iuran pertemuan bulan berjalan
                 </span>
             </div>
-            <div class="lg:col-span-5 p-5 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <span class="text-xs font-mono font-bold text-[#525252] uppercase tracking-wider block">Status SPP Bulanan</span>
-                    <div class="flex flex-wrap items-center gap-2.5 mt-1.5">
-                        <span class="badge-success text-xs font-mono">{{ $sppLunas }} Lunas</span>
-                        <span class="badge-danger text-xs font-mono">{{ $sppMenunggak }} Tunggak</span>
-                        <span class="text-xs text-[#525252]">({{ $lunasPct }}% Terbayar)</span>
-                    </div>
-                </div>
-                <div class="w-full sm:w-32 shrink-0">
-                    <div class="w-full h-4 border-2 border-[#111111] bg-[#FEE2E2]">
-                        <div class="h-full bg-[#166534] border-r border-[#111111]" style="width: {{ $lunasPct }}%"></div>
-                    </div>
-                </div>
+            <div class="lg:col-span-5 p-5 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#111111] flex flex-col justify-center gap-2">
+                <span class="text-xs font-mono font-bold text-[#525252] uppercase tracking-wider block">Sistem Pembayaran Akademi</span>
+                <p class="font-bold text-sm sm:text-base text-[#111111]">
+                    Bayar Per Pertemuan (Fleksibel)
+                </p>
+                <p class="text-xs text-[#525252]">
+                    Siswa bebas mulai kapan saja tanpa tagihan bulanan. Pembayaran dicatat di Data Pemain atau langsung saat Presensi Latihan.
+                </p>
             </div>
             <div class="lg:col-span-3 p-5 sm:p-6 bg-[#F4F4F4] flex flex-col justify-center gap-2">
                 <span class="text-[11px] font-mono font-bold text-[#111111] uppercase">Aksi Cepat</span>
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('admin.players.index', ['spp_status' => 'Belum Bayar']) }}" class="btn-primary text-xs py-2 px-3">
-                        <i class="fa-solid fa-receipt" aria-hidden="true"></i> Cek Tunggakan
+                    <a href="{{ route('admin.players.index') }}" class="btn-primary text-xs py-2 px-3">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i> Data Pemain
                     </a>
                     <a href="{{ route('admin.schedules.index') }}" class="btn-blue text-xs py-2 px-3">
-                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Jadwal
+                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Jadwal &amp; Bayar
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- REKAP PENDAPATAN SPP PER BULAN -->
+        <!-- REKAP PENDAPATAN IURAN PERTEMUAN PER BULAN -->
         <div class="editorial-card p-6 border-t-[6px] border-t-[#166534] space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-[#111111] pb-3">
                 <div>
                     <h3 class="font-bold text-[#111111] text-base sm:text-lg flex items-center gap-2">
                         <i class="fa-solid fa-money-bill-trend-up text-[#166534]" aria-hidden="true"></i>
-                        Rekap Pendapatan SPP
+                        Rekap Pendapatan Iuran Pertemuan
                     </h3>
                     <p class="text-xs text-[#525252]">{{ $sppPeriodDescription }}</p>
                 </div>

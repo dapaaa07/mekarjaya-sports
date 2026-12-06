@@ -183,9 +183,22 @@ class Player extends Model
     public function sppPayments()
     {
         return $this->hasMany(SppPayment::class)
-            ->orderBy('periode_tahun', 'desc')
-            ->orderBy('periode_bulan', 'desc')
+            ->orderByRaw('COALESCE(session_date, tanggal_bayar) DESC')
             ->orderBy('id', 'desc');
+    }
+
+    public function getTotalSessionsPaidAttribute(): int
+    {
+        return $this->relationLoaded('sppPayments')
+            ? $this->sppPayments->count()
+            : $this->sppPayments()->count();
+    }
+
+    public function getTotalSessionAmountPaidAttribute(): int
+    {
+        return $this->relationLoaded('sppPayments')
+            ? (int) $this->sppPayments->sum('jumlah')
+            : (int) $this->sppPayments()->sum('jumlah');
     }
 
     public function getAgeCategoryAttribute(): ?AgeCategory
