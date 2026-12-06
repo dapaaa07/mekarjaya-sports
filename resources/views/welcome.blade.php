@@ -125,7 +125,7 @@
                                 </div>
                             @else
                                 <div class="bg-[#FFFACD] p-4 border-2 border-[#111111] text-xs text-[#111111] leading-relaxed">
-                                    Sesi Latihan Rutin: Selasa & Kamis (15:30 WIB) dan Minggu Pagi di Lapangan Veteran Dangdeur Subang.
+                                    Jadwal Tetap: <strong>Selasa &amp; Kamis</strong> (15.30 s.d. selesai) di Lapang Veteran Dangdeur &bull; <strong>Sabtu</strong> (07.30 s.d. selesai) di Mekar Jaya Mini Soccer.
                                 </div>
                             @endif
                         </div>
@@ -224,8 +224,8 @@
                 <span class="inline-block px-2.5 py-0.5 bg-[#FFD700] text-[#111111] border border-[#111111] font-mono text-[11px] font-bold uppercase">Fasilitas Academy</span>
                 <h3 class="font-bold text-lg text-[#111111]">Sarana &amp; Jadwal Latihan</h3>
                 <ul class="space-y-2 text-xs text-[#111111]">
-                    <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-[#C83600] mt-0.5" aria-hidden="true"></i><span><strong>Lapangan Latihan:</strong> Mekar Jaya Mini Soccer &amp; Lapang Veteran Dangdeur Subang</span></li>
-                    <li class="flex items-start gap-2"><i class="fa-solid fa-calendar-week text-[#C83600] mt-0.5" aria-hidden="true"></i><span><strong>Training Season:</strong> Setiap Hari <strong>Selasa, Kamis &amp; Sabtu</strong></span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-[#C83600] mt-0.5" aria-hidden="true"></i><span><strong>Selasa &amp; Kamis (15.30 s.d. selesai):</strong> Lapang Veteran Dangdeur Subang</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-calendar-week text-[#166534] mt-0.5" aria-hidden="true"></i><span><strong>Sabtu (07.30 s.d. selesai):</strong> Mekar Jaya Mini Soccer</span></li>
                     <li class="flex items-start gap-2"><i class="fa-solid fa-video text-[#C83600] mt-0.5" aria-hidden="true"></i><span>Peralatan latihan modern, sistem database pemain, edukasi &amp; video analysis</span></li>
                 </ul>
             </div>
@@ -1201,12 +1201,12 @@
                 <button type="button" onclick="toggleFaq(this)" aria-expanded="false"
                         class="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFD700]/30 transition-colors cursor-pointer">
                     <span class="font-bold text-sm text-[#111111]">
-                        5. Kapan jadwal latihan rutin SSB Mekar Jaya dan di mana lokasinya?
+                        5. Kapan jadwal latihan rutin Mekar Jaya Football Academy dan di mana lokasinya?
                     </span>
                     <i class="fa-solid fa-chevron-down text-xs text-[#111111] faq-icon transition-transform duration-200 shrink-0" aria-hidden="true"></i>
                 </button>
                 <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-[#525252] leading-relaxed border-t-2 border-[#111111] pt-4 bg-[#FFFFFF]">
-                    Sesi latihan rutin diadakan 3 kali seminggu, setiap hari Selasa dan Kamis sore (pukul 15.30 - 17.30 WIB) serta Minggu pagi (pukul 07.30 - 09.30 WIB) bertempat di Lapangan Veteran Dangdeur, Subang.
+                    Sesi latihan rutin diadakan 3 kali seminggu dengan jadwal tetap: setiap hari <strong>Selasa &amp; Kamis</strong> (pukul 15.30 WIB s.d. selesai) di <strong>Lapang Veteran Dangdeur Subang</strong>, serta hari <strong>Sabtu</strong> (pukul 07.30 WIB s.d. selesai) di <strong>Mekar Jaya Mini Soccer</strong>.
                 </div>
             </div>
 

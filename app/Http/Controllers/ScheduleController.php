@@ -102,4 +102,58 @@ class ScheduleController extends Controller
         $schedule->delete();
         return redirect()->route('admin.schedules.index')->with('success', 'Jadwal latihan berhasil dihapus!');
     }
+
+    public function generateRoutine()
+    {
+        $headCoach = Coach::where('role_title', 'Head Coach')->value('name') ?? 'Rangga Kusumah, S.Or.';
+        $createdCount = 0;
+
+        for ($d = 0; $d < 28; $d++) {
+            $dt = now()->startOfDay()->addDays($d);
+            $dow = $dt->dayOfWeek; // 2=Selasa, 4=Kamis, 6=Sabtu
+            if (!in_array($dow, [2, 4, 6], true)) {
+                continue;
+            }
+
+            $dateStr = $dt->toDateString();
+            if (TrainingSchedule::whereDate('schedule_date', $dateStr)->exists()) {
+                continue;
+            }
+
+            if ($dow === 6) {
+                TrainingSchedule::create([
+                    'title' => 'Latihan Rutin Sabtu Pagi',
+                    'schedule_date' => $dateStr,
+                    'start_time' => '07:30:00',
+                    'end_time' => '09:30:00',
+                    'location' => 'Mekar Jaya Mini Soccer',
+                    'target_ku' => 'Semua KU',
+                    'coach_in_charge' => $headCoach,
+                    'notes' => 'Jadwal tetap setiap Sabtu pukul 07.30 WIB s.d. selesai.',
+                    'status' => 'scheduled',
+                ]);
+            } else {
+                $dayLabel = $dow === 2 ? 'Selasa' : 'Kamis';
+                TrainingSchedule::create([
+                    'title' => "Latihan Rutin {$dayLabel} Sore",
+                    'schedule_date' => $dateStr,
+                    'start_time' => '15:30:00',
+                    'end_time' => '17:30:00',
+                    'location' => 'Lapang Veteran Dangdeur Subang',
+                    'target_ku' => 'Semua KU',
+                    'coach_in_charge' => $headCoach,
+                    'notes' => "Jadwal tetap setiap {$dayLabel} pukul 15.30 WIB s.d. selesai.",
+                    'status' => 'scheduled',
+                ]);
+            }
+
+            $createdCount++;
+        }
+
+        $msg = $createdCount > 0
+            ? "Berhasil membuat {$createdCount} sesi jadwal latihan rutin untuk 4 minggu ke depan."
+            : 'Seluruh jadwal latihan rutin untuk 4 minggu ke depan sudah tersedia.';
+
+        return redirect()->route('admin.schedules.index')->with('success', $msg);
+    }
 }

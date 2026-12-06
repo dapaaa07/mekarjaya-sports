@@ -16,9 +16,35 @@
             <p class="text-xs text-[#525252] mt-0.5">Jadwal latihan terhubung langsung dengan modul Presensi Harian Siswa.</p>
         </div>
 
-        <a href="{{ route('admin.schedules.create') }}" class="btn-green text-xs py-2.5 px-4">
-            <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Tambah Sesi Latihan Baru
-        </a>
+        <div class="flex flex-wrap items-center gap-2">
+            <form action="{{ route('admin.schedules.generate-routine') }}" method="POST" class="inline">
+                @csrf
+                <button type="submit" class="btn-primary text-xs py-2.5 px-4">
+                    <i class="fa-solid fa-arrows-rotate text-xs" aria-hidden="true"></i> Generate Jadwal Rutin (4 Minggu)
+                </button>
+            </form>
+            <a href="{{ route('admin.schedules.create') }}" class="btn-green text-xs py-2.5 px-4">
+                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Tambah Sesi Manual
+            </a>
+        </div>
+    </div>
+
+    <!-- Fixed Weekly Routine Banner -->
+    <div class="grid grid-cols-1 md:grid-cols-2 border-2 border-[#111111] bg-[#111111] gap-[2px]">
+        <div class="bg-[#FFFACD] p-4 flex items-center justify-between gap-3">
+            <div>
+                <span class="px-2 py-0.5 bg-[#111111] text-[#FFD700] font-mono text-[10px] font-bold uppercase">Jadwal Tetap Sore</span>
+                <p class="font-bold text-sm text-[#111111] mt-1">Selasa &amp; Kamis &bull; 15.30 WIB s.d. selesai</p>
+                <p class="text-xs text-[#525252]"><i class="fa-solid fa-location-dot text-[#C83600] mr-1" aria-hidden="true"></i> Lapang Veteran Dangdeur Subang</p>
+            </div>
+        </div>
+        <div class="bg-[#FFFFFF] p-4 flex items-center justify-between gap-3">
+            <div>
+                <span class="px-2 py-0.5 bg-[#166534] text-white font-mono text-[10px] font-bold uppercase">Jadwal Tetap Pagi</span>
+                <p class="font-bold text-sm text-[#111111] mt-1">Sabtu &bull; 07.30 WIB s.d. selesai</p>
+                <p class="text-xs text-[#525252]"><i class="fa-solid fa-location-dot text-[#166534] mr-1" aria-hidden="true"></i> Mekar Jaya Mini Soccer</p>
+            </div>
+        </div>
     </div>
 
     <!-- Filter Bar -->

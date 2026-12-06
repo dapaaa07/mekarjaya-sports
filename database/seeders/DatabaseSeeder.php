@@ -47,8 +47,8 @@ class DatabaseSeeder extends Seeder
                 'min_birth_year' => 2022,
                 'max_birth_year' => 2023,
                 'monthly_fee' => 150000,
-                'schedule_days' => 'Selasa & Kamis',
-                'schedule_time' => '15:30 - 16:45 WIB',
+                'schedule_days' => 'Selasa, Kamis & Sabtu',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Pengenalan gerak dasar, koordinasi motorik, dan fun football usia dini.'
             ],
             [
@@ -57,8 +57,8 @@ class DatabaseSeeder extends Seeder
                 'min_birth_year' => 2020,
                 'max_birth_year' => 2021,
                 'monthly_fee' => 150000,
-                'schedule_days' => 'Selasa & Kamis',
-                'schedule_time' => '15:30 - 17:00 WIB',
+                'schedule_days' => 'Selasa, Kamis & Sabtu',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Pengembangan kelincahan, penguasaan bola dasar, dan permainan tim kecil.'
             ],
             [
@@ -67,8 +67,8 @@ class DatabaseSeeder extends Seeder
                 'min_birth_year' => 2018,
                 'max_birth_year' => 2019,
                 'monthly_fee' => 150000,
-                'schedule_days' => 'Selasa & Kamis',
-                'schedule_time' => '15:30 - 17:00 WIB',
+                'schedule_days' => 'Selasa, Kamis & Sabtu',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Fondasi teknik dasar passing, dribbling, dan pengenalan aturan permainan.'
             ],
             [
@@ -77,8 +77,8 @@ class DatabaseSeeder extends Seeder
                 'min_birth_year' => 2016,
                 'max_birth_year' => 2017,
                 'monthly_fee' => 150000,
-                'schedule_days' => 'Selasa & Kamis',
-                'schedule_time' => '15:30 - 17:00 WIB',
+                'schedule_days' => 'Selasa, Kamis & Sabtu',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Pemantapan kontrol bola, passing akurat, dan pemahaman posisi 7v7.'
             ],
             [
@@ -87,8 +87,8 @@ class DatabaseSeeder extends Seeder
                 'min_birth_year' => 2014,
                 'max_birth_year' => 2015,
                 'monthly_fee' => 150000,
-                'schedule_days' => 'Selasa & Kamis',
-                'schedule_time' => '15:30 - 17:30 WIB',
+                'schedule_days' => 'Selasa, Kamis & Sabtu',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Pengembangan passing, dribbling, serta transisi taktik 7v7 dan 9v9.'
             ],
             [
@@ -98,7 +98,7 @@ class DatabaseSeeder extends Seeder
                 'max_birth_year' => 2013,
                 'monthly_fee' => 175000,
                 'schedule_days' => 'Selasa, Kamis & Sabtu',
-                'schedule_time' => '15:30 - 17:30 WIB',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Persiapan turnamen usia muda, taktik 11v11, serta ketahanan fisik.'
             ],
             [
@@ -108,7 +108,7 @@ class DatabaseSeeder extends Seeder
                 'max_birth_year' => 2011,
                 'monthly_fee' => 175000,
                 'schedule_days' => 'Selasa, Kamis & Sabtu',
-                'schedule_time' => '16:00 - 18:00 WIB',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Taktik pertandingan lanjutan, penguatan fisik, dan kejuaraan daerah Subang.'
             ],
             [
@@ -117,8 +117,8 @@ class DatabaseSeeder extends Seeder
                 'min_birth_year' => 2009,
                 'max_birth_year' => 2009,
                 'monthly_fee' => 200000,
-                'schedule_days' => 'Rabu & Sabtu',
-                'schedule_time' => '16:00 - 18:00 WIB',
+                'schedule_days' => 'Selasa, Kamis & Sabtu',
+                'schedule_time' => 'Sel & Kam 15.30 • Sab 07.30 WIB',
                 'description' => 'Pembinaan kompetitif menuju Soeratin U-17, Liga 3, dan jenjang senior.'
             ],
         ];

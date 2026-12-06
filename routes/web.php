@@ -52,6 +52,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::resource('players', PlayerController::class);
 
         // Manage Training Schedules (Kelola Jadwal Latihan)
+        Route::post('/schedules/generate-routine', [ScheduleController::class, 'generateRoutine'])->name('schedules.generate-routine');
         Route::resource('schedules', ScheduleController::class);
 
         // Training Attendance Checklist
