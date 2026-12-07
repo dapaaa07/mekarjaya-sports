@@ -433,7 +433,12 @@
                                     @if(Auth::user()?->isAdmin())
                                     <td class="no-print p-3.5 text-right">
                                         <form action="{{ route('admin.players.spp-payments.destroy', [$player->id, $payment->id]) }}" method="POST"
-                                              onsubmit="return confirm('Hapus catatan pembayaran pertemuan {{ $payment->period_label }}?')">
+                                              data-confirm-delete
+                                              data-confirm-title="Hapus Catatan Pembayaran?"
+                                              data-confirm-entity="Pertemuan {{ $payment->period_label }}"
+                                              data-confirm-meta="{{ $player->full_name }} • {{ $payment->formatted_jumlah }}"
+                                              data-confirm-message="Catatan pembayaran iuran pertemuan ini akan dihapus dari riwayat siswa."
+                                              data-confirm-button="Ya, Hapus Pembayaran">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" aria-label="Hapus pembayaran {{ $payment->period_label }}"

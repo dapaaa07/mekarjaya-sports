@@ -146,7 +146,14 @@
                                        class="w-11 h-11 bg-white text-[#111111] hover:bg-[#FFD700] border-2 border-[#111111] flex items-center justify-center transition-colors">
                                         <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
                                     </a>
-                                    <form action="{{ route('admin.matches.destroy', $m->id) }}" method="POST" onsubmit="return confirm('Hapus catatan pertandingan ini?')" class="inline-block">
+                                    <form action="{{ route('admin.matches.destroy', $m->id) }}" method="POST"
+                                          data-confirm-delete
+                                          data-confirm-title="Hapus Catatan Pertandingan?"
+                                          data-confirm-entity="{{ $m->match_title }}"
+                                          data-confirm-meta="{{ $m->target_ku }}"
+                                          data-confirm-message="Catatan pertandingan beserta data lineup pada laga ini akan dihapus."
+                                          data-confirm-button="Ya, Hapus Pertandingan"
+                                          class="inline-block">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" aria-label="Hapus pertandingan {{ $m->match_title }}"

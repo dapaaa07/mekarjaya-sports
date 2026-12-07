@@ -149,7 +149,13 @@
                                         <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
                                     </a>
 
-                                    <form action="{{ route('admin.schedules.destroy', $sched->id) }}" method="POST" onsubmit="return confirm('Hapus jadwal latihan ini?')">
+                                    <form action="{{ route('admin.schedules.destroy', $sched->id) }}" method="POST"
+                                          data-confirm-delete
+                                          data-confirm-title="Hapus Jadwal Latihan?"
+                                          data-confirm-entity="{{ $sched->title }}"
+                                          data-confirm-meta="{{ date('d M Y', strtotime($sched->schedule_date)) }} • {{ $sched->target_ku }}"
+                                          data-confirm-message="Jadwal latihan ini akan dihapus dari agenda latihan SSB."
+                                          data-confirm-button="Ya, Hapus Jadwal">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" aria-label="Hapus sesi {{ $sched->title }}"

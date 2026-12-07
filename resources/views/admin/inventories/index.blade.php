@@ -93,7 +93,14 @@
                                 <i class="fa-solid fa-location-dot text-[#C83600] text-xs mr-1" aria-hidden="true"></i> {{ $inv->location }}
                             </td>
                             <td class="py-3.5 px-4 text-right">
-                                <form action="{{ route('admin.inventories.destroy', $inv->id) }}" method="POST" onsubmit="return confirm('Hapus barang inventaris ini?')" class="inline-block">
+                                <form action="{{ route('admin.inventories.destroy', $inv->id) }}" method="POST"
+                                      data-confirm-delete
+                                      data-confirm-title="Hapus Barang Inventaris?"
+                                      data-confirm-entity="{{ $inv->item_name }}"
+                                      data-confirm-meta="Lokasi: {{ $inv->location }}"
+                                      data-confirm-message="Barang inventaris ini akan dihapus dari daftar perlengkapan SSB."
+                                      data-confirm-button="Ya, Hapus Barang"
+                                      class="inline-block">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" aria-label="Hapus {{ $inv->item_name }}"

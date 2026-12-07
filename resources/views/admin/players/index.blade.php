@@ -231,7 +231,13 @@
                                        class="w-10 h-10 bg-white text-[#111111] hover:bg-[#FFD700] hover:text-[#111111] border-2 border-[#111111] flex items-center justify-center transition-colors">
                                         <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
                                     </a>
-                                    <form action="{{ route('admin.players.destroy', $player->id) }}" method="POST" onsubmit="return confirm('Hapus data pemain {{ $player->full_name }}?')">
+                                    <form action="{{ route('admin.players.destroy', $player->id) }}" method="POST"
+                                          data-confirm-delete
+                                          data-confirm-title="Hapus Data Pemain?"
+                                          data-confirm-entity="{{ $player->full_name }}"
+                                          data-confirm-meta="{{ $player->age_category }}"
+                                          data-confirm-message="Seluruh data profil, presensi, evaluasi, dan riwayat pembayaran pemain ini akan ikut terhapus."
+                                          data-confirm-button="Ya, Hapus Pemain">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
