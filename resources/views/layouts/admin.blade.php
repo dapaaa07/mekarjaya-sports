@@ -515,7 +515,6 @@
         });
     </script>
 
-    @include('components.jersey-size-modal')
     @include('components.delete-confirm-modal')
 </body>
 </html>

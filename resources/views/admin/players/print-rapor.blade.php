@@ -64,7 +64,6 @@
             <div class="flex"><span class="w-36 text-[#525252] font-bold">Nama Lengkap</span>: <strong class="ml-1.5 text-[#111111]">{{ $player->full_name }}</strong></div>
             <div class="flex"><span class="w-36 text-[#525252] font-bold">NIS Siswa</span>: <span class="ml-1.5 font-mono font-bold">{{ $player->nis }}</span></div>
             <div class="flex"><span class="w-36 text-[#525252] font-bold">Tahun Lahir / KU</span>: <span class="ml-1.5 font-bold">{{ $player->birth_year }} ({{ $player->age_category_badge }})</span></div>
-            <div class="flex items-center"><span class="w-36 text-[#525252] font-bold">Ukuran Jersey</span>: <span class="ml-1.5 font-mono font-bold bg-[#111111] text-white px-2 py-0.5 text-[11px]">{{ $player->jersey_size ?? 'M' }}</span></div>
         </div>
         <div class="space-y-2">
             <div class="flex"><span class="w-36 text-[#525252] font-bold">Posisi Bermain</span>: <span class="ml-1.5 font-bold">{{ $player->position }}</span></div>

@@ -41,7 +41,6 @@ abstract class TestCase extends BaseTestCase
             'birth_date' => '2014-05-12',
             'birth_year' => 2014,
             'position' => 'Gelandang',
-            'jersey_size' => 'M',
             'parent_name' => 'Wali Uji',
             'parent_phone' => '081234567890',
             'status' => 'aktif',

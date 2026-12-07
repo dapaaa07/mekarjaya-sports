@@ -51,7 +51,6 @@ class RegistrationController extends Controller
             'position' => $registration->position_preference,
             'height_cm' => $registration->height_cm,
             'weight_kg' => $registration->weight_kg,
-            'jersey_size' => $registration->jersey_size ?? 'M',
             'school_name' => $registration->school_name,
             'parent_name' => $registration->parent_name,
             'parent_phone' => $registration->parent_phone,

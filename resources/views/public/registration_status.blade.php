@@ -157,14 +157,6 @@
                                 <input type="date" id="rev_birth_date" name="birth_date" required value="{{ old('birth_date', $registration->birth_date?->format('Y-m-d')) }}" class="ds-input font-mono">
                             </div>
                             <div>
-                                <label for="rev_jersey" class="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1.5">Ukuran Jersey</label>
-                                <select id="rev_jersey" name="jersey_size" class="ds-input">
-                                    @foreach(['S', 'M', 'L', 'XL', 'XXL'] as $sz)
-                                        <option value="{{ $sz }}" {{ old('jersey_size', $registration->jersey_size ?? 'M') == $sz ? 'selected' : '' }}>{{ $sz }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div>
                                 <label for="rev_school" class="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1.5">Nama Sekolah Asal</label>
                                 <input type="text" id="rev_school" name="school_name" value="{{ old('school_name', $registration->school_name) }}" class="ds-input">
                             </div>

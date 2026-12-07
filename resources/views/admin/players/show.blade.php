@@ -142,10 +142,6 @@
                         <span class="badge-primary font-mono">{{ $player->birth_year }}</span>
                     </div>
                     <div class="flex justify-between py-1.5 border-b border-[#D4D4D4]">
-                        <span class="text-[#525252]">Ukuran Jersey:</span>
-                        <span class="font-mono font-bold bg-[#111111] text-white px-2 py-0.5 text-xs">{{ $player->jersey_size ?? 'M' }}</span>
-                    </div>
-                    <div class="flex justify-between py-1.5 border-b border-[#D4D4D4]">
                         <span class="text-[#525252]">Tinggi / Berat Badan:</span>
                         <span class="font-bold font-mono text-[#111111]">{{ $player->height_cm ?? '-' }} cm / {{ $player->weight_kg ?? '-' }} kg</span>
                     </div>

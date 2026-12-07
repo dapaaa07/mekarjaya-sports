@@ -31,7 +31,6 @@ class RegistrationWorkflowTest extends TestCase
             'birth_place' => 'Subang',
             'birth_date' => '2014-06-15',
             'position_preference' => 'Striker',
-            'jersey_size' => 'M',
             'height_cm' => 145,
             'weight_kg' => 38,
             'parent_name' => 'Budi Pratama',
@@ -75,7 +74,6 @@ class RegistrationWorkflowTest extends TestCase
             'position_preference' => 'Gelandang',
             'height_cm' => 142,
             'weight_kg' => 36,
-            'jersey_size' => 'M',
             'parent_name' => 'Hendra Santoso',
             'parent_phone' => '081299887766',
             'payment_proof' => 'documents/payment_proofs/sample.jpg',
@@ -128,7 +126,6 @@ class RegistrationWorkflowTest extends TestCase
             'birth_date' => '2015-05-10',
             'birth_year' => 2015,
             'position_preference' => 'Bek Tengah',
-            'jersey_size' => 'L',
             'parent_name' => 'Wali Ditolak',
             'parent_phone' => '085200001111',
             'status' => 'pending',
@@ -157,27 +154,28 @@ class RegistrationWorkflowTest extends TestCase
         $indexResponse->assertSee('WA Alasan');
     }
 
-    public function test_landing_and_admin_players_render_jersey_size_guide_modal_and_trigger(): void
+    public function test_landing_and_admin_players_do_not_render_jersey_size_fields_or_modal(): void
     {
         $admin = $this->createAdmin();
         $player = $this->createPlayer();
 
         $landingRes = $this->get('/');
         $landingRes->assertStatus(200);
-        $landingRes->assertSee('openJerseyModal()');
-        $landingRes->assertSee('id="jersey-size-modal"', false);
-        $landingRes->assertSee('Panduan Pemilihan Ukuran Jersey Siswa');
-        $landingRes->assertDontSee('</div>' . "\n\n" . '    function closeJerseyModal()', false);
+        $landingRes->assertDontSee('openJerseyModal()');
+        $landingRes->assertDontSee('id="jersey-size-modal"', false);
+        $landingRes->assertDontSee('name="jersey_size"', false);
 
         $createRes = $this->actingAs($admin)->get('/admin/players/create');
         $createRes->assertStatus(200);
-        $createRes->assertSee('openJerseyModal()');
-        $createRes->assertSee('id="jersey-size-modal"', false);
+        $createRes->assertDontSee('openJerseyModal()');
+        $createRes->assertDontSee('id="jersey-size-modal"', false);
+        $createRes->assertDontSee('name="jersey_size"', false);
 
         $editRes = $this->actingAs($admin)->get("/admin/players/{$player->id}/edit");
         $editRes->assertStatus(200);
-        $editRes->assertSee('openJerseyModal()');
-        $editRes->assertSee('id="jersey-size-modal"', false);
+        $editRes->assertDontSee('openJerseyModal()');
+        $editRes->assertDontSee('id="jersey-size-modal"', false);
+        $editRes->assertDontSee('name="jersey_size"', false);
     }
 
     public function test_admin_can_view_registration_detail_with_comprehensive_medical_notes(): void
@@ -192,7 +190,6 @@ class RegistrationWorkflowTest extends TestCase
             'birth_date' => '2014-04-18',
             'birth_year' => 2014,
             'position_preference' => 'Gelandang',
-            'jersey_size' => 'S',
             'height_cm' => 142,
             'weight_kg' => 36,
             'parent_name' => 'Hendra Pratama',
@@ -219,7 +216,7 @@ class RegistrationWorkflowTest extends TestCase
         $showRes->assertSee('Perlu Perhatian');
         $showRes->assertSee('142 cm');
         $showRes->assertSee('36 kg');
-        $showRes->assertSee('Size S');
+        $showRes->assertDontSee('Ukuran Jersey');
         $showRes->assertSee('Hendra Pratama');
         $showRes->assertSee('081299887766');
         $showRes->assertSee('Chat WhatsApp Orang Tua');
@@ -243,7 +240,6 @@ class RegistrationWorkflowTest extends TestCase
             'birth_date' => '2016-08-17',
             'birth_year' => 2016,
             'position_preference' => 'Gelandang',
-            'jersey_size' => 'S',
             'parent_name' => 'Agus Sakti',
             'parent_phone' => '081234567890',
             'status' => 'pending',
@@ -278,7 +274,6 @@ class RegistrationWorkflowTest extends TestCase
             'birth_place' => 'Subang',
             'birth_date' => '2016-08-17',
             'position_preference' => 'Striker',
-            'jersey_size' => 'M',
             'parent_name' => 'Agus Sakti',
             'parent_phone' => '081234567890',
             'school_name' => 'SDN 2 Subang',

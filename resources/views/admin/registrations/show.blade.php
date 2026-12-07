@@ -121,11 +121,6 @@
                         <span class="px-3 py-1 bg-[#181818] text-white font-mono border border-[#525252]">
                             {{ $registration->age_category_badge }}
                         </span>
-                        @if($registration->jersey_size)
-                            <span class="px-3 py-1 bg-[#181818] text-white font-mono border border-[#525252]">
-                                Jersey: <strong class="text-[#FFD700]">{{ $registration->jersey_size }}</strong>
-                            </span>
-                        @endif
                     </div>
                 </div>
             </div>
@@ -333,15 +328,11 @@
                 <div class="p-4 sm:p-5 border-b-2 border-[#111111] bg-[#F4F4F4] flex items-center justify-between gap-3">
                     <h3 class="font-bold text-sm uppercase tracking-wider font-mono text-[#111111] flex items-center gap-2">
                         <i class="fa-solid fa-child-reaching text-[#C83600]" aria-hidden="true"></i>
-                        Postur Fisik &amp; Ukuran Jersey Tim
+                        Postur Fisik Calon Siswa
                     </h3>
-                    <button type="button" onclick="openJerseyModal()"
-                            class="text-xs text-[#C83600] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
-                        <i class="fa-solid fa-ruler-combined text-[11px]" aria-hidden="true"></i> Panduan Ukuran
-                    </button>
                 </div>
 
-                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] text-center space-y-1">
                         <span class="text-[11px] font-mono uppercase text-[#525252] block">Tinggi Badan</span>
                         <span class="text-2xl font-bold font-mono text-[#111111] block">
@@ -356,14 +347,6 @@
                             {{ $registration->weight_kg ? $registration->weight_kg . ' kg' : '-' }}
                         </span>
                         <span class="text-[10px] text-[#525252] block">Massa Tubuh</span>
-                    </div>
-
-                    <div class="p-4 bg-[#FFD700] border-2 border-[#111111] text-center space-y-1">
-                        <span class="text-[11px] font-mono uppercase text-[#111111] font-bold block">Ukuran Jersey</span>
-                        <span class="text-2xl font-bold font-mono text-[#111111] block">
-                            Size {{ $registration->jersey_size ?? 'M' }}
-                        </span>
-                        <span class="text-[10px] text-[#111111] font-medium block">Pilihan Pendaftaran</span>
                     </div>
                 </div>
             </div>

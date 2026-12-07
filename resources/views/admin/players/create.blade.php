@@ -64,24 +64,6 @@
             </div>
 
             <div>
-                <div class="flex items-center justify-between mb-1.5">
-                    <label for="jersey_size" class="block font-bold text-[#111111] uppercase tracking-wider text-xs">Ukuran Jersey *</label>
-                    <button type="button" onclick="openJerseyModal()"
-                            class="text-xs text-[#C83600] hover:underline font-mono font-bold inline-flex items-center gap-1 cursor-pointer">
-                        <i class="fa-solid fa-ruler-combined text-[11px]" aria-hidden="true"></i> Panduan Ukuran
-                    </button>
-                </div>
-                <select id="jersey_size" name="jersey_size" required class="ds-input text-sm font-semibold">
-                    <option value="S">S (Anak / Kecil)</option>
-                    <option value="M" selected>M (Sedang)</option>
-                    <option value="L">L (Besar)</option>
-                    <option value="XL">XL (Sangat Besar)</option>
-                    <option value="XXL">XXL</option>
-                </select>
-                <div id="jersey-size-suggestion" class="hidden"></div>
-            </div>
-
-            <div>
                 <label for="status" class="block font-bold text-[#111111] uppercase tracking-wider text-xs mb-1.5">Status Keanggotaan *</label>
                 <select id="status" name="status" required class="ds-input text-sm">
                     <option value="aktif">Aktif Siswa</option>
