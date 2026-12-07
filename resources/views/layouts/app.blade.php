@@ -152,6 +152,7 @@
                     <ul class="space-y-0.5 text-sm text-[#D4D4D4]">
                         <li><a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Beranda</a></li>
                         <li><a href="{{ route('parent.portal') }}" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Portal Orang Tua & Rapor</a></li>
+                        <li><a href="{{ route('public.registration.status') }}" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Cek Status / Revisi Pendaftaran</a></li>
                         <li><a href="{{ route('home') }}#program" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Program Kelompok Umur</a></li>
                         <li><a href="{{ route('home') }}#pelatih" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Profil Tim Pelatih</a></li>
                         <li><a href="{{ route('home') }}#mini-soccer" class="inline-flex items-center min-h-[44px] hover:text-[#FFD700] transition-colors">Tarif Sewa Mini Soccer</a></li>

@@ -72,10 +72,14 @@
                             Form Pendaftaran Siswa
                         </a>
                     </div>
-                    <div>
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
                         <a href="#mini-soccer" class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#111111] hover:text-[#C83600] underline underline-offset-4 transition-colors">
                             <i class="fa-solid fa-futbol text-[#C83600]" aria-hidden="true"></i>
-                            <span>Ingin sewa lapangan? Cek jadwal kosong &amp; tarif Mini Soccer &rarr;</span>
+                            <span>Ingin sewa lapangan? Cek jadwal &amp; tarif Mini Soccer &rarr;</span>
+                        </a>
+                        <a href="{{ route('public.registration.status') }}" class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#111111] hover:text-[#C83600] underline underline-offset-4 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass text-[#C83600]" aria-hidden="true"></i>
+                            <span>Sudah daftar? Cek Status / Revisi &rarr;</span>
                         </a>
                     </div>
                 </div>
