@@ -235,7 +235,7 @@
                                           data-confirm-delete
                                           data-confirm-title="Hapus Data Pemain?"
                                           data-confirm-entity="{{ $player->full_name }}"
-                                          data-confirm-meta="{{ $player->age_category }}"
+                                          data-confirm-meta="{{ $player->age_category_badge }} • {{ $player->position }} • {{ $player->nis }}"
                                           data-confirm-message="Seluruh data profil, presensi, evaluasi, dan riwayat pembayaran pemain ini akan ikut terhapus."
                                           data-confirm-button="Ya, Hapus Pemain">
                                         @csrf

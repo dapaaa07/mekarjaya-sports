@@ -41,7 +41,7 @@
             <div id="delete-confirm-entity" class="font-bold text-sm text-[#111111] break-words">
                 -
             </div>
-            <div id="delete-confirm-meta" class="text-xs font-mono font-bold text-[#991B1B] hidden"></div>
+            <div id="delete-confirm-meta" class="text-xs font-mono font-bold text-[#991B1B] break-words hidden"></div>
         </div>
 
         <p id="delete-confirm-message" class="text-xs sm:text-sm text-[#374151] leading-relaxed">
