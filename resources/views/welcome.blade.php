@@ -428,20 +428,20 @@
                             </thead>
                             <tbody class="divide-y divide-[#333333]">
                                 @php
-                                    $groupedRates = $miniSoccerRates->groupBy('day_type');
+                                    $officialRates = [
+                                        ['day' => 'Senin - Kamis', 'day_price' => 350000, 'night_price' => 450000],
+                                        ['day' => 'Jumat', 'day_price' => 350000, 'night_price' => 500000],
+                                        ['day' => 'Sabtu - Minggu', 'day_price' => 400000, 'night_price' => 500000],
+                                    ];
                                 @endphp
-                                @foreach($groupedRates as $dayType => $slots)
-                                    @php
-                                        $daySlot = $slots->first(fn($s) => str_contains($s->time_slot, '06.00'));
-                                        $nightSlot = $slots->first(fn($s) => str_contains($s->time_slot, '16.00'));
-                                    @endphp
+                                @foreach($officialRates as $rateRow)
                                     <tr class="hover:bg-[#242424] transition-colors">
-                                        <td class="p-4 font-bold text-white uppercase">{{ $dayType }}</td>
-                                        <td class="p-4 font-mono font-bold text-[#FFD700] text-base">
-                                            {{ $daySlot ? 'Rp ' . number_format($daySlot->price_per_hour, 0, ',', '.') : '-' }}
+                                        <td class="p-4 font-bold text-white uppercase">{{ $rateRow['day'] }}</td>
+                                        <td class="p-4 font-mono font-bold text-[#FFD700] text-base whitespace-nowrap">
+                                            Rp {{ number_format($rateRow['day_price'], 0, ',', '.') }}
                                         </td>
-                                        <td class="p-4 font-mono font-bold text-[#FF8C00] text-base">
-                                            {{ $nightSlot ? 'Rp ' . number_format($nightSlot->price_per_hour, 0, ',', '.') : '-' }}
+                                        <td class="p-4 font-mono font-bold text-[#FF8C00] text-base whitespace-nowrap">
+                                            Rp {{ number_format($rateRow['night_price'], 0, ',', '.') }}
                                         </td>
                                     </tr>
                                 @endforeach
