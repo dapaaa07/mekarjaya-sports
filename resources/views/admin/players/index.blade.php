@@ -218,10 +218,11 @@
                             <td class="p-4 text-right whitespace-nowrap">
                                 <div class="flex items-center justify-end gap-1.5">
                                     <a href="{{ route('admin.players.show', $player->id) }}"
-                                       title="Lihat Rapor Radar"
-                                       aria-label="Lihat rapor {{ $player->full_name }}"
-                                       class="w-10 h-10 bg-white text-[#111111] hover:bg-[#FF8C00] hover:text-[#111111] border-2 border-[#111111] flex items-center justify-center transition-colors">
+                                       title="Lihat Profil & Rapor {{ $player->full_name }}"
+                                       aria-label="Profil dan rapor {{ $player->full_name }}"
+                                       class="btn-secondary text-[11px] py-2 px-3 min-h-[40px] inline-flex items-center gap-1.5">
                                         <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+                                        <span>Profil &amp; Rapor</span>
                                     </a>
                                     @if(Auth::user()?->isAdmin())
                                     <a href="{{ route('admin.players.edit', $player->id) }}"

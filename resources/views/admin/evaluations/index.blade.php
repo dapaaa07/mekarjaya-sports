@@ -127,11 +127,6 @@
                             </td>
                             <td class="p-4 text-right">
                                 <div class="flex items-center justify-end gap-2">
-                                    @if(Auth::user()->isAdmin())
-                                        <a href="{{ route('admin.players.show', $player->id) }}" class="btn-secondary text-xs py-2 px-3 min-h-[44px]">
-                                            Profil &amp; Rapor
-                                        </a>
-                                    @endif
                                     <a href="{{ route('admin.evaluations.edit', $player->id) }}" class="btn-primary text-xs py-2 px-3.5 min-h-[44px]">
                                         <i class="fa-solid fa-chart-pie text-xs" aria-hidden="true"></i> Rincian &amp; Riwayat Laga
                                     </a>
