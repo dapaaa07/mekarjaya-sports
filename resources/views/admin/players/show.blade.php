@@ -316,7 +316,9 @@
                     <select id="training_schedule_id" name="training_schedule_id" class="ds-input text-sm font-semibold">
                         <option value="">-- Pilih Jadwal Sesi (atau isi tanggal manual) --</option>
                         @foreach($trainingSchedules as $sched)
-                            <option value="{{ $sched->id }}" {{ old('training_schedule_id') == $sched->id ? 'selected' : '' }}>
+                            <option value="{{ $sched->id }}"
+                                    data-date="{{ $sched->schedule_date->format('Y-m-d') }}"
+                                    {{ old('training_schedule_id') == $sched->id ? 'selected' : '' }}>
                                 {{ $sched->schedule_date->format('d M Y') }} &mdash; {{ $sched->title }}
                             </option>
                         @endforeach
@@ -507,6 +509,25 @@
             }
         });
     });
+
+    (function() {
+        const schedSelect = document.getElementById('training_schedule_id');
+        const sessionDateInput = document.getElementById('session_date');
+        if (!schedSelect || !sessionDateInput) return;
+
+        const syncSessionDate = () => {
+            const opt = schedSelect.options[schedSelect.selectedIndex];
+            const dateVal = opt ? opt.getAttribute('data-date') : null;
+            if (dateVal) {
+                sessionDateInput.value = dateVal;
+            }
+        };
+
+        schedSelect.addEventListener('change', syncSessionDate);
+        if (schedSelect.value) {
+            syncSessionDate();
+        }
+    })();
 </script>
 
 @endsection
