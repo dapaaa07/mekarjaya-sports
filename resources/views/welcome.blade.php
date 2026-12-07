@@ -720,7 +720,7 @@
                         Pendaftaran Siswa Baru SSB
                     </h2>
                     <p class="text-[#525252] text-sm sm:text-base mt-2 max-w-[68ch]">
-                        Isi data calon siswa, unggah foto Kartu Keluarga (KK), dan lampirkan bukti transfer SPP bulan pertama.
+                        Isi data calon siswa, unggah foto Kartu Keluarga (KK), dan (opsional) lampirkan bukti transfer iuran pertemuan pertama.
                     </p>
                 </div>
                 <a href="{{ route('public.registration.status') }}" class="btn-secondary text-xs py-2.5 px-4 shrink-0 self-start sm:self-end">

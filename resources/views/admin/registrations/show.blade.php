@@ -20,7 +20,7 @@
                 <form action="{{ route('admin.registrations.approve', $registration->id) }}" method="POST" class="inline">
                     @csrf
                     <button type="submit"
-                            onclick="return confirm('Apakah Anda yakin ingin menyetujui pendaftaran {{ addslashes($registration->full_name) }}? Calon siswa akan resmi masuk ke data pemain aktif dan SPP bulan pertama dicatat Lunas.')"
+                            onclick="return confirm('Apakah Anda yakin ingin menyetujui pendaftaran {{ addslashes($registration->full_name) }}? Calon siswa akan resmi masuk ke data pemain aktif.')"
                             class="min-h-[44px] px-5 py-2 bg-[#166534] hover:bg-[#14532D] text-white border-2 border-[#111111] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
                         <i class="fa-solid fa-check" aria-hidden="true"></i>
                         <span>Setujui Pendaftaran</span>
@@ -477,27 +477,24 @@
                 </div>
             </div>
 
-            <!-- BUKTI TRANSFER PEMBAYARAN SPP BULAN PERTAMA -->
+            <!-- BUKTI TRANSFER IURAN PERTEMUAN PERTAMA (OPSIONAL) -->
             <div class="bg-white border-2 border-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
                 <div class="bg-[#FF8C00] text-[#111111] border-b-2 border-[#111111] px-5 py-3 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider font-mono">
                         <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-                        <span>Bukti Transfer SPP Bulan Pertama</span>
+                        <span>Bukti Transfer Iuran Pertemuan</span>
                     </div>
                     @if($registration->payment_proof)
                         <span class="px-2 py-0.5 bg-[#DCFCE7] text-[#14532D] border border-[#111111] font-mono font-bold text-[10px] uppercase">Terlampir</span>
                     @else
-                        <span class="px-2 py-0.5 bg-[#FEE2E2] text-[#991B1B] border border-[#111111] font-mono font-bold text-[10px] uppercase">Belum Ada</span>
+                        <span class="px-2 py-0.5 bg-[#FFFACD] text-[#111111] border border-[#111111] font-mono font-bold text-[10px] uppercase">Opsional</span>
                     @endif
                 </div>
 
                 <div class="p-5 space-y-4">
-                    @php
-                        $expectedSpp = $registration->age_category ? $registration->age_category->monthly_fee : 150000;
-                    @endphp
                     <div class="bg-[#FFFACD] border border-[#111111] p-3 flex items-center justify-between text-xs">
-                        <span class="font-bold text-[#111111]">Tarif SPP {{ $registration->age_category?->code ?? 'Siswa' }}:</span>
-                        <span class="font-mono font-bold text-[#111111]">Rp {{ number_format($expectedSpp, 0, ',', '.') }}</span>
+                        <span class="font-bold text-[#111111]">Iuran Per Pertemuan:</span>
+                        <span class="font-mono font-bold text-[#111111]">Rp {{ number_format(\App\Models\SppPayment::DEFAULT_SESSION_FEE, 0, ',', '.') }} / hadir</span>
                     </div>
 
                     @if($registration->payment_proof)
@@ -519,12 +516,12 @@
                             </a>
                         </div>
                         <p class="text-[11px] text-[#525252] leading-tight">
-                            Jika bukti transfer valid, klik <strong>Setujui Pendaftaran</strong> untuk otomatis mencatat SPP bulan ini sebagai Lunas. Jika palsu/tidak valid, pilih <strong>Tolak Pendaftaran</strong>.
+                            Jika bukti transfer valid, klik <strong>Setujui Pendaftaran</strong> untuk otomatis mencatat pembayaran 1x pertemuan perdana (Rp {{ number_format(\App\Models\SppPayment::DEFAULT_SESSION_FEE, 0, ',', '.') }}). Jika palsu/tidak valid, pilih <strong>Tolak Pendaftaran</strong>.
                         </p>
                     @else
-                        <div class="p-4 bg-[#FEF2F2] border-2 border-[#DC2626] text-xs text-[#991B1B] text-center space-y-1">
-                            <p class="font-bold">Bukti transfer belum diunggah.</p>
-                            <p class="text-[#525252]">Gunakan tombol Minta Revisi jika pendaftar belum melampirkan bukti transfer.</p>
+                        <div class="p-4 bg-[#F4F4F4] border-2 border-[#111111] text-xs text-[#111111] text-center space-y-1">
+                            <p class="font-bold">Tidak ada bukti transfer (Bayar di Tempat).</p>
+                            <p class="text-[#525252]">Pembayaran iuran pertemuan Rp {{ number_format(\App\Models\SppPayment::DEFAULT_SESSION_FEE, 0, ',', '.') }} bersifat opsional saat daftar dan dapat dibayarkan langsung saat hadir latihan.</p>
                         </div>
                     @endif
                 </div>
