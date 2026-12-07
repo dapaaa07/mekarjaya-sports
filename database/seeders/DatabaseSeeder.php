@@ -266,51 +266,64 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 5. Players (Data Siswa SSB Mekar Jaya Subang dengan variasi tahun lahir 2008-2018)
+        // 5. Players (30 Data Siswa SSB Mekar Jaya Subang across KU-4 s/d KU-17)
         $samplePlayers = [
-            // Tahun 2017 (U-10)
-            ['name' => 'Muhammad Fatih Subang', 'birth_year' => 2017, 'dob' => '2017-04-12', 'pos' => 'Penyerang Sayap', 'nis' => 'SSB-MJ-1701', 'spp' => 'Lunas'],
-            ['name' => 'Aditya Pratama', 'birth_year' => 2017, 'dob' => '2017-08-25', 'pos' => 'Gelandang', 'nis' => 'SSB-MJ-1702', 'spp' => 'Lunas'],
-            
-            // Tahun 2016 (U-10)
-            ['name' => 'Rafi Ahmad Ramadhan', 'birth_year' => 2016, 'dob' => '2016-01-15', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1601', 'spp' => 'Lunas'],
-            ['name' => 'Daffi Alghifari', 'birth_year' => 2016, 'dob' => '2016-09-30', 'pos' => 'Bek Sayap', 'nis' => 'SSB-MJ-1602', 'spp' => 'Belum Bayar'],
-            ['name' => 'Bintang Febrian', 'birth_year' => 2016, 'dob' => '2016-11-05', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-1603', 'spp' => 'Lunas'],
+            // KU-4 (2022)
+            ['name' => 'Rayyan Alfarezi Subang', 'birth_year' => 2022, 'dob' => '2022-03-14', 'pos' => 'Penyerang Sayap', 'nis' => 'SSB-MJ-2201'],
 
-            // Tahun 2015 (U-12)
-            ['name' => 'Reza Pahlevi Dangdeur', 'birth_year' => 2015, 'dob' => '2015-03-18', 'pos' => 'Gelandang Serang', 'nis' => 'SSB-MJ-1501', 'spp' => 'Lunas'],
-            ['name' => 'Farhan Saputra', 'birth_year' => 2015, 'dob' => '2015-06-22', 'pos' => 'Bek Tengah', 'nis' => 'SSB-MJ-1502', 'spp' => 'Lunas'],
-            ['name' => 'Gilang Ramadhan', 'birth_year' => 2015, 'dob' => '2015-10-14', 'pos' => 'Bek Sayap', 'nis' => 'SSB-MJ-1503', 'spp' => 'Lunas'],
+            // KU-6 (2020 - 2021)
+            ['name' => 'Arkana Putra Pratama', 'birth_year' => 2021, 'dob' => '2021-05-19', 'pos' => 'Gelandang', 'nis' => 'SSB-MJ-2101'],
+            ['name' => 'Kenzo Alvaro Subang', 'birth_year' => 2020, 'dob' => '2020-08-07', 'pos' => 'Striker', 'nis' => 'SSB-MJ-2001'],
 
-            // Tahun 2014 (U-12)
-            ['name' => 'Fathan Mubina Subang', 'birth_year' => 2014, 'dob' => '2014-02-10', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1401', 'spp' => 'Lunas'],
-            ['name' => 'Naufal Rizqullah', 'birth_year' => 2014, 'dob' => '2014-07-19', 'pos' => 'Gelandang Bertahan', 'nis' => 'SSB-MJ-1402', 'spp' => 'Lunas'],
-            ['name' => 'Kevin Sanjaya', 'birth_year' => 2014, 'dob' => '2014-12-01', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-1403', 'spp' => 'Belum Bayar'],
+            // KU-8 (2018 - 2019)
+            ['name' => 'Zidan Ramadhan Cigadung', 'birth_year' => 2019, 'dob' => '2019-02-22', 'pos' => 'Gelandang', 'nis' => 'SSB-MJ-1901'],
+            ['name' => 'Gibran Maulana', 'birth_year' => 2018, 'dob' => '2018-06-11', 'pos' => 'Bek Tengah', 'nis' => 'SSB-MJ-1801'],
+            ['name' => 'Azka Fauzan Subang', 'birth_year' => 2018, 'dob' => '2018-10-03', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-1802'],
 
-            // Tahun 2013 (U-14)
-            ['name' => 'Arya Wiguna Cigadung', 'birth_year' => 2013, 'dob' => '2013-04-05', 'pos' => 'Bek Tengah', 'nis' => 'SSB-MJ-1301', 'spp' => 'Lunas'],
-            ['name' => 'Dimas Anggara', 'birth_year' => 2013, 'dob' => '2013-08-11', 'pos' => 'Penyerang Sayap', 'nis' => 'SSB-MJ-1302', 'spp' => 'Lunas'],
-            ['name' => 'Zaky Mubarok', 'birth_year' => 2013, 'dob' => '2013-10-28', 'pos' => 'Gelandang Serang', 'nis' => 'SSB-MJ-1303', 'spp' => 'Lunas'],
+            // KU-10 (2016 - 2017)
+            ['name' => 'Muhammad Fatih Subang', 'birth_year' => 2017, 'dob' => '2017-04-12', 'pos' => 'Penyerang Sayap', 'nis' => 'SSB-MJ-1701'],
+            ['name' => 'Aditya Pratama', 'birth_year' => 2017, 'dob' => '2017-08-25', 'pos' => 'Gelandang', 'nis' => 'SSB-MJ-1702'],
+            ['name' => 'Rafi Ahmad Ramadhan', 'birth_year' => 2016, 'dob' => '2016-01-15', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1601'],
+            ['name' => 'Daffi Alghifari', 'birth_year' => 2016, 'dob' => '2016-09-30', 'pos' => 'Bek Sayap', 'nis' => 'SSB-MJ-1602'],
+            ['name' => 'Bintang Febrian', 'birth_year' => 2016, 'dob' => '2016-11-05', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-1603'],
 
-            // Tahun 2012 (U-14)
-            ['name' => 'Rangga Putra Subang', 'birth_year' => 2012, 'dob' => '2012-01-20', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1201', 'spp' => 'Lunas'],
-            ['name' => 'Iqbal Tawakal', 'birth_year' => 2012, 'dob' => '2012-05-14', 'pos' => 'Bek Sayap', 'nis' => 'SSB-MJ-1202', 'spp' => 'Lunas'],
-            ['name' => 'Haikal Kamil', 'birth_year' => 2012, 'dob' => '2012-09-09', 'pos' => 'Gelandang Bertahan', 'nis' => 'SSB-MJ-1203', 'spp' => 'Belum Bayar'],
+            // KU-12 (2014 - 2015)
+            ['name' => 'Reza Pahlevi Dangdeur', 'birth_year' => 2015, 'dob' => '2015-03-18', 'pos' => 'Gelandang Serang', 'nis' => 'SSB-MJ-1501'],
+            ['name' => 'Farhan Saputra', 'birth_year' => 2015, 'dob' => '2015-06-22', 'pos' => 'Bek Tengah', 'nis' => 'SSB-MJ-1502'],
+            ['name' => 'Gilang Ramadhan', 'birth_year' => 2015, 'dob' => '2015-10-14', 'pos' => 'Bek Sayap', 'nis' => 'SSB-MJ-1503'],
+            ['name' => 'Fathan Mubina Subang', 'birth_year' => 2014, 'dob' => '2014-02-10', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1401'],
+            ['name' => 'Naufal Rizqullah', 'birth_year' => 2014, 'dob' => '2014-07-19', 'pos' => 'Gelandang Bertahan', 'nis' => 'SSB-MJ-1402'],
+            ['name' => 'Kevin Sanjaya', 'birth_year' => 2014, 'dob' => '2014-12-01', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-1403'],
 
-            // Tahun 2011 (U-16)
-            ['name' => 'Andra Alfarizi Subang', 'birth_year' => 2011, 'dob' => '2011-03-30', 'pos' => 'Penyerang Sayap', 'nis' => 'SSB-MJ-1101', 'spp' => 'Lunas'],
-            ['name' => 'Fikri Haikal', 'birth_year' => 2011, 'dob' => '2011-07-04', 'pos' => 'Bek Tengah', 'nis' => 'SSB-MJ-1102', 'spp' => 'Lunas'],
+            // KU-14 (2012 - 2013)
+            ['name' => 'Arya Wiguna Cigadung', 'birth_year' => 2013, 'dob' => '2013-04-05', 'pos' => 'Bek Tengah', 'nis' => 'SSB-MJ-1301'],
+            ['name' => 'Dimas Anggara', 'birth_year' => 2013, 'dob' => '2013-08-11', 'pos' => 'Penyerang Sayap', 'nis' => 'SSB-MJ-1302'],
+            ['name' => 'Zaky Mubarok', 'birth_year' => 2013, 'dob' => '2013-10-28', 'pos' => 'Gelandang Serang', 'nis' => 'SSB-MJ-1303'],
+            ['name' => 'Rangga Putra Subang', 'birth_year' => 2012, 'dob' => '2012-01-20', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1201'],
+            ['name' => 'Iqbal Tawakal', 'birth_year' => 2012, 'dob' => '2012-05-14', 'pos' => 'Bek Sayap', 'nis' => 'SSB-MJ-1202'],
+            ['name' => 'Haikal Kamil', 'birth_year' => 2012, 'dob' => '2012-09-09', 'pos' => 'Gelandang Bertahan', 'nis' => 'SSB-MJ-1203'],
+            ['name' => 'Ilham Nurhakim', 'birth_year' => 2012, 'dob' => '2012-11-27', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-1204'],
 
-            // Tahun 2010 (U-16)
-            ['name' => 'Satria Utama Subang', 'birth_year' => 2010, 'dob' => '2010-02-14', 'pos' => 'Gelandang Serang', 'nis' => 'SSB-MJ-1001', 'spp' => 'Lunas'],
-            ['name' => 'Bagus Kahfi Subang', 'birth_year' => 2010, 'dob' => '2010-06-18', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1002', 'spp' => 'Lunas'],
+            // KU-16 (2010 - 2011)
+            ['name' => 'Andra Alfarizi Subang', 'birth_year' => 2011, 'dob' => '2011-03-30', 'pos' => 'Penyerang Sayap', 'nis' => 'SSB-MJ-1101'],
+            ['name' => 'Fikri Haikal', 'birth_year' => 2011, 'dob' => '2011-07-04', 'pos' => 'Bek Tengah', 'nis' => 'SSB-MJ-1102'],
+            ['name' => 'Satria Utama Subang', 'birth_year' => 2010, 'dob' => '2010-02-14', 'pos' => 'Gelandang Serang', 'nis' => 'SSB-MJ-1001'],
+            ['name' => 'Bagus Kahfi Subang', 'birth_year' => 2010, 'dob' => '2010-06-18', 'pos' => 'Striker', 'nis' => 'SSB-MJ-1002'],
 
-            // Tahun 2009 & 2008 (U-18)
-            ['name' => 'Riyan Ardiansyah', 'birth_year' => 2009, 'dob' => '2009-04-11', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-0901', 'spp' => 'Lunas'],
-            ['name' => 'Bayu Pradana Subang', 'birth_year' => 2008, 'dob' => '2008-11-20', 'pos' => 'Gelandang Bertahan', 'nis' => 'SSB-MJ-0801', 'spp' => 'Lunas'],
+            // KU-17 (2009)
+            ['name' => 'Riyan Ardiansyah', 'birth_year' => 2009, 'dob' => '2009-04-11', 'pos' => 'Kiper', 'nis' => 'SSB-MJ-0901'],
+            ['name' => 'Bayu Pradana Subang', 'birth_year' => 2009, 'dob' => '2009-11-20', 'pos' => 'Gelandang Bertahan', 'nis' => 'SSB-MJ-0902'],
         ];
 
-        foreach ($samplePlayers as $pData) {
+        // Bersihkan riwayat pembayaran SPP bulanan lama & sinkronkan ulang data dummy pemain
+        SppPayment::query()->delete();
+        Player::where('nis', 'like', 'SSB-MJ-%')
+            ->whereNotIn('nis', collect($samplePlayers)->pluck('nis'))
+            ->delete();
+
+        $sessionDates = ['2026-09-01', '2026-09-03', '2026-09-08', '2026-09-10', '2026-09-15'];
+
+        foreach ($samplePlayers as $index => $pData) {
             $player = Player::updateOrCreate(
                 ['nis' => $pData['nis']],
                 [
@@ -320,14 +333,14 @@ class DatabaseSeeder extends Seeder
                     'birth_date' => $pData['dob'],
                     'birth_year' => $pData['birth_year'],
                     'position' => $pData['pos'],
-                    'height_cm' => rand(130, 175),
-                    'weight_kg' => rand(30, 68),
-                    'school_name' => 'SD/SMP Negeri di Subang',
+                    'height_cm' => rand(115, 175),
+                    'weight_kg' => rand(22, 68),
+                    'school_name' => $pData['birth_year'] >= 2014 ? 'SDN Dangdeur Subang' : ($pData['birth_year'] >= 2011 ? 'SMPN 1 Subang' : 'SMAN 1 Subang'),
                     'parent_name' => 'Bapak ' . explode(' ', $pData['name'])[0],
                     'parent_phone' => '0851-3346-' . rand(1000, 9999),
                     'status' => 'aktif',
-                    'spp_status' => $pData['spp'],
-                    'joined_year' => 2023,
+                    'spp_status' => 'Belum Bayar',
+                    'joined_year' => max(2023, min(2026, $pData['birth_year'] + 4)),
                 ]
             );
 
@@ -365,51 +378,48 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
-            // Create sample SPP payment history (bulan lalu + bulan berjalan jika Lunas)
-            $monthlyFee = $player->default_monthly_fee;
-            $prevPeriod = Carbon::now()->subMonth();
-            SppPayment::updateOrCreate(
-                [
-                    'player_id' => $player->id,
-                    'periode_bulan' => (int) $prevPeriod->month,
-                    'periode_tahun' => (int) $prevPeriod->year,
-                ],
-                [
-                    'jumlah' => $monthlyFee,
-                    'tanggal_bayar' => $prevPeriod->copy()->day(10)->toDateString(),
-                    'metode' => 'transfer',
-                    'keterangan' => 'Pembayaran SPP bulanan.',
-                ]
-            );
+            // Create sample attendances + per-session payment history (Rp 15.000 / pertemuan)
+            $paidQuota = match ($index % 5) {
+                0 => 4,
+                1 => 3,
+                2 => 2,
+                3 => 1,
+                default => 0,
+            };
+            $paidCount = 0;
 
-            if ($pData['spp'] === 'Lunas') {
-                $curPeriod = Carbon::now();
-                SppPayment::updateOrCreate(
-                    [
-                        'player_id' => $player->id,
-                        'periode_bulan' => (int) $curPeriod->month,
-                        'periode_tahun' => (int) $curPeriod->year,
-                    ],
-                    [
-                        'jumlah' => $monthlyFee,
-                        'tanggal_bayar' => $curPeriod->copy()->day(min(10, (int) $curPeriod->day))->toDateString(),
-                        'metode' => 'tunai',
-                        'keterangan' => 'Pembayaran SPP bulan berjalan.',
-                    ]
-                );
-            }
-
-            // Create sample attendances linked to training schedules
-            foreach (['2026-09-01', '2026-09-03', '2026-09-08', '2026-09-10', '2026-09-15'] as $attDate) {
+            foreach ($sessionDates as $attDate) {
                 $sched = $createdSchedules[$attDate] ?? null;
+                $attStatus = $paidCount < $paidQuota ? 'hadir' : (rand(1, 10) > 4 ? 'hadir' : (rand(1, 2) === 1 ? 'izin' : 'sakit'));
+
                 Attendance::updateOrCreate(
                     ['player_id' => $player->id, 'date' => $attDate],
                     [
-                        'status' => rand(1, 10) > 2 ? 'hadir' : (rand(1, 2) == 1 ? 'izin' : 'sakit'),
+                        'status' => $attStatus,
                         'training_schedule_id' => $sched ? $sched->id : null,
                     ]
                 );
+
+                if ($attStatus === 'hadir' && $paidCount < $paidQuota) {
+                    $sessionCarbon = Carbon::parse($attDate);
+                    SppPayment::create([
+                        'player_id' => $player->id,
+                        'training_schedule_id' => $sched ? $sched->id : null,
+                        'session_date' => $attDate,
+                        'periode_bulan' => (int) $sessionCarbon->month,
+                        'periode_tahun' => (int) $sessionCarbon->year,
+                        'jumlah' => SppPayment::DEFAULT_SESSION_FEE,
+                        'tanggal_bayar' => $attDate,
+                        'metode' => $paidCount % 2 === 0 ? 'tunai' : 'qris',
+                        'keterangan' => $sched
+                            ? 'Iuran pertemuan: ' . $sched->title
+                            : 'Iuran pertemuan latihan',
+                    ]);
+                    $paidCount++;
+                }
             }
+
+            $player->syncCurrentSppStatus();
         }
 
         // 6. Mini Soccer Rates (Mekar Jaya Mini Soccer Subang - Price List Resmi)
@@ -457,7 +467,7 @@ class DatabaseSeeder extends Seeder
             MiniSoccerRate::create($r);
         }
 
-        // 7. Sample Pending Registrations
+        // 7. Sample Registrations (Pending, Revisi, Ditolak)
         $pendingRegs = [
             [
                 'registration_code' => 'REG-MJ-20260901',
@@ -487,9 +497,75 @@ class DatabaseSeeder extends Seeder
                 'parent_name' => 'Deden Kurnia',
                 'parent_phone' => '0852-4455-6677',
                 'school_name' => 'SMPN 1 Subang',
-                'address' => 'Cigadung, Subang',
-                'health_notes' => 'Fit.',
+                'address' => 'Jl. Otto Iskandardinata, Cigadung, Subang',
+                'health_notes' => 'Kondisi fisik fit dan aktif olahraga.',
                 'status' => 'pending',
+            ],
+            [
+                'registration_code' => 'REG-MJ-20260903',
+                'full_name' => 'Dafa Pratama Putra',
+                'birth_place' => 'Subang',
+                'birth_date' => '2017-02-14',
+                'birth_year' => 2017,
+                'position_preference' => 'Penyerang Sayap',
+                'height_cm' => 128,
+                'weight_kg' => 27,
+                'parent_name' => 'Hendra Gunawan',
+                'parent_phone' => '0813-2211-8899',
+                'school_name' => 'SDN Sukamelang Subang',
+                'address' => 'Perum Sukamelang Blok C3, Subang',
+                'health_notes' => 'Sehat, tidak ada alergi.',
+                'status' => 'pending',
+            ],
+            [
+                'registration_code' => 'REG-MJ-20260904',
+                'full_name' => 'Rizky Maulana Yusuf',
+                'birth_place' => 'Bandung',
+                'birth_date' => '2011-08-22',
+                'birth_year' => 2011,
+                'position_preference' => 'Bek Tengah',
+                'height_cm' => 162,
+                'weight_kg' => 52,
+                'parent_name' => 'Asep Saepudin',
+                'parent_phone' => '0857-7766-5544',
+                'school_name' => 'SMPN 2 Subang',
+                'address' => 'Jl. Arief Rahman Hakim No. 29, Cigadung, Subang',
+                'health_notes' => 'Pernah ikut turnamen antar SMP.',
+                'status' => 'pending',
+            ],
+            [
+                'registration_code' => 'REG-MJ-20260905',
+                'full_name' => 'Nizar Alfarizqi',
+                'birth_place' => 'Subang',
+                'birth_date' => '2019-11-03',
+                'birth_year' => 2019,
+                'position_preference' => 'Kiper',
+                'height_cm' => 118,
+                'weight_kg' => 23,
+                'parent_name' => 'Rudi Hartono',
+                'parent_phone' => '0821-3344-5566',
+                'school_name' => 'TK/SDIT Al-Ukhuwah Subang',
+                'address' => 'Jl. Darmodiharjo No. 12, Karanganyar, Subang',
+                'health_notes' => 'Sehat.',
+                'status' => 'revision',
+                'revision_notes' => 'Foto Kartu Keluarga (KK) buram di bagian tanggal lahir. Mohon unggah ulang foto KK yang lebih jelas.',
+            ],
+            [
+                'registration_code' => 'REG-MJ-20260906',
+                'full_name' => 'Galih Permana',
+                'birth_place' => 'Subang',
+                'birth_date' => '2010-04-09',
+                'birth_year' => 2010,
+                'position_preference' => 'Gelandang Bertahan',
+                'height_cm' => 165,
+                'weight_kg' => 55,
+                'parent_name' => 'Taufik Hidayat',
+                'parent_phone' => '0858-9900-1122',
+                'school_name' => 'SMAN 2 Subang',
+                'address' => 'Pagaden, Kabupaten Subang',
+                'health_notes' => 'Sehat.',
+                'status' => 'rejected',
+                'rejection_notes' => 'Data kelahiran calon siswa tidak sesuai dengan dokumen resmi Kartu Keluarga.',
             ],
         ];
 
